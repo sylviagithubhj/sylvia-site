@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 화면 체크리스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 옆자리 디자이너가 건네는 메모. 짧고 담백하게.
+IDEA: 디자인 리뷰 때 화면 옆에 붙여 두는 체크 카드.
+PICTURE: 릴스에 나온 전후 화면 두 장, 고친 자리에 주황 테두리.
+COLOUR and TYPE: 흰 바탕, 거의 검정 글자, 릴스와 같은 주황 #d97757 하나. Pretendard.
+LAYOUT: 제목 → 전후 화면 → 체크 열 개 → AI에게 줄 규칙 복사 → 서명.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);
+--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 24px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0;color:var(--sub);max-width:34em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,3vw,24px);margin:28px 0 8px}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
+.pair figcaption{font-size:14px;font-weight:700;margin-top:10px;color:var(--sub)}
+.pair figure:last-child figcaption{color:var(--acc-ink)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:36px}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+.bar b{font-size:16px;white-space:nowrap}
+.meter{flex:1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s ease}
+.reset{font:inherit;font-size:14px;color:var(--sub);background:none;border:0;padding:10px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.reset:focus-visible,.chk:focus-visible+label,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+.chk{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.box span{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.box svg{opacity:0;width:16px;height:16px}
+.chk:checked+.box span{background:var(--acc);border-color:var(--acc)}
+.chk:checked+.box svg{opacity:1}
+h2{font-size:21px;line-height:1.3;margin:8px 0 10px;letter-spacing:-.01em}
+li.done h2{color:var(--sub)}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 10px;margin:0 0 6px}
+.row dt{font-size:14px;font-weight:700;color:var(--sub);padding-top:2px}
+.row dd{margin:0}
+.row.fix dt{color:var(--acc-ink)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 4px;max-width:360px}
+.mini img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.rule{margin:44px 0 0;padding:clamp(22px,4vw,32px);background:var(--soft);border-radius:20px}
+.rule h2{margin-top:0}
+.rule p{margin:0 0 16px;color:var(--sub)}
+pre{margin:0;white-space:pre-wrap;font:15px/1.7 "Pretendard Variable",Pretendard,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.copy{margin-top:14px;font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}li{grid-template-columns:44px minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row dt{padding:0}h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.meter i,.box span{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="by">SylviaLab · @sylvia.global</p>
+  <h1>AI 화면 체크리스트</h1>
+  <p class="lead">AI한테 화면을 만들어 달라고 하면 늘 비슷한 데서 티가 나요. 릴스에서 말한 세 개에 일곱 개를 더 붙였어요. 만든 화면을 옆에 띄워 두고 하나씩 체크해 보세요.</p>
+  <div class="pair">
+    <figure><img src="img/before.jpg" width="520" height="712" alt="보라 그라데이션 배경에 모든 글자가 가운데 정렬되고 같은 버튼이 세 개 있는 커피 앱 화면"><figcaption>AI가 만든 화면</figcaption></figure>
+    <figure><img src="img/after.jpg" width="520" height="712" alt="크림색 단색 배경에 왼쪽 정렬 제목과 진한 주문 버튼 하나만 있는 커피 앱 화면"><figcaption>고친 화면</figcaption></figure>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <b id="count">10개 중 0개</b>
+  <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+  <button class="reset" id="reset" type="button">처음부터</button>
+</div></div>
+
+<main class="wrap">
+  <ol id="list"></ol>
+
+  <section class="rule">
+    <h2>AI한테 먼저 붙여 넣을 규칙</h2>
+    <p>화면 만들어 달라고 하기 전에 이걸 같이 보내 보세요. 고칠 게 처음부터 줄어들어요.</p>
+    <pre id="rule">화면 만들 때 이 규칙을 지켜 줘.
+- 그라데이션 쓰지 말고 배경은 단색으로.
+- 제목과 본문은 왼쪽 정렬.
+- 진한 버튼은 화면에 하나만. 나머지는 글자 링크로.
+- 이모지 쓰지 마.
+- '당신만을 위한', '완벽한', '지금 바로' 같은 말 쓰지 마.
+- 실제 정보가 없으면 별점, 후기, 거리, 영업 상태를 지어내지 마.
+- 그림자는 팝업에만. 모서리 둥글기는 한 가지 값으로.
+- 글자 크기는 세 단계까지.
+- 관련된 것끼리 붙이고 묶음 사이는 넓게 띄워.</pre>
+    <button class="copy" id="copy" type="button">규칙 복사하기</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a>
+</footer>
+
+<script>
+{
+const items = [
+  {t:'보라·파랑 그라데이션 배경', ai:'배경을 보라에서 파랑으로 흐르게 깔고, 버튼에도 그라데이션을 또 넣어요.', fix:'배경은 단색 하나. 브랜드 색 하나만 남기고 나머지는 흰색이나 옅은 회색으로.', img:'grad'},
+  {t:'전부 가운데 정렬', ai:'로고, 제목, 설명, 버튼까지 다 가운데에 몰아요.', fix:'제목과 본문은 왼쪽 정렬. 줄이 늘 같은 자리에서 시작해야 읽기 편해요. 가운데는 짧은 한 줄에만.', img:'center'},
+  {t:'똑같이 생긴 버튼 여러 개', ai:'시작하기, 더 알아보기, 둘러보기를 같은 크기 같은 색으로 쌓아요.', fix:'진한 버튼은 화면에 하나. 나머지는 글자 링크로 낮추면 뭘 눌러야 할지 바로 보여요.', img:'btn'},
+  {t:'제목에 붙은 이모지', ai:'제목 앞뒤와 문장 끝에 반짝이, 로켓, 커피잔을 붙여요.', fix:'전부 빼요. 아이콘이 필요하면 한 세트에서만 골라 쓰고 제목에는 넣지 않아요.'},
+  {t:'아무 서비스에나 붙는 문구', ai:'"당신만을 위한 완벽한 경험", "지금 바로 만나보세요"', fix:'사용자가 이 화면에서 하는 행동을 그대로 써요. 커피 앱이면 "오늘 마실 커피, 미리 주문해 두세요".'},
+  {t:'아이콘 하나에 두 단어짜리 카드', ai:'빠른 주문, 맞춤 추천, 프리미엄 같은 카드를 세 장 나란히 놓아요.', fix:'눌러서 갈 곳이 없으면 지워요. 남길 거면 메뉴 사진, 가격처럼 진짜 정보를 넣어요.'},
+  {t:'지어낸 정보', ai:'"영업 중 · 걸어서 3분", 별점 4.9, 있지도 않은 후기를 채워 넣어요.', fix:'실제 데이터가 없으면 넣지 않아요. 비어 있는 편이 가짜 숫자보다 나아요.'},
+  {t:'모든 것에 그림자, 제각각인 모서리', ai:'버튼, 카드, 입력칸마다 그림자를 주고 둥글기도 다 달라요.', fix:'그림자는 위에 떠야 하는 팝업과 하단 시트에만. 모서리 값은 한두 개로 정해서 맞춰요.'},
+  {t:'글자 크기가 너무 많음', ai:'한 화면에 크기가 대여섯 가지 섞여요.', fix:'제목, 본문, 작은 글씨 세 단계면 거의 충분해요. 더 나눌 땐 크기 말고 굵기로.'},
+  {t:'다 똑같은 간격', ai:'모든 요소 사이를 같은 간격으로 띄워서 어디까지가 한 묶음인지 안 보여요.', fix:'제목과 설명처럼 같이 읽히는 건 붙이고, 묶음과 묶음 사이는 넓게 띄워요.'}
+];
+const KEY='ai-screen-checklist';
+let done=[];
+try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){done=[]}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const list=document.getElementById('list');
+list.innerHTML=items.map((it,i)=>`<li id="c${i}">
+  <input class="chk" type="checkbox" id="k${i}">
+  <label class="box" for="k${i}" aria-label="${esc(it.t)} 확인"><span>${tick}</span></label>
+  <div>
+    <h2>${esc(it.t)}</h2>
+    <dl class="row"><dt>AI는</dt><dd>${esc(it.ai)}</dd></dl>
+    <dl class="row fix"><dt>고치기</dt><dd>${esc(it.fix)}</dd></dl>
+    ${it.img?`<div class="mini"><img src="img/before_${it.img}.jpg" width="520" height="712" alt="고치기 전" loading="lazy"><img src="img/after_${it.img}.jpg" width="520" height="712" alt="고친 뒤" loading="lazy"></div>`:''}
+  </div></li>`).join('');
+const count=document.getElementById('count'),fill=document.getElementById('fill');
+function render(){
+  let n=0;
+  items.forEach((_,i)=>{const on=done.includes(i);document.getElementById('k'+i).checked=on;document.getElementById('c'+i).classList.toggle('done',on);if(on)n++});
+  count.textContent=`10개 중 ${n}개`;fill.style.width=n*10+'%';
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+}
+list.addEventListener('change',e=>{
+  const i=+e.target.id.slice(1);
+  done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);
+  render();
+});
+document.getElementById('reset').addEventListener('click',()=>{done=[];render()});
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('rule').textContent);copy.textContent='복사했어요'}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('rule'));const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='선택해 뒀어요. 길게 눌러 복사하세요'}
+  setTimeout(()=>copy.textContent='규칙 복사하기',2500);
+});
+render();
+}
+</script>
+</body>
+</html>
