@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩할 때 참고할 사이트 10곳</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 옆자리 디자이너가 건네는 메모. 짧고 담백하게.
+IDEA: 릴스에서 본 사이트 열 곳을 링크와 함께, 하나씩 열어 보며 쓰는 참고 노트.
+PICTURE: 사이트 첫 화면 캡처 그대로.
+COLOUR and TYPE: 체크리스트 페이지와 같은 흰 바탕, 거의 검정 글자, 주황 #d97757 하나. Pretendard.
+LAYOUT: 제목 → 쓰는 법 한 줄 → 사이트 열 곳(캡처, 볼 것, AI한테 할 말) → 서명.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);
+--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 8px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 10px;color:var(--sub);max-width:34em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.jump a:hover{border-color:var(--acc)}
+.jump b{color:var(--acc-ink);margin-right:6px}
+main{padding-top:12px}
+article{border-top:1px solid var(--line);padding:40px 0 36px;scroll-margin-top:12px}
+.no{font-size:14px;font-weight:800;color:var(--acc-ink);margin:0 0 4px}
+h2{font-size:clamp(26px,5vw,32px);line-height:1.15;letter-spacing:-.015em;margin:0 0 16px;font-weight:800}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.see{margin:18px 0 0}
+.ask{margin:16px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px}
+.ask p{margin:0}
+.ask .k{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}
+.cp{background:none;color:var(--ink);border:1px solid var(--line)}
+.cp:hover{border-color:var(--acc)}
+.btn:focus-visible,.jump a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.url{font-size:14px;color:var(--sub);align-self:center}
+.tip{margin:8px 0 0;padding:clamp(22px,4vw,30px);border:1px solid var(--line);border-radius:20px}
+.tip h2{font-size:21px;margin:0 0 8px}
+.tip p{margin:0;color:var(--sub)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.url{width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="by">SylviaLab · @sylvia.global</p>
+  <h1>바이브코딩할 때 참고할 사이트 10곳</h1>
+  <p class="lead">릴스에 나온 사이트 열 곳이에요. 한 곳에서 하나만 가져오세요. 색이면 색, 움직임이면 움직임. 사이트마다 AI한테 그대로 붙여 넣을 문장도 같이 적어 뒀어요.</p>
+  <ul class="jump" id="jump"></ul>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<div class="wrap">
+  <section class="tip">
+    <h2>사이트 주소만 주면 안 돼요</h2>
+    <p>"이 사이트처럼 만들어 줘"라고 하면 AI는 겉모양을 대충 흉내 내요. 위에 적은 것처럼 색, 글자, 배치를 말로 풀어서 주면 결과가 훨씬 가까워져요. 그리고 남의 사이트를 통째로 베끼지는 마세요. 한두 가지만 빌려 오고 나머지는 내 서비스에 맞게 채우면 돼요.</p>
+  </section>
+</div>
+
+<footer class="wrap">
+  SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a>
+</footer>
+
+<script>
+{
+const S=[
+ {n:'Linear',u:'https://linear.app',d:'linear.app',see:'거의 검정인 배경에 흰 글자와 회색 글자만 있어요. 강조색 없이 글자 밝기만으로 뭘 먼저 읽을지 정해 줘요. 첫 화면 아래에는 실제 제품 화면을 크게 깔았어요.',ask:'배경은 거의 검정, 글자는 흰색과 회색 두세 단계만 써 줘. 강조색은 빼고, 첫 화면 아래에 실제 앱 화면을 크게 넣어 줘.'},
+ {n:'Raycast',u:'https://www.raycast.com',d:'raycast.com',see:'검은 바탕에 빨간 빛줄기 하나로 첫 화면이 끝나요. 색을 하나만 쓰는 대신 크게 쓰면 이렇게 기억에 남아요.',ask:'배경은 검정, 포인트 색은 빨강 하나만. 그 색은 첫 화면의 큰 그래픽 하나에만 쓰고 버튼과 글자는 흰색으로 해 줘.'},
+ {n:'Toss',u:'https://toss.im',d:'toss.im',see:'사진 한 장을 화면 가득 깔고 짧은 문장 하나만 얹었어요. 한국어 큰 제목을 어디서 끊는지 보기 좋은 곳이에요.',ask:'첫 화면은 사람 사진 한 장으로 꽉 채우고, 그 위에 열 자 안팎 문장 하나만 올려 줘. 버튼은 위쪽 메뉴에만 둬.'},
+ {n:'AirPods Pro',u:'https://www.apple.com/airpods-pro/',d:'apple.com/airpods-pro',see:'스크롤할 때마다 제품 장면이 바뀌어요. 글자는 짧고 제품이 주인공이에요. 상세 페이지 짤 때 구조를 보기 좋아요.',ask:'스크롤하면 섹션마다 제품 이미지가 크게 바뀌게 해 줘. 섹션마다 제목 한 줄, 설명 한 줄만 넣어.'},
+ {n:'teenage engineering',u:'https://teenage.engineering',d:'teenage.engineering',see:'물건을 전부 흰 석고처럼 같은 색으로 찍어서 격자에 넣었어요. 지금은 칸을 하루에 하나씩 여는 12월 달력이 떠 있어요.',ask:'상품 목록을 같은 크기 정사각형 격자로 만들어 줘. 사진 배경과 색을 하나로 맞추고 칸마다 번호만 작게 달아.'},
+ {n:'Rauno Freiberg',u:'https://rauno.me',d:'rauno.me',see:'자기소개 한 문장이 첫 화면의 전부예요. 노란 원 하나로 분위기를 다 잡았어요.',ask:'포트폴리오 첫 화면에는 내 이름이 들어간 자기소개 한 문장만 크게 써 줘. 장식은 색이 있는 원 하나만.'},
+ {n:'Dennis Snellenberg',u:'https://dennissnellenberg.com',d:'dennissnellenberg.com',see:'사진 위로 아주 큰 이름이 옆으로 흘러가요. 프리랜서 포트폴리오 첫 화면의 정석 같은 구성이에요.',ask:'첫 화면에 내 사진을 크게 깔고, 이름을 화면 폭보다 크게 써서 옆으로 천천히 흘러가게 해 줘.'},
+ {n:'Lusion',u:'https://lusion.co',d:'lusion.co',see:'3D 물체가 카드 안을 가득 채우고 움직여요. 위에는 소개 한 문장뿐이에요. 3D를 쓰고 싶을 때 어디까지 덜어낼지 보기 좋아요.',ask:'three.js로 첫 화면 가운데 둥근 카드 안에 3D 물체 여러 개가 천천히 움직이게 해 줘. 위에는 한 문장 소개만.'},
+ {n:'Igloo Inc.',u:'https://www.igloo.inc',d:'igloo.inc',see:'색을 거의 빼고 회색 3D 장면 하나로 첫 화면을 채웠어요. 글자는 고정폭 글씨로 작게, 구석에만 있어요.',ask:'회색 톤 3D 장면 하나로 첫 화면을 채우고, 글자는 고정폭 서체로 작게 해서 네 귀퉁이에만 둬 줘.'},
+ {n:'Poolsuite',u:'https://poolsuite.net',d:'poolsuite.net',see:'옛날 맥 화면을 그대로 살린 음악 사이트예요. 창, 버튼, 아이콘까지 끝까지 맞춰서 장난처럼 안 보여요.',ask:'1990년대 맥 운영체제처럼 회색 창, 얇은 테두리, 픽셀 아이콘으로 화면을 만들어 줘. 배경은 연분홍.'}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nn=i=>String(i+1).padStart(2,'0');
+document.getElementById('jump').innerHTML=S.map((s,i)=>`<li><a href="#s${i+1}"><b>${i+1}</b>${esc(s.n)}</a></li>`).join('');
+document.getElementById('list').innerHTML=S.map((s,i)=>`<article id="s${i+1}">
+  <p class="no">${nn(i)}</p>
+  <h2>${esc(s.n)}</h2>
+  <a class="shot" href="${s.u}" target="_blank" rel="noopener"><img src="img/${nn(i)}.jpg" width="960" height="600" alt="${esc(s.n)} 첫 화면" loading="${i<2?'eager':'lazy'}"></a>
+  <p class="see">${esc(s.see)}</p>
+  <div class="ask"><span class="k">AI한테 이렇게</span><p id="a${i}">${esc(s.ask)}</p></div>
+  <div class="acts"><a class="btn go" href="${s.u}" target="_blank" rel="noopener">사이트 열기</a><button class="btn cp" type="button" data-i="${i}">문장 복사</button><span class="url">${esc(s.d)}</span></div>
+</article>`).join('');
+document.getElementById('list').addEventListener('click',async e=>{
+  const b=e.target.closest('.cp'); if(!b) return;
+  const p=document.getElementById('a'+b.dataset.i);
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='복사했어요'}
+  catch(err){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택해 뒀어요'}
+  setTimeout(()=>b.textContent='문장 복사',2200);
+});
+}
+</script>
+</body>
+</html>
