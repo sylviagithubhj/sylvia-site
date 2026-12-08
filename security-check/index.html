@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배포 전 보안 점검 프롬프트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 8px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 10px;color:var(--sub);max-width:36em}
+section{border-top:1px solid var(--line);padding:36px 0 30px}
+.no{font-size:14px;font-weight:800;color:var(--acc-ink);margin:0 0 4px}
+h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 12px}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list b{display:block}
+ul.list span{color:var(--sub);font-size:15.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ba div{padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ba small{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.ba .x{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.ask{margin:16px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px}
+.ask .k{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.ask pre{margin:0 0 12px;white-space:pre-wrap;font:15.5px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}
+.cp{background:none;color:var(--ink);border:1px solid var(--line)}
+.cp:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.url{font-size:14px;color:var(--sub)}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:800}
+td.x{color:var(--sub);text-decoration:line-through;text-decoration-color:#e5484d}
+td b{color:var(--acc-ink)}
+.tip{margin:8px 0 0;padding:clamp(20px,4vw,28px);border:1px solid var(--line);border-radius:20px}
+.tip h2{font-size:21px;margin:0 0 8px}.tip p{margin:0;color:var(--sub)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<header class="wrap"><p class="by">SylviaLab · @sylvia.global</p><h1>배포 전 보안 점검 프롬프트</h1><p class="lead">바이브코딩으로 만든 앱을 올리기 전에 AI한테 확인시키는 세 가지예요. 프롬프트는 그대로 복사해서 쓰면 돼요.</p></header>
+<main class="wrap"><section><p class="no">01</p><h2>밖에 드러난 비밀 키</h2><p>화면 쪽 코드에 키가 있으면 누구나 브라우저에서 열어 볼 수 있어요. 남이 그 키로 쓴 비용은 내 계정으로 나가요.</p><div class="ask"><span class="k">AI한테 이렇게</span><pre id="s1">이 프로젝트에서 브라우저로 보내지는 코드에 비밀 키가 들어 있는지 찾아 줘.
+API 키, 토큰, 비밀번호, 데이터베이스 주소처럼 남이 보면 안 되는 값이 대상이야.
+찾으면 파일 이름과 줄 번호를 알려 주고, 서버 쪽으로 옮기는 방법을 설명해 줘.</pre><button class="btn cp" type="button" data-copy="s1">그대로 복사</button></div><h3>직접 해 보기</h3><p>배포한 사이트에서 개발자 도구를 열고 소스에서 key, token, secret을 검색해 보세요.</p></section><section><p class="no">02</p><h2>로그인 없이 관리자 기능</h2><div class="ask"><span class="k">AI한테 이렇게</span><pre id="s2">로그인하지 않은 사람이 관리자 기능에 들어갈 수 있는지 확인해 줘.
+관리자 페이지 주소, 관리자만 써야 하는 API를 전부 찾아서
+각각 서버에서 로그인과 권한을 확인하는지 표로 정리해 줘.</pre><button class="btn cp" type="button" data-copy="s2">그대로 복사</button></div><h3>직접 해 보기</h3><p>로그아웃한 상태로 /admin 같은 관리자 주소를 주소창에 직접 쳐 보세요.</p></section><section><p class="no">03</p><h2>남의 데이터 고치기·지우기</h2><div class="ask"><span class="k">AI한테 이렇게</span><pre id="s3">로그인한 사용자가 다른 사람의 데이터를 보거나 고치거나 지울 수 있는지 확인해 줘.
+주소나 요청에 들어가는 id를 바꿨을 때 서버가 막는지,
+데이터를 읽고 쓰는 모든 곳을 표로 정리해 줘.</pre><button class="btn cp" type="button" data-copy="s3">그대로 복사</button></div><h3>직접 해 보기</h3><p>계정 두 개를 만들고, 한 계정에서 다른 계정 글의 주소나 번호를 넣어 열어 보세요.</p></section><div class="tip"><h2>AI 답만으로 안전이 보장되진 않아요</h2><p>AI가 "문제없어요"라고 해도 빠뜨린 곳이 있을 수 있어요. 위의 직접 해 보기는 꼭 한 번씩 해 보세요. 결제나 개인정보를 다루는 서비스라면 사람에게 한 번 더 봐 달라고 하는 게 안전해요.</p></div></main>
+<footer class="wrap">SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=document.getElementById(b.dataset.copy);const t=b.textContent;
+try{await navigator.clipboard.writeText(p.innerText);b.textContent='복사했어요'}catch(err){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택해 뒀어요'}
+setTimeout(()=>b.textContent=t,2200)});
+</script></body></html>
