@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상황별 버튼 문구 모음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 8px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 10px;color:var(--sub);max-width:36em}
+section{border-top:1px solid var(--line);padding:36px 0 30px}
+.no{font-size:14px;font-weight:800;color:var(--acc-ink);margin:0 0 4px}
+h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 12px}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list b{display:block}
+ul.list span{color:var(--sub);font-size:15.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ba div{padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ba small{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.ba .x{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.ask{margin:16px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px}
+.ask .k{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.ask pre{margin:0 0 12px;white-space:pre-wrap;font:15.5px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}
+.cp{background:none;color:var(--ink);border:1px solid var(--line)}
+.cp:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.url{font-size:14px;color:var(--sub)}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:800}
+td.x{color:var(--sub);text-decoration:line-through;text-decoration-color:#e5484d}
+td b{color:var(--acc-ink)}
+.tip{margin:8px 0 0;padding:clamp(20px,4vw,28px);border:1px solid var(--line);border-radius:20px}
+.tip h2{font-size:21px;margin:0 0 8px}.tip p{margin:0;color:var(--sub)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<header class="wrap"><p class="by">SylviaLab · @sylvia.global</p><h1>상황별 버튼 문구 모음</h1><p class="lead">'확인' 대신 쓸 수 있는 버튼 글자를 모았어요. 누르면 무슨 일이 생기는지 버튼만 보고 알 수 있게요.</p></header>
+<main class="wrap"><section><p class="no">모음</p><h2>확인 대신 이렇게</h2><table><thead><tr><th>상황</th><th>이렇게 말고</th><th>이렇게</th></tr></thead><tbody><tr><td>결제</td><td class="x">확인</td><td><b>38,000원 결제하기</b></td></tr><tr><td>예약</td><td class="x">확인</td><td><b>예약 완료하기</b></td></tr><tr><td>삭제</td><td class="x">확인</td><td><b>계정 삭제하기</b></td></tr><tr><td>저장</td><td class="x">완료</td><td><b>저장하기</b></td></tr><tr><td>회원가입</td><td class="x">다음</td><td><b>가입하고 시작하기</b></td></tr><tr><td>신청서 제출</td><td class="x">확인</td><td><b>신청서 보내기</b></td></tr><tr><td>나가기 확인창</td><td class="x">확인 / 취소</td><td><b>나가기 / 계속 쓰기</b></td></tr><tr><td>구독 해지</td><td class="x">확인</td><td><b>구독 해지하기</b></td></tr><tr><td>결제 실패</td><td class="x">확인</td><td><b>다른 카드로 결제하기</b></td></tr><tr><td>오류 안내</td><td class="x">확인</td><td><b>다시 시도하기</b></td></tr></tbody></table></section><section><p class="no">규칙</p><h2>버튼 글자 정하는 법</h2><ul class="list"><li><b>누르면 생기는 일을 그대로</b><span>동사로 끝내요. 결제하기, 보내기, 삭제하기</span></li><li><b>되돌릴 수 없으면 더 분명하게</b><span>삭제하기보다 계정 삭제하기. 빨간색은 이런 버튼에만</span></li><li><b>확인창 버튼 두 개는 둘 다 동사로</b><span>확인/취소 대신 나가기/계속 쓰기</span></li><li><b>금액이 있으면 금액도</b><span>결제하기보다 38,000원 결제하기</span></li></ul></section><section><p class="no">AI한테</p><h2>화면 만들 때 붙여 넣기</h2><div class="ask"><span class="k">그대로 붙여 넣기</span><pre id="b1">버튼 글자는 &#x27;확인&#x27;, &#x27;완료&#x27;, &#x27;다음&#x27;처럼 뭉뚱그려 쓰지 마.
+누르면 생기는 일을 동사로 써 줘. (예: 결제하기, 예약 완료하기, 계정 삭제하기)
+되돌릴 수 없는 버튼은 무엇이 사라지는지 안내 문장도 같이 넣어 줘.</pre><button class="btn cp" type="button" data-copy="b1">그대로 복사</button></div></section></main>
+<footer class="wrap">SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=document.getElementById(b.dataset.copy);const t=b.textContent;
+try{await navigator.clipboard.writeText(p.innerText);b.textContent='복사했어요'}catch(err){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택해 뒀어요'}
+setTimeout(()=>b.textContent=t,2200)});
+</script></body></html>

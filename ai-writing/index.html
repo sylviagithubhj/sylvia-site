@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 글쓰기 금지어 리스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 8px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 10px;color:var(--sub);max-width:36em}
+section{border-top:1px solid var(--line);padding:36px 0 30px}
+.no{font-size:14px;font-weight:800;color:var(--acc-ink);margin:0 0 4px}
+h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 12px}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list b{display:block}
+ul.list span{color:var(--sub);font-size:15.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ba div{padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ba small{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.ba .x{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.ask{margin:16px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px}
+.ask .k{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.ask pre{margin:0 0 12px;white-space:pre-wrap;font:15.5px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}
+.cp{background:none;color:var(--ink);border:1px solid var(--line)}
+.cp:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.url{font-size:14px;color:var(--sub)}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:800}
+td.x{color:var(--sub);text-decoration:line-through;text-decoration-color:#e5484d}
+td b{color:var(--acc-ink)}
+.tip{margin:8px 0 0;padding:clamp(20px,4vw,28px);border:1px solid var(--line);border-radius:20px}
+.tip h2{font-size:21px;margin:0 0 8px}.tip p{margin:0;color:var(--sub)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<header class="wrap"><p class="by">SylviaLab · @sylvia.global</p><h1>AI 글쓰기 금지어 리스트</h1><p class="lead">릴스에서 말한 세 가지 말고도 AI가 자주 쓰는 표현을 모았어요. 오른쪽은 대신 쓰는 방법이에요.</p></header>
+<main class="wrap"><section><p class="no">01</p><h2>어색한 연결</h2><ul class="list"><li><b>~을 통해</b><span>이번 프로젝트를 통해 배웠다 → 이번 프로젝트에서 배웠다</span></li><li><b>~에 있어(서)</b><span>디자인에 있어 중요한 것 → 디자인할 때 먼저 볼 것</span></li><li><b>~에 대해</b><span>사용자에 대해 조사했다 → 사용자 다섯 명을 만났다</span></li><li><b>~를 위해</b><span>편의를 위해 → 덜 헤매게 하려고</span></li></ul></section><section><p class="no">02</p><h2>없는 대조 만들기</h2><ul class="list"><li><b>단순히 A가 아니라 B</b><span>A를 지우고 B만 남겨요</span></li><li><b>A뿐만 아니라 B</b><span>둘 다 말하고 싶으면 그냥 'A도 하고 B도 해요'</span></li><li><b>A를 넘어 B</b><span>넘을 게 없으면 B만 쓰면 돼요</span></li></ul></section><section><p class="no">03</p><h2>예고하고 정리하기</h2><ul class="list"><li><b>핵심은</b><span>핵심을 바로 말하면 돼요</span></li><li><b>정리하면, 결론적으로</b><span>앞에서 다 읽었어요. 마지막 문단째로 지워 보세요</span></li><li><b>한 가지 분명한 것은</b><span>분명한 그것만 쓰세요</span></li></ul></section><section><p class="no">04</p><h2>속 빈 칭찬말</h2><ul class="list"><li><b>의미 있는, 효과적인, 중요한</b><span>무엇이 어떻게 좋은지 숫자나 장면으로</span></li><li><b>인사이트, 여정, 혁신</b><span>내가 본 것, 겪은 일로 바꿔요</span></li></ul></section><section><p class="no">05</p><h2>발 빼는 말끝</h2><ul class="list"><li><b>~할 수 있습니다</b><span>확실하면 '~해요'로 끝내요</span></li><li><b>~라고 볼 수 있습니다</b><span>보는 사람이 나라면 '~예요'</span></li></ul></section><section><p class="no">예시</p><h2>릴스에 나온 자기소개서, 이렇게 고쳤어요</h2>
+<div class="ba"><div><small>AI가 쓴 글</small><span class="x">이번 프로젝트를 통해 단순히 화면이 아니라 경험을 설계했습니다. 핵심은 사용자입니다.</span></div>
+<div><small>고친 글</small>이번 프로젝트에서는 화면을 그리기 전에 쓰는 사람의 하루부터 먼저 봤어요.</div></div></section><section><p class="no">그대로 붙여 넣기</p><h2>AI한테 먼저 주는 문장</h2><p>글을 시키기 전에 이 문단부터 붙여 넣어요. 다 쓴 글을 다시 넣고 "이 규칙 어긴 데 찾아 줘"라고 해도 돼요.</p><div class="ask"><span class="k">AI한테 이렇게</span><pre id="p1">글을 쓸 때 아래 표현은 쓰지 마.
+- ~을 통해, ~에 있어, ~에 대해, ~를 위해
+- 단순히 A가 아니라 B, A뿐만 아니라 B, A를 넘어 B
+- 핵심은, 정리하면, 결론적으로, 한 가지 분명한 것은
+- 의미 있는, 효과적인, 인사이트, 여정, 혁신
+- ~할 수 있습니다, ~라고 볼 수 있습니다
+마지막에 요약 문단을 붙이지 말고, 내가 겪은 장면이나 숫자가 없으면 [여기에 실제 사례]라고 빈칸으로 남겨 줘.</pre><button class="btn cp" type="button" data-copy="p1">그대로 복사</button></div></section><div class="tip"><h2>지워도 뜻이 통하면 원래 없어도 되는 말이에요</h2><p>목록에 없는 표현이라도 아무 글에나 넣을 수 있는 문장이면 같은 문제예요. 한 문장씩 지워 보고 읽어 보세요.</p></div></main>
+<footer class="wrap">SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=document.getElementById(b.dataset.copy);const t=b.textContent;
+try{await navigator.clipboard.writeText(p.innerText);b.textContent='복사했어요'}catch(err){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택해 뒀어요'}
+setTimeout(()=>b.textContent=t,2200)});
+</script></body></html>

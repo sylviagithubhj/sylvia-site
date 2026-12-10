@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>움직이는 트리 카드 프롬프트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1c1b1a,#f1eee9);--sub:light-dark(#6b665f,#a9a39a);--line:light-dark(#e8e4de,#2d2b28);--soft:light-dark(#f6f3ef,#1d1c1a);--acc:#d97757;--acc-ink:light-dark(#b5552f,#f0956f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(36px,7vw,72px) 0 8px}
+.by{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 10px;color:var(--sub);max-width:36em}
+section{border-top:1px solid var(--line);padding:36px 0 30px}
+.no{font-size:14px;font-weight:800;color:var(--acc-ink);margin:0 0 4px}
+h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 12px}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list b{display:block}
+ul.list span{color:var(--sub);font-size:15.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ba div{padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ba small{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.ba .x{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.ask{margin:16px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px}
+.ask .k{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.ask pre{margin:0 0 12px;white-space:pre-wrap;font:15.5px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}
+.cp{background:none;color:var(--ink);border:1px solid var(--line)}
+.cp:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.url{font-size:14px;color:var(--sub)}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:800}
+td.x{color:var(--sub);text-decoration:line-through;text-decoration-color:#e5484d}
+td b{color:var(--acc-ink)}
+.tip{margin:8px 0 0;padding:clamp(20px,4vw,28px);border:1px solid var(--line);border-radius:20px}
+.tip h2{font-size:21px;margin:0 0 8px}.tip p{margin:0;color:var(--sub)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<header class="wrap"><p class="by">SylviaLab · @sylvia.global</p><h1>움직이는 트리 카드 프롬프트</h1><p class="lead">릴스에서 보여 드린 트리 카드는 클로드한테 말로 설명해서 만들었어요. 제가 입력한 문장 그대로 드릴게요.</p></header>
+<main class="wrap"><section><a class="shot" style="max-width:320px"><img src="img/card.jpg" width="430" height="750" alt="초록 밤하늘 카드 가운데에서 장식 달린 트리가 돌아가고 꼭대기 별이 빛나는 모습" loading="eager" style="aspect-ratio:auto"></a></section><section><h2>클로드한테 한 말</h2><p>트리 영상을 같이 넣고 이 여섯 줄을 붙여 넣으면 돼요. 코드는 클로드가 다 써 줘요.</p><div class="ask"><span class="k">그대로 붙여 넣기</span><pre id="p1">크리스마스 카드를 웹페이지로 만들어 줘.
+짙은 초록 밤에 눈이 천천히 내리고,
+가운데엔 내가 준 영상에서 트리만 오려서 돌아가게 넣어 줘.
+트리를 누르면 그 자리에 장식이 하나씩 달려.
+꼭대기 별을 누르면 별이 빛나고 전구가 반짝여.
+맨 아래 버튼을 누르면 꾸민 그대로 링크가 복사돼.</pre><button class="btn cp" type="button" data-copy="p1">그대로 복사</button></div></section><section><h2>트리 영상은 이렇게 만들었어요</h2><p>Tripo라는 3D 만드는 AI 서비스에서 장식 달린 트리를 만들고, 한 바퀴 도는 영상으로 받았어요. 영상에서 트리만 오리는 일은 제 컴퓨터 파일을 다룰 수 있는 Claude Code에서 시켰어요. 일반 대화창에서는 영상을 못 받을 수도 있어요. 그럴 땐 셋째 줄을 빼고 붙여 넣으세요. 그림으로 그린 트리 카드가 나와요.</p></section><section><h2>받는 사람 이름 넣기</h2><p>카드가 나오면 이어서 이렇게 말해 보세요.</p><div class="ask"><span class="k">이어서 한 줄</span><pre id="p2">카드 맨 위에 &#x27;지수에게&#x27;처럼 받는 사람 이름을 넣어 줘.</pre><button class="btn cp" type="button" data-copy="p2">그대로 복사</button></div></section><section><h2>마음에 안 들면 한 줄씩</h2><p>처음부터 다시 쓰지 말고 바꾸고 싶은 것만 말하면 돼요.</p><div class="ask"><span class="k">이런 식으로</span><pre id="p3">장식 색은 금색이랑 빨간색만 써 줘.
+눈을 조금 더 많이 내려 줘.
+배경을 남색 밤하늘로 바꿔 줘.</pre><button class="btn cp" type="button" data-copy="p3">복사</button></div></section><div class="tip"><h2>친구한테 링크로 보내려면</h2><p>클로드 화면 안에서는 링크 복사 버튼이 제대로 안 될 수 있어요. 카드를 웹에 올려야 친구도 열 수 있거든요. 클로드한테 "이 카드를 웹에 올려서 링크로 보내는 방법 알려 줘"라고 물어보면 순서대로 알려 줘요.</p></div></main>
+<footer class="wrap">SylviaLab · <a href="https://www.instagram.com/sylvia.global/">@sylvia.global</a></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=document.getElementById(b.dataset.copy);const t=b.textContent;
+try{await navigator.clipboard.writeText(p.innerText);b.textContent='복사했어요'}catch(err){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택해 뒀어요'}
+setTimeout(()=>b.textContent=t,2200)});
+</script></body></html>
