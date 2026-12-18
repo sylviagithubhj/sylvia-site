@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 디자인씽킹 OX 퀴즈 · SylviaLab</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="AI 디자인씽킹 수업 내용을 복습하는 10문항 O/X 퀴즈 페이지입니다. 이름을 입력하고 시작하면 한 문제씩 O 또는 X를 눌러 답하고, 바로 정답과 짧은 해설을 확인합니다. 마지막에 이름과 점수, 문항별 결과가 나오는 퀴즈 카드 형식으로, 쪽지시험이나 복습 퀴즈와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2233ff,#0d1340);--card:light-dark(#fff,#161c4a);--ink:light-dark(#10132b,#eef0ff);--soft:light-dark(#5b5f7a,#aab0d6);--line:light-dark(#e3e5f2,#2b3270);--o:#2233ff;--ob:light-dark(#2233ff,#5866ff);--x:#ff4b2b;--good:light-dark(#e7ebff,#232c78);--bad:light-dark(#ffe9e4,#4a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+h1,h2,.big{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{width:100%;max-width:640px;color:#fff;margin-bottom:18px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(32px,7vw,48px)}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+.mark{font-family:'Black Han Sans';font-size:clamp(44px,10vw,64px);line-height:1;letter-spacing:4px}
+.mark b{color:#fff;font-weight:400}.mark i{color:var(--x);font-style:normal}
+main{width:100%;max-width:640px;background:var(--card);border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+</style>
+<header>
+  <div><h1>AI 디자인씽킹<br>OX 퀴즈</h1><p>10문항 · 문제를 읽고 맞으면 O, 틀리면 X</p><p style="font-size:13px;opacity:.7;margin-top:2px">SylviaLab</p></div>
+  <div class="mark" aria-hidden="true"><b>O</b><i>X</i></div>
+</header>
+
+<style>
+label{display:block;font-weight:700;margin-bottom:8px}
+.field{width:100%;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.field:focus{border-color:var(--ob);outline:none}
+.go{margin-top:16px;width:100%;min-height:56px;border-radius:14px;background:var(--ob);color:#fff;font-size:18px;font-weight:700}
+.go:disabled{opacity:.4;cursor:default}
+.hint{color:var(--soft);font-size:14px;margin:10px 0 0}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 22px}
+.bar span{display:block;height:100%;background:var(--ob);transition:width .3s}
+.top{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;font-weight:500}
+.q{font-size:clamp(20px,4.6vw,24px);font-weight:700;line-height:1.5;margin:0 0 24px;min-height:3em}
+.ox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ox button{min-height:120px;border-radius:20px;font-family:'Black Han Sans';font-size:72px;line-height:1;color:#fff;transition:transform .15s,opacity .2s}
+.ox button:hover:not(:disabled){transform:translateY(-3px)}
+.ox .o{background:var(--o)}.ox .x{background:var(--x)}
+.ox button:disabled{opacity:.25;cursor:default}
+.ox button.pick{opacity:1;box-shadow:0 0 0 5px var(--card),0 0 0 9px currentColor}
+.ox .o.pick{color:#fff;box-shadow:0 0 0 5px var(--card),0 0 0 9px var(--o)}
+.ox .x.pick{box-shadow:0 0 0 5px var(--card),0 0 0 9px var(--x)}
+.fb{margin-top:20px;border-radius:16px;padding:16px 18px}
+.fb.ok{background:var(--good)}.fb.no{background:var(--bad)}
+.fb h2{font-size:24px;margin-bottom:6px}
+.fb p{margin:0}
+.score{text-align:center;padding:8px 0 18px}
+.score .big{font-size:clamp(64px,18vw,96px);color:var(--ob)}
+.score .big small{font-size:.4em;color:var(--soft)}
+.score p{margin:6px 0 0;font-size:18px}
+ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+ol li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol .r{font-family:'Black Han Sans';font-size:26px;text-align:center;line-height:1.2}
+ol .r.ok{color:var(--ob)}ol .r.no{color:var(--x)}
+ol strong{display:block;font-weight:500}
+ol span{color:var(--soft);font-size:14px}
+.again{background:transparent;color:var(--ob);border:2px solid var(--ob)}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<script>
+{
+const Q=[
+ ["디자인씽킹은 사용자를 중심에 두고 문제를 해결하는 방법이다.",true,"디자인씽킹은 기술이나 디자이너의 취향이 아니라, 실제 사용자의 문제와 필요에서 출발합니다."],
+ ["디자인씽킹의 5단계는 공감 → 아이디어 발상 → 문제 정의 → 프로토타입 → 테스트 순서로 진행된다.",false,"올바른 순서는 공감 → 문제 정의 → 아이디어 발상 → 프로토타입 → 테스트입니다. 문제를 먼저 분명히 해야 아이디어가 방향을 잃지 않아요."],
+ ["공감 단계에서는 사용자를 관찰하고 인터뷰하며 그들의 경험과 요구를 이해한다.",true,"공감 단계는 무언가를 만들기 전에 사용자를 깊이 이해하는 단계입니다."],
+ ["프롬프트는 AI가 만든 결과물을 저장해 두는 기능이다.",false,"프롬프트는 AI에게 무엇을, 어떤 조건으로 해 달라고 전하는 입력입니다. 구체적일수록 원하는 결과에 가까워져요."],
+ ["문제 정의 단계에서는 사용자 조사 결과를 바탕으로 해결해야 할 핵심 문제를 분명히 한다.",true,"공감 단계에서 모은 내용을 정리해 '우리가 풀어야 할 진짜 문제'를 좁히는 단계입니다."],
+ ["아이디어 발상 단계에서는 AI가 처음 제안한 아이디어를 바로 최종안으로 정하는 것이 효율적이다.",false,"이 단계에서 AI는 다양한 관점을 넓게 탐색하는 도구입니다. 어떤 아이디어를 고를지는 디자이너가 판단해요."],
+ ["프로토타입은 완성된 제품을 바로 판매하기 위해 만든다.",false,"프로토타입은 아이디어를 눈에 보이게 만들어 사용자에게 빠르게 검증받기 위한 시제품입니다."],
+ ["AI가 만든 정보나 디자인은 정확성과 저작권을 검토하고, 필요한 부분을 고쳐서 써야 한다.",true,"AI는 틀린 내용을 그럴듯하게 만들기도 하고 저작권 문제가 있을 수도 있어서, 꼭 확인하고 다듬어야 합니다."],
+ ["사용성 테스트에서 사용자가 같은 기능을 계속 어려워한다면, 사용자의 능력이 부족하기 때문이다.",false,"같은 곳에서 계속 막힌다면 디자인의 문제입니다. 원인을 찾아 고치고 다시 테스트해요."],
+ ["AI 시대의 디자이너에게는 문제를 정의하고 AI의 결과를 비판적으로 판단해 결정하는 능력이 중요하다.",true,"도구 이름을 많이 아는 것보다, 무엇이 문제인지 정하고 AI 결과 중 무엇을 쓸지 판단하는 힘이 더 중요해집니다."]
+];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={step:'name',name:'',i:0,ans:[]};
+const hot=window.claude?.hot;
+hot?.snapshot(()=>S);
+
+function render(){
+  if(S.step==='name'){
+    app.innerHTML=`<form id="f"><label for="nm">이름을 입력하세요</label>
+      <input class="field" id="nm" autocomplete="off" maxlength="20" placeholder="예: 김디자인" value="${esc(S.name)}">
+      <button class="go" id="start" ${S.name.trim()?'':'disabled'}>퀴즈 시작</button>
+      <p class="hint">문제마다 O 또는 X를 누르면 바로 정답과 해설이 나와요.</p></form>`;
+    const nm=document.getElementById('nm'),bt=document.getElementById('start');
+    nm.addEventListener('input',()=>{S.name=nm.value;bt.disabled=!nm.value.trim()});
+    document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();if(!S.name.trim())return;S.name=S.name.trim();S.step='quiz';render()});
+    nm.focus();
+    return;
+  }
+  if(S.step==='quiz'){
+    const [q,a,ex]=Q[S.i],my=S.ans[S.i],done=my!==undefined;
+    const ok=my===a;
+    app.innerHTML=`<div class="top"><span>${esc(S.name)} 님</span><span>${S.i+1} / ${Q.length}</span></div>
+      <div class="bar"><span style="width:${(S.i+(done?1:0))/Q.length*100}%"></span></div>
+      <p class="q">${S.i+1}. ${esc(q)}</p>
+      <div class="ox">
+        <button class="o ${my===true?'pick':''}" data-v="1" aria-label="O, 맞다" ${done?'disabled':''}>O</button>
+        <button class="x ${my===false?'pick':''}" data-v="0" aria-label="X, 틀리다" ${done?'disabled':''}>X</button>
+      </div>
+      ${done?`<div class="fb ${ok?'ok':'no'}"><h2>${ok?'정답이에요!':'아쉬워요, 정답은 '+(a?'O':'X')}</h2><p>${esc(ex)}</p></div>
+      <button class="go" id="next">${S.i<Q.length-1?'다음 문제':'결과 보기'}</button>`:''}`;
+    app.querySelectorAll('.ox button').forEach(b=>b.addEventListener('click',()=>{if(S.ans[S.i]!==undefined)return;S.ans[S.i]=b.dataset.v==='1';render();document.getElementById('next')?.focus()}));
+    document.getElementById('next')?.addEventListener('click',()=>{if(S.i<Q.length-1)S.i++;else S.step='result';render();scrollTo({top:0})});
+    return;
+  }
+  const n=Q.filter((x,k)=>S.ans[k]===x[1]).length;
+  const msg=n===10?'완벽해요! 모두 맞혔어요.':n>=8?'아주 잘했어요!':n>=5?'좋아요, 틀린 문제만 다시 볼까요?':'해설을 읽고 한 번 더 도전해 봐요.';
+  app.innerHTML=`<div class="score"><div class="top" style="justify-content:center">${esc(S.name)} 님의 점수</div>
+      <div class="big">${n*10}<small> / 100</small></div><p>${msg}</p></div>
+    <ol>${Q.map((x,k)=>{const ok=S.ans[k]===x[1];return `<li><div class="r ${ok?'ok':'no'}">${ok?'O':'X'}</div><div><strong>${k+1}. ${esc(x[0])}</strong><span>정답 ${x[1]?'O':'X'} · ${esc(x[2])}</span></div></li>`}).join('')}</ol>
+    <button class="go again" id="re">다시 풀기</button>`;
+  document.getElementById('re').addEventListener('click',()=>{S={step:'quiz',name:S.name,i:0,ans:[]};render();scrollTo({top:0})});
+}
+function start(d){if(d&&d.step)S=d;render()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
