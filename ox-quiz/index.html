@@ -67,6 +67,7 @@ ol .r{font-family:'Black Han Sans';font-size:26px;text-align:center;line-height:
 ol .r.ok{color:var(--ob)}ol .r.no{color:var(--x)}
 ol strong{display:block;font-weight:500}
 ol span{color:var(--soft);font-size:14px}
+.retry{background:none;color:var(--ob);font-weight:700;text-decoration:underline;padding:8px 4px;min-height:44px}
 .again{background:transparent;color:var(--ob);border:2px solid var(--ob)}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -121,11 +122,28 @@ function render(){
   }
   const n=Q.filter((x,k)=>S.ans[k]===x[1]).length;
   const msg=n===10?'완벽해요! 모두 맞혔어요.':n>=8?'아주 잘했어요!':n>=5?'좋아요, 틀린 문제만 다시 볼까요?':'해설을 읽고 한 번 더 도전해 봐요.';
+  if(!S.sent&&!sending)send();
   app.innerHTML=`<div class="score"><div class="top" style="justify-content:center">${esc(S.name)} 님의 점수</div>
-      <div class="big">${n*10}<small> / 100</small></div><p>${msg}</p></div>
+      <div class="big">${n*10}<small> / 100</small></div><p>${msg}</p>
+      <p class="hint" id="st">${S.sent?'결과가 선생님께 전달됐어요.':S.err?'결과를 보내지 못했어요. <button class="retry" id="rt">다시 보내기</button>':'결과를 보내는 중이에요…'}</p></div>
     <ol>${Q.map((x,k)=>{const ok=S.ans[k]===x[1];return `<li><div class="r ${ok?'ok':'no'}">${ok?'O':'X'}</div><div><strong>${k+1}. ${esc(x[0])}</strong><span>정답 ${x[1]?'O':'X'} · ${esc(x[2])}</span></div></li>`}).join('')}</ol>
     <button class="go again" id="re">다시 풀기</button>`;
   document.getElementById('re').addEventListener('click',()=>{S={step:'quiz',name:S.name,i:0,ans:[]};render();scrollTo({top:0})});
+  document.getElementById('rt')?.addEventListener('click',()=>{S.err=false;send();render()});
+}
+const SB='https://zufjegdpshgicgvmzrpj.supabase.co/rest/v1/quiz_results';
+const AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1ZmplZ2Rwc2hnaWNndm16cnBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzM0MzgsImV4cCI6MjExMzEwOTQzOH0.sgZgoCPRrHlScKO2sbDbhXaE6-vqMt5OTi4C-YKcBMA';
+let sending=false;
+async function send(){
+  sending=true;
+  try{
+    const r=await fetch(SB,{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:S.name,answers:Q.map((_,k)=>S.ans[k]?'O':'X').join('')})});
+    if(!r.ok)throw 0;
+    S.sent=true;S.err=false;
+  }catch(e){S.err=true}
+  sending=false;
+  if(S.step==='result')render();
 }
 function start(d){if(d&&d.step)S=d;render()}
 hot?.ready?hot.ready(start):start(hot?.data??{});
