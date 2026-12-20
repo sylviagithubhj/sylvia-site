@@ -231,3 +231,12 @@ form{display:flex;flex-direction:column;gap:18px;max-width:560px}
 .ab-guide strong{font-size:20px;line-height:1.4}
 .ab-guide .d{font-size:15px;line-height:1.6;color:#c9d6ff}
 .ab-guide .go{font-size:14px;color:#8fb0ff}
+.ab-why{display:grid;gap:10px;max-width:980px}
+.ab-why>div{padding:22px;border-radius:14px;background:#121212;border:1px solid var(--line)}
+.ab-why strong{display:block;font-size:17px;margin-bottom:8px;color:#fff}
+.ab-why p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+@media(min-width:768px){.ab-why{grid-template-columns:1fr 1fr}}
+.ab-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:980px}
+.ab-logos span{display:grid;place-items:center;height:72px;border-radius:12px;border:1px solid var(--line);background:#101010}
+.ab-logos img{max-height:26px;max-width:70%;width:auto;opacity:.9}
+@media(min-width:768px){.ab-logos{grid-template-columns:repeat(4,1fr)}}
