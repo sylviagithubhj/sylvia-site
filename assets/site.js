@@ -126,7 +126,7 @@
     ['SylviaLab DESIGN.md', 'design-md/', '자료 · 124개', 'design md 디자인 시스템 토스 배민 stripe linear 색 타이포 프롬프트 claude cursor'],
     ['기업 교육', 'team.html', '기업 · 팀', '기업 교육 팀 워크숍 강연'],
     ['프로젝트 문의', 'contact.html', '문의', '프로젝트 문의 한국 시장 진출 ux 진단'],
-    ['Sylvia 소개', 'about.html', '소개', 'Sylvia 소개 ibm kb 코빗 hri 연구'],
+    ['Sylvia 소개', 'about.html', '소개', 'Sylvia 소개 ibm 금융 hri 연구'],
     ['글', 'writing.html', '글', '글 에세이 브런치']
   ] : [
     ['AI bootcamps', 'bootcamps.html', 'Bootcamp · 3–4 weeks', 'ai product strategy design systems engineering tokens figma mcp cursor claude code react next.js cohort'],
