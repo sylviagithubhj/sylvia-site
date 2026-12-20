@@ -364,7 +364,10 @@ html.inm .vw{display:none}
 .hr .c{font-size:15px;color:var(--sub)}
 .hr .c strong{color:var(--ink);font-weight:700}
 .hr em{font-style:normal;font-weight:700;color:var(--blue)}
-@media(max-width:620px){.hn{gap:8px}.hn div{padding:14px 10px;border-radius:12px}.hn strong{font-size:22px}.hn span{font-size:12.5px}.hr{grid-template-columns:1fr;gap:4px}}
+.hr .c>strong{display:block}
+.ms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ms span{white-space:nowrap;font-size:13.5px;line-height:1.5;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+@media(max-width:620px){.hr{padding:14px 0}.hr .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.hr .nm b{font-size:16.5px}.hr .c>strong{font-size:15px}.ms span{font-size:13px}.hn{gap:8px}.hn div{padding:14px 10px;border-radius:12px}.hn strong{font-size:22px}.hn span{font-size:12.5px}.hr{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="band" id="history">
   <div class="in sec">
@@ -528,7 +531,7 @@ const hist=[
  ['DMC 매력일자리','외국인 취업 과정','<strong>AI 활용 마케팅 강사</strong> · 32시간'],
  ['국민대 · 명지대','대학 특강','<strong>바이브코딩, 포트폴리오 특강</strong>']
 ];
-document.getElementById('hl').innerHTML=hist.map(h=>`<div class="hr"><div><b>${esc(h[0])}</b><small>${esc(h[1])}</small></div><div class="c">${h[2]}</div></div>`).join('');
+document.getElementById('hl').innerHTML=hist.map(h=>{const p=h[2].split(' · ');return `<div class="hr"><div class="nm"><b>${esc(h[0])}</b><small>${esc(h[1])}</small></div><div class="c">${p[0]}${p.length>1?`<span class="ms">${p.slice(1).map(m=>`<span>${m}</span>`).join('')}</span>`:''}</div></div>`}).join('');
 
 
 const imgs=[...document.querySelectorAll('.ph img')],dots=[...document.querySelectorAll('#dots button')];let cur=0,tm;
