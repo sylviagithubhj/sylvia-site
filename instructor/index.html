@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강희주 강사 소개</title>
+<meta name="description" content="프로덕트 디자인 주강사 강희주의 교육 철학, 학생 관리 방식, 강의 이력, 학생들의 합격 소식을 모은 강사 소개 페이지입니다.">
+<meta property="og:title" content="강희주 강사 소개 · SylviaLab">
+<meta property="og:description" content="학생의 성장을 끝까지 책임지는 프로덕트 디자인 주강사, 강희주입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sylvialab.kr/instructor/">
+<meta property="og:image" content="https://sylvialab.kr/profile.jpg">
+<link rel="canonical" href="https://sylvialab.kr/instructor/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1d1f24,#ecedf0);--mute:light-dark(#4b4f59,#b3b6be);--line:light-dark(#e4e4e2,#2a2c31);--blue:#2f5bea;--deep:#1d1f24;--soft:light-dark(#f5f5f4,#1a1b1f);--link:light-dark(#2f5bea,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.25;margin:0;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.scroll{overflow-x:auto}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hd{position:sticky;top:88px}
+.hd small{display:block;font-size:14.5px;font-weight:700;color:var(--link);margin-bottom:10px}
+.hd h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+.hd p{color:var(--mute)}
+.list>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.list>div:last-child{border-bottom:1px solid var(--line)}
+.list b{font-size:17.5px;line-height:1.5}
+.list p{color:var(--mute)}
+.sub{font-size:15px;font-weight:700;margin:44px 0 4px}
+.chart{margin-top:44px}
+.chart .cap{font-size:15px;font-weight:700;margin-bottom:4px}
+.chart .note{font-size:14px;color:var(--mute);margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0}
+.bar span{font-size:15.5px}
+.bar .tr{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;min-width:3px;border-radius:7px;background:var(--blue)}
+.bar.dim .tr i{background:light-dark(#9aa9db,#4a5b99)}
+.bar b{font-size:15.5px;font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
+.waf{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:6px;max-width:520px;margin-top:12px}
+.waf i{aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.waf i.off{background:var(--line)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--blue);margin-top:14px}
+.tl div{position:relative;padding:18px 14px 0 0}
+.tl div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.tl b{display:block;font-size:20px;letter-spacing:-.02em}
+.tl span{display:block;font-size:14.5px;color:var(--mute);line-height:1.5;margin-top:4px}
+@media(max-width:560px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+.stack{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:12px 0 10px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1;order:3}}
+@media(max-width:860px){.sec{grid-template-columns:1fr}.hd{position:static}}
+@media(max-width:560px){.list>div{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+:root{--hb:light-dark(#f5f5f4,#17181b)}
+nav{position:sticky;top:0;z-index:5;background:var(--hb);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:20px;align-items:center}
+nav b{font-size:17px;white-space:nowrap;margin-right:auto}
+nav .scroll{display:flex;gap:20px;font-size:15px}
+nav .scroll a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:8px 0}
+nav .scroll a:hover{color:var(--ink)}
+.hero{background:var(--hb)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero .who{font-size:15.5px;color:var(--mute)}
+.hero h1{font-size:clamp(31px,4.2vw,50px);line-height:1.2;margin:14px 0 18px}
+.hero p{font-size:18px;color:var(--mute);max-width:560px}
+.kw{display:inline-block;margin-top:20px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nums div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.nums strong{display:block;font-size:clamp(26px,4vw,50px);line-height:1;letter-spacing:-.03em;margin-bottom:14px;color:var(--link);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums b{display:block;font-size:17px;line-height:1.4}
+.nums span{display:block;font-size:15px;color:var(--mute);margin-top:4px;line-height:1.45}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr}}
+@media(max-width:440px){.nums div{padding:18px 14px}.nums strong{font-size:25px}}
+@media(max-width:640px){nav{flex-wrap:wrap;gap:4px 20px;padding-bottom:6px}nav .scroll{width:100%;gap:16px;font-size:14.5px;scrollbar-width:none}nav .scroll::-webkit-scrollbar{display:none}}
+nav .scroll a{flex:none}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .in>div:first-child>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .in>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .in>div:first-child>*:nth-child(4){animation-delay:.24s}.hero .in>div:first-child>*:nth-child(5){animation-delay:.32s}
+.nums div{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.nums div:nth-child(1){animation-delay:.25s}.nums div:nth-child(2){animation-delay:.35s}.nums div:nth-child(3){animation-delay:.45s}.nums div:nth-child(4){animation-delay:.55s}
+.nums div,.jobs div,.boards figure,.ltp img,.kkp,.svy,.btn{transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.nums div:hover,.jobs div:hover,.boards figure:hover,.kkp:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(20,24,40,.12)}.ltp img:hover{transform:scale(1.02)}.btn:hover{transform:translateY(-2px)}}
+details.more[open]>*:not(summary){animation:up .4s ease both}
+.waf.pre i{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.waf.pre.go i{transform:scale(1)}
+.stack.pre i{transition:flex-grow .9s cubic-bezier(.2,.7,.2,1)}
+.tl.pre div::before{transform:scale(0);transition:transform .4s ease}.tl.pre.go div::before{transform:scale(1)}
+.tl.pre{border-top-color:transparent;background:linear-gradient(var(--blue),var(--blue)) 0 0/0 3px no-repeat;transition:background-size 1s ease}.tl.pre.go{background-size:100% 3px}
+details.more{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+#partner details.more{background:transparent;border-color:#3a3d45}
+details.more>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font-weight:700;font-size:16px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;flex:none;transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+details.more[open]{padding:0 18px 18px}
+details.more[open]>summary{margin:0 -18px}
+</style>
+<nav>
+  <b>강희주<span class="enm"> · Sylvia Kang</span></b>
+  <a class="ncta" href="#contact">강의 문의</a>
+  <button class="hb" id="hb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+  <div class="scroll"><a href="#profile">경력</a><a href="#history">강의 이력</a><a href="#approach">교육 철학</a><a href="#partner">협업 방식</a><a href="#class">과정 운영</a><a href="#ai">AI 교육</a><a href="#letters">학생들의 편지</a><a href="#project">프로젝트 지도</a><a href="#contact">연락</a></div>
+</nav>
+<div id="mnav" hidden>
+  <a href="#profile">주요 경력</a><a href="#history">강의 이력</a><a href="#approach">교육 철학</a><a href="#partner">협업 방식</a><a href="#class">학생 관리와 과정 운영</a><a href="#ai">AI 교육</a><a href="#letters">학생들의 이야기</a><a href="#project">프로젝트 지도</a><a href="#contact">강의 및 협업 문의</a>
+</div>
+<header class="hero band">
+  <div class="in">
+    <div>
+      <div class="who">프로덕트 디자인 주강사<span class="dk"> · 부산과학기술대학교 겸임교수</span></div>
+      <h1>학생의 성장을 끝까지<br class="m"> 책임지는 <span class="dk">프로덕트 디자인 </span>주강사,<br class="m"> 강희주입니다</h1>
+      <p>글로벌 컨설팅, 금융, 스타트업에서 쌓은 실무 경험으로 교육과정을 설계합니다. 학생마다 다른 성장 속도를 살피고, 기업 프로젝트가 취업 경쟁력으로 이어질 때까지 함께합니다.</p>
+      <div class="kw">KDT 주강사 가능 · 직종 디자인 / 정보기술개발 / 인공지능</div>
+      <div class="btns"><a class="btn" href="#contact">강의 및 협업 문의하기</a><a class="btn o" href="#profile">경력 보기</a><a class="btn o mo" href="#letters">학생 합격 소식 보기</a></div>
+    </div>
+    <div class="nums">
+      <div><strong>1,950시간</strong><b>코드잇 프로덕트 디자인 12기</b><span>7개월 과정 주강사</span></div>
+      <div><strong>91%</strong><b>수강 유지율</b><span>진행 중인 코드잇 12기 32/35명</span></div>
+      <div><strong>13곳</strong><b>함께한 교육기관</b><span>부트캠프, 기업, 대학, 재단</span></div>
+      <div><strong>3급</strong><b><span class="dk">직업능력개발</span>훈련교사 2개 분야</b><span>디자인 · 정보기술개발</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#quals{background:var(--blue);color:#fff;padding-block:24px}
+.qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.qg small{display:block;color:#dbe3ff;font-size:13.5px;margin-bottom:2px}
+.qg b{display:block;font-size:16px;line-height:1.5}
+@media(max-width:820px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.qg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quals" aria-label="강사 자격 요약">
+  <div class="in qg">
+    <div class="kdt"><small>KDT 주강사 가능 직종</small><b>디자인 · 정보기술개발 · 인공지능</b></div>
+    <div><small>직업능력개발훈련교사</small><b>3급 · 디자인, 정보기술개발</b></div>
+    <div><small>NCS 확인강사</small><b>디자인, 인공지능, 블록체인, 정보기술전략·계획, 정보기술개발</b></div>
+    <div><small>실무 경력</small><b>IBM, KB국민은행, 코빗, IGAWorks</b></div>
+    <div><small>학력</small><b>홍익대학교 디자인학 박사과정</b></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="학생 합격 소식 요약">
+  <small>학생들이 증명하는 교육</small>
+  <p class="pq"><b>토스뱅크 최종 합격</b>"한화 최종 마무리 하고 토스뱅크로 최종 결정했습니다!"</p>
+  <p class="pq"><b>의료 B2B 기업 정규직 전환</b>"그때 배웠던 것들이 지금까지도 많은 도움이 되고 있습니다."</p>
+  <a href="#letters">학생들의 이야기 더 보기</a>
+</section>
+<style>
+.aibox{margin-top:48px;border:2px solid var(--blue);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.aik{display:inline-block;background:var(--blue);color:#fff;font-size:13.5px;font-weight:700;padding:3px 12px;border-radius:999px}
+.aih{font-size:clamp(23px,2.6vw,30px);margin:12px 0 4px;line-height:1.3}
+.aip{color:var(--mute);margin:8px 0 20px}
+.ai{display:grid;gap:12px}
+.ai>div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);column-gap:24px;align-items:start}
+.ai>div>.lvl,.ai>div>small,.ai>div>h3{grid-column:1}
+.ai>div>ul{grid-column:2;grid-row:1/span 3}
+.ai>div{background:var(--soft);border-radius:18px;padding:20px}
+.lvl{display:flex;gap:4px;margin-bottom:14px}
+.lvl i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.lvl i.on{background:var(--blue)}
+.ai small{display:block;color:var(--link);font-weight:700;font-size:14px}
+.ai h3{font-size:17.5px;margin:2px 0 10px}
+.ai ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;line-height:1.65}
+.ai li+li{margin-top:6px}
+.rt{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px;min-width:460px}
+.rt caption{text-align:left;font-size:14px;color:var(--mute);margin-bottom:8px}
+.rt th{text-align:left;font-size:14px;color:var(--link);padding:10px 12px;border-bottom:2px solid var(--ink)}
+.rt td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.att{margin-top:28px;border-left:5px solid var(--blue);border-radius:0;padding:6px 0 6px 20px}
+.att small{display:block;font-size:clamp(19px,2.1vw,23px);line-height:1.35;font-weight:800;color:var(--link);margin-bottom:8px}
+.att p{color:var(--mute)}
+@media(max-width:700px){.ai>div{grid-template-columns:1fr}.ai>div>ul{grid-column:1;grid-row:auto;margin-top:4px}}
+.ask{margin-top:36px;background:var(--soft);border-radius:20px;padding:26px 28px}
+.ask small{display:block;color:var(--mute);font-size:14.5px;margin-bottom:12px}
+.ask q{display:block;font-size:19px;font-weight:700;line-height:1.5;quotes:"“" "”"}
+.ask q+q{margin-top:10px}
+
+#project{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.steps div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.steps i{font-style:normal;font-weight:800;color:var(--link);font-size:15px;padding-top:2px}
+.steps b{display:block;font-size:17px}
+.steps p{color:var(--mute);font-size:15.5px}
+.ex{margin-top:36px;background:var(--deep);color:#fff;border-radius:20px;padding:26px 28px}
+.ex small{display:block;color:#b8bbc4;font-size:14px;margin-bottom:12px}
+.ba2{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #3a3d45}
+.ba2 span{font-size:13.5px;color:#9a9da6;padding-top:3px}
+.ba2 p{color:#9a9da6;font-size:16.5px;line-height:1.6}
+.ba2.on span{color:#9db4ff;font-weight:700}
+.ba2.on p{color:#fff;font-size:18px}
+.exn{color:#b8bbc4;font-size:14.5px;margin-top:10px}
+@media(max-width:620px){.steps{grid-template-columns:1fr}}
+
+#field .lc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:220px;margin-top:14px;border-bottom:2px solid var(--ink)}
+#field .lc div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+#field .lc strong{font-size:clamp(26px,3vw,36px);line-height:1;margin-bottom:8px;letter-spacing:-.02em}
+#field .lc i{display:block;width:70%;border-radius:10px 10px 0 0;background:light-dark(#9aa9db,#4a5b99)}
+#field .lc div:last-child i{background:var(--blue)}
+#field .lcx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-size:14.5px;color:var(--mute);margin-top:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.flow span{padding:7px 14px;border-radius:999px;background:var(--soft);font-size:14.5px}
+.flow span:last-child{background:var(--blue);color:#fff}
+.grw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.grw div{background:var(--soft);border-radius:18px;padding:20px}
+.grw strong{display:block;font-size:24px;letter-spacing:-.02em}
+.grw strong em{font-style:normal;color:var(--link)}
+.grw p{color:var(--mute);font-size:15px;margin-top:8px}
+.shot{margin:14px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.shot img{width:100%;height:auto;display:block}
+.shot figcaption{padding:12px 16px;font-size:14.5px;color:var(--mute);background:var(--soft)}
+.boards{columns:2 260px;column-gap:14px;margin-top:14px}
+.boards figure{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.boards img{width:100%;height:auto;display:block}
+.boards figure:first-child{column-span:all}
+.boards figcaption{padding:12px 16px;font-size:14.5px;color:var(--mute);flex:1}
+@media(max-width:560px){.boards{grid-template-columns:1fr}}
+.boards figcaption b{display:block;color:var(--ink);font-size:15.5px}
+@media(max-width:620px){.grw{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.gal figure{margin:0;background:var(--soft);border-radius:18px;overflow:hidden}
+.gal img{max-width:100%;display:block}
+.gal .ba{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.gal figcaption{padding:16px 18px}
+.gal figcaption b{display:block;font-size:16.5px}
+.gal figcaption span{color:var(--mute);font-size:15px}
+.st{display:grid;gap:20px}
+.st article{border:1.5px solid var(--line);border-radius:20px;padding:24px}
+.st small{color:var(--link);font-weight:700;font-size:14px}
+.st h3{font-size:19px;margin:6px 0 12px}
+.st dl{margin:0;display:grid;gap:10px}
+.st dt{font-size:13.5px;color:var(--mute)}.st dd{margin:0;font-size:16px}
+.st blockquote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+
+#partner{background:var(--deep);color:#fff}
+#partner .hd small{color:#9db4ff}
+#partner .hd p,#partner .list p{color:#c9cbd2}
+#partner .list>div{border-color:#3a3d45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:15px}
+#partner .sub{color:#c9cbd2;font-weight:600}
+
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jobs div{background:var(--soft);border-radius:18px;padding:22px}
+.jobs small{display:block;color:var(--link);font-weight:700;font-size:14px}
+.jobs h3{font-size:21px;margin:4px 0 8px}
+.jobs p{color:var(--mute);font-size:15.5px}
+@media(max-width:520px){.jobs{grid-template-columns:1fr}}
+
+#history{background:var(--soft)}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.hr:last-child{border-bottom:1px solid var(--line)}
+.hr b{font-size:17px;display:block;line-height:1.45}
+.hr .t{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;background:var(--bg);color:var(--link);font-weight:600;margin-top:6px}
+.hr .c{font-size:16px}.hr .c span{display:block;color:var(--mute);font-size:15px}
+.hr em{font-style:normal;font-weight:800;color:var(--link)}
+@media(max-width:560px){.hr{grid-template-columns:1fr;gap:6px}}
+
+#contact{background:var(--blue);color:#fff}
+#contact h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+#contact p{font-size:18px;max-width:640px;color:#e6ebff}
+.mail{display:inline-block;margin-top:18px;font-size:clamp(20px,2.6vw,28px);font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:6px;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
+
+#ai .hd h2{font-size:clamp(28px,3.4vw,40px)}
+.soft{background:var(--soft)}
+</style>
+
+<section class="band" id="profile">
+  <div class="in sec">
+    <div class="hd">
+      <small>주요 경력</small>
+      <h2>기업에서 경험한 실무를<br class="m"> 교육 현장으로 가져왔습니다</h2>
+      <p>회사마다 디자이너에게 기대하는 것이 다릅니다. 그 차이를 직접 겪었기에 학생이 지원하는 회사에 맞춰 피드백과 취업 전략을 잡습니다.</p>
+    </div>
+    <div>
+      <div class="jobs">
+        <div><small>글로벌 컨설팅</small><h3>IBM</h3><p>금융 서비스 사용자 여정 분석과 디지털뱅킹 인터페이스 개선</p></div>
+        <div><small>금융 대기업</small><h3>KB국민은행</h3><p>앱 사용자 여정 설계, 비대면 채널 UX 기획과 비주얼 가이드</p></div>
+        <div><small>핀테크 스타트업</small><h3>코빗</h3><p>빠르게 바뀌는 스타트업 환경에서 팀 리딩</p></div>
+        <div><small>마케팅 테크</small><h3>IGAWorks</h3><p>마케팅/UX/데이터를 함께 다룬 현장 경험</p></div>
+      </div>
+      <details class="more"><summary>연구·대학 경력과 강의 타임라인</summary>
+      <div class="sub">연구와 대학</div>
+      <div class="list">
+        <div><b>박사과정</b><p>홍익대학교 디자인학. 로봇의 상태와 의도를 사람이 이해하는 방식을 연구하며, 피지컬 AI 특강도 진행합니다.</p></div>
+        <div><b>석사</b><p>홍익대학교 국제디자인전문대학원</p></div>
+        <div><b>겸임교수</b><p>부산과학기술대학교 생활조형디자인과</p></div>
+      </div>
+      <div class="chart" style="margin-top:0">
+        <div class="cap">대학 강의에서 기업교육과 장기 부트캠프까지</div>
+        <div class="tl">
+          <div><b>2021</b><span>부산과기대 산업디자인학과 강의</span></div>
+          <div><b>2024</b><span>블루타이거 UX/UI 3기수 연속</span></div>
+          <div><b>2025</b><span>신한 커리어업 직무 팀장, 부산과기대 겸임교수</span></div>
+          <div><b>2026</b><span>코드잇 7개월 1,950시간 주강사</span></div>
+        </div>
+      </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="history">
+  <div class="in sec">
+    <div class="hd">
+      <small>강의 이력</small>
+      <h2>부트캠프부터<br class="m"> 대학, 기업 교육까지</h2>
+      <p>계약 검토에 필요한 정보를 모았습니다. 경력·강의 증빙서류는 요청하시면 보내드립니다.</p>
+    </div>
+    <div>
+      <div class="chart" id="hl" style="margin-top:0"></div>
+      <details class="more"><summary>전체 강의 이력 보기</summary><div id="hl2"></div></details>
+      <details class="more"><summary>수강생 구성과 자격 상세</summary>
+      <div class="chart">
+        <div class="cap">가르친 수강생 약 410명</div>
+        <div class="stack" id="stack" role="img" aria-label="대상별 수강생: 취업 준비생과 직무 전환 295명, 재직자 50명, 크리에이터 40명, 대학생 25명"></div>
+        <div class="legend" id="legend"></div>
+        <p class="note">인원이 확인된 과정만 더한 숫자입니다. 신한 커리어업과 DMC는 빠져 있습니다.</p>
+      </div>
+      <div class="sub">강사 자격</div>
+      <div class="list">
+        <div><b>훈련교사</b><p>3급 디자인, 3급 정보기술개발</p></div>
+        <div><b>NCS 확인강사</b><p>디자인(080201), 인공지능(200107), 정보기술전략·계획(200101), 정보기술개발(200102), 블록체인</p></div>
+      </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="in sec">
+    <div class="hd">
+      <small>교육 철학</small>
+      <h2>따뜻하게 살피되,<br class="m"> 기준은 실무에 둡니다</h2>
+      <p>학생마다 멈추는 지점이 다릅니다. 그 차이를 읽는 것이 주강사의 일이라고 생각합니다.</p>
+    </div>
+    <div>
+      <div class="list">
+        <div><b>학생마다 다른 출발점을 이해합니다</b><p>같은 과제를 받아도 학생마다 어려움을 느끼는 지점은 다릅니다. 어디에서 막혔는지부터 살피고, 스스로 다음 단계로 나아가도록 돕습니다.</p></div>
+        <div><b>결과물에는 실무의 기준을 적용합니다</b><p>화면의 완성도부터 문제를 정의한 근거, 사용자를 이해하는 깊이, 디자인 결정의 타당성까지 구체적으로 피드백합니다.</p></div>
+        <div><b>스스로 판단할 수 있는 디자이너를 기릅니다</b><p>정답을 기다리던 학생이 자기 생각을 제안하고, 검증하고, 설득할 수 있도록 질문합니다.</p></div>
+      </div>
+      <div class="ask">
+        <small>학생이 스스로 답을 찾도록 자주 던지는 질문</small>
+        <q>이 결정에서 본인이 직접 확인한 근거는 무엇인가요?</q>
+        <q>완료한 사람만 기록했다면, 완료율을 알 수 있을까요?</q>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partner">
+  <div class="in sec">
+    <div class="hd">
+      <small>함께 일하는 방식</small>
+      <h2>교육기관과 함께<br class="m"> 수업을 계속 다듬어 갑니다</h2>
+      <p>운영진과 같은 그림을 보고, 수업 시간 밖까지 과정 전체를 같이 책임집니다.</p>
+    </div>
+    <div>
+      <div class="list">
+        <div><b>시작 전</b><p>커리큘럼을 검토하고, 해석이 갈릴 과제 요구사항과 학생들의 예상 질문을 미리 정리합니다.</p></div>
+        <div><b>교육 중</b><p>팀별 브리핑으로 막힌 이유를 확인하고, 학습 현황을 멘토·운영진과 공유해 함께 해결합니다.</p></div>
+        <div><b>끝난 뒤</b><p>결과물과 피드백으로 수업을 고치고, 가이드와 평가 기준을 다음 기수의 자산으로 남깁니다.</p></div>
+      </div>
+      <div class="sub">직접 만들어 다음 기수에도 쓰는 교육 자료</div>
+      <div class="chips"><span>프로젝트별 FAQ</span><span>단계별 프로젝트 가이드</span><span>팀별 포트폴리오 보완 가이드</span><span>디자인 시스템 교육 자료</span><span>사용자 인터뷰 가이드</span><span>포트폴리오 평가 기준</span><span>AI 활용 실습 교안</span></div>
+      <figure class="shot" style="margin-top:18px">
+        <img data-zoom src="faq.jpg" alt="실무 UI 설계, 고급 프로젝트 실무, PUI, B2B 취업 고민 네 가지 FAQ 보드와 각 FAQ의 상세 페이지" width="2000" height="1643" loading="lazy">
+        <figcaption><b style="display:block;color:var(--ink)">매일 공지로 전달하는 FAQ</b>장기 수업에서는 프로젝트마다 학생들이 어려워하는 지점이 생기면, 매일 공지로 FAQ를 전달합니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="class">
+  <div class="in sec">
+    <div class="hd">
+      <small>학생 관리와 과정 운영</small>
+      <h2>한 반을 운영하면서도,<br class="m"> 한 사람의 변화를 놓치지 않습니다</h2>
+      <p>매일 기록하고, 어려운 순간에 개입하고, 자주 막히는 질문은 자료로 만들어 둡니다.</p>
+    </div>
+    <div>
+      <div class="chart" style="margin-top:0">
+        <div class="cap">7개월 과정, 35명 중 32명이 함께하고 있습니다</div>
+        <div class="waf" id="waf" role="img" aria-label="코드잇 12기 35명 중 32명 수강 유지"></div>
+        <p class="note" style="margin:6px 0 0">진행 중인 코드잇 12기 기준 수강 유지율 91%, 그중 1명은 과정 중 취업했습니다.</p>
+      </div>
+      <div class="sub">어려운 순간에는 이렇게 개입합니다</div>
+      <div class="list">
+        <div><b>자신감을 잃었을 때</b><p>다시 시작할 수 있는 크기로 과제를 줄이고, 작은 완성부터 경험하게 합니다.</p></div>
+        <div><b>팀에 갈등이 생겼을 때</b><p>개별 면담으로 각자의 관점부터 듣고, 필요한 지원은 운영진과 함께 정합니다.</p></div>
+        <div><b>PBL 팀 프로젝트</b><p>매일 아침 To-do 리스트를 쓰고 저녁에는 회고로 하루를 돌아보며, 학생 스스로 자기효능감을 느낄 수 있도록 수업을 설계했습니다.</p></div>
+        <div><b>채용 기준이 바뀔 때</b><p>기업이 요구하는 AI 활용 수준을 살펴 다음 과제에 반영합니다.</p></div>
+      </div>
+      <details class="more"><summary>매일의 운영 방식</summary>
+      <div class="list">
+        <div><b>아침 팀별 할 일</b><p>팀마다 오늘 아침 할 일을 한 장씩 적고, 끝나면 완료 표시를 합니다.</p></div>
+        <div><b>나를 칭찬해요</b><p>"오늘 내가 해낸 일, 팀에 기여한 일, 성장한 부분"을 구체적인 상황과 행동으로 2~3문장씩 씁니다.</p></div>
+        <div><b>러닝커브 정리</b><p>쌓인 기록을 사람별로 다시 읽고, 누가 무엇을 바꾸기 시작했는지 정리해 돌려줍니다.</p></div>
+      </div>
+      </details>
+      <div class="boards">
+        <figure><img data-zoom src="board-curve.jpg" alt="사람별 러닝커브 화면, 학생 이름과 글은 흐리게 처리" width="1100" height="714" loading="lazy"><figcaption><b>사람별 러닝커브를 정리해 학생에게 돌려줍니다</b>매일 쌓인 기록을 학생마다 다시 읽고, 어떤 사람에서 어떤 사람으로 바뀌어 가는지 한 장으로 정리해 건넸습니다.</figcaption></figure>
+      </div>
+      <details class="more"><summary>수업 보드 4장 더 보기</summary>
+      <div class="boards">
+        <figure><img data-zoom src="board-graduation.jpg" alt="졸업 보드 화면, 학생 이름과 글은 흐리게 처리" width="710" height="1100" loading="lazy"><figcaption><b>졸업 보드</b>매일 쓰던 칭찬 보드와 할 일을 마무리하며, 기록이 가장 많이 자란 사람을 시상했습니다.</figcaption></figure>
+        <figure><img data-zoom src="board-praise.jpg" alt="나를 칭찬해요 화면, 학생 이름과 글은 흐리게 처리" width="1100" height="721" loading="lazy"><figcaption><b>나를 칭찬해요</b>해낸 일, 팀에 기여한 일, 성장한 부분을 매일 구체적인 행동으로 적습니다.</figcaption></figure>
+        <figure><img data-zoom src="board-praise-all.jpg" alt="반 전체의 하루 기록 화면, 학생 이름과 글은 흐리게 처리" width="763" height="1100" loading="lazy"><figcaption><b>반 전체의 하루 기록</b>팀별 색으로 나눈 칭찬 보드에 반 전체가 매일 기록을 남겼습니다.</figcaption></figure>
+        <figure><img data-zoom src="board-todo.jpg" alt="팀별 아침 할 일 화면, 학생 이름과 글은 흐리게 처리" width="1100" height="919" loading="lazy"><figcaption><b>팀별 아침 할 일</b>여섯 팀이 아침마다 할 일을 한 장씩 적고, 끝나면 완료 표시를 합니다.</figcaption></figure>
+      </div>
+      <p class="note">학생 이름과 글은 흐리게 처리했습니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="in sec">
+    <div class="hd">
+      <small>AI 시대의 디자인 교육</small>
+      <h2>AI에게 생각을<br class="m"> 외주 주지 않게 가르칩니다</h2>
+      <p>AI를 잘 쓰는 것과 AI에 기대는 것은 다릅니다. 단계마다 허용 범위를 다르게 두고, 판단은 학생이 하게 합니다.</p>
+    </div>
+    <div>
+
+      <p class="aip">AI로 리서치를 설계하고 결과를 분석하는 것은 이제 디자이너의 필수 역량입니다. 그래서 바로 질문하기 전에 생각의 구조부터 짜게 하고, 본인이 먼저 생각한 뒤 AI의 답과 비교하게 합니다. 단계마다 허용 범위도 다르게 둡니다.</p>
+      <div class="list" style="margin-bottom:22px">
+        <div><b>사용자 조사·데이터 분석</b><p>리서치 설계와 데이터 분석에 AI를 쓰고, 결과는 직접 읽고 보강합니다.</p></div>
+        <div><b>Figma와 AI 프로토타이핑</b><p>AI로 시안과 프로토타입을 빠르게 만들어 여러 안을 비교합니다.</p></div>
+        <div><b>바이브코딩으로 구현과 배포</b><p>Claude로 서비스를 직접 구현하고 배포해 실제 사용자에게 보여 줍니다.</p></div>
+        <div><b>사용자 반응으로 개선</b><p>실제 사용자 반응을 보고 다음에 고칠 것을 정합니다.</p></div>
+        <div><b>AI 제안과 내 판단 구분</b><p>AI가 제안한 것과 내가 결정한 것을 나눠 설명하게 합니다.</p></div>
+      </div>
+      <details class="more"><summary>단계마다 다른 AI 허용 범위 보기</summary>
+      <div class="ai">
+        <div><div class="lvl" aria-label="허용 수준 3단계 중 1단계"><i class="on"></i><i></i><i></i></div><small>제한적 허용</small><h3>리서치·인사이트 도출</h3><ul><li>자료 탐색과 로우 데이터 분석에는 AI를 쓰되, AI가 낸 인사이트를 그대로 가져오는 것은 금지합니다.</li><li>직접 읽고 요약하거나 보강하게 하고, AI가 분석한 부분은 따로 표시하게 합니다. 표시하지 않으면 강하게 피드백합니다.</li><li>리서치 전에는 목적, 방법, 예상 결과를 표로 먼저 정리합니다.</li></ul></div>
+        <div><div class="lvl" aria-label="허용 수준 3단계 중 2단계"><i class="on"></i><i class="on"></i><i></i></div><small>허용</small><h3>아이디에이션·와이어프레임</h3><ul><li>AI 스케치를 아이디어를 더 넓게 펼치고, 내 생각을 설명하는 시각화 도구로 씁니다.</li><li>아이디어나 시안을 고를 때 선정 이유를 스스로 설명하지 못하면 짚습니다.</li></ul></div>
+        <div><div class="lvl" aria-label="허용 수준 3단계 중 3단계"><i class="on"></i><i class="on"></i><i class="on"></i></div><small>적극 허용</small><h3>프로토타입·GUI 디자인</h3><ul><li>Claude로 프로토타입과 사이트를 만들어 직접 테스트합니다.</li><li>디자인 시스템 초안을 잡고 GUI 스타일을 다양하게 뽑아 비교합니다.</li></ul></div>
+      </div>
+      </details>
+      <div class="att">
+        <small>AI를 사용하는 '태도'를 가르치려고 노력하고 있습니다</small>
+        <p>설문조사의 약점을 고려하지 않고 결과를 겉핥기로 해석하는 것, 인터뷰에서 들은 말을 그대로 인용만 하고 그 밑에 숨은 진짜 문제와 니즈를 고민하지 않은 채 결론을 내리는 것. 이런 태도는 그냥 넘기지 않습니다.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works" hidden>
+  <div class="in sec">
+    <div class="hd"><small>학생 성장</small><h2>피드백 전후로 달라진 작업</h2><p>학생 동의를 받고 개인정보를 가렸습니다.</p></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<style>
+#letters{background:var(--soft)}
+.hand{font-family:"Gaegu","Nanum Pen Script",cursive}
+.lth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.lth img,.ltp img{width:100%;height:auto;border-radius:18px;display:block}
+.lth blockquote{margin:0;background:#f7c6c2;color:#3b2523;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center;font-size:clamp(24px,2.8vw,32px);line-height:1.35}
+.lth blockquote b{font-weight:700;color:#b2392f}
+.lth small,.ltn small{display:block;font-family:Pretendard,sans-serif;font-size:14px;margin-top:14px;opacity:.75}
+.ltn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.ltn blockquote{margin:0;border-radius:18px;padding:22px;font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:#23262c}
+.ltn .c1{background:#fdf3c7}.ltn .c2{background:#cfeee3}
+.kk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:center;margin-top:36px}
+.kk.rev .kkp{order:2}
+.kkp{background:#000;border-radius:28px;padding:10px;box-shadow:0 0 0 1px var(--line)}
+.kkp img{width:100%;height:auto;border-radius:20px;display:block}
+.kkt small{display:block;color:var(--link);font-weight:700;font-size:14.5px;margin-bottom:10px}
+.kkt blockquote{margin:0;font-size:clamp(20px,2.3vw,26px);line-height:1.5;font-weight:700;letter-spacing:-.01em}
+.kkt mark{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit}
+:root[data-theme=dark] .kkt mark{background:linear-gradient(transparent 55%,#6b5a12 55%)}
+.kkt p{color:var(--mute);font-size:15px;margin-top:14px}
+@media(max-width:620px){.kk{grid-template-columns:1fr}.kk.rev .kkp{order:0}.kkp{max-width:360px}}
+.svy{margin:28px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.svy small{display:block;color:var(--link);font-weight:700;font-size:14.5px;margin-bottom:10px}
+.svy img{width:100%;height:auto;display:block;border-radius:12px}
+.svy li{font-size:17px;line-height:1.6;padding:6px 0}
+.svy mark{background:linear-gradient(transparent 50%,#fde68a 50%);color:inherit;font-weight:700}
+:root[data-theme=dark] .svy mark{background:linear-gradient(transparent 50%,#6b5a12 50%)}
+.chat{margin-top:36px;background:#1f2127;border-radius:20px;padding:22px 22px 26px}
+.chat small{display:block;color:#a9acb5;font-size:14px;margin-bottom:14px}
+.chat p{background:#3a3c44;color:#f1f2f5;border-radius:4px 18px 18px 18px;padding:12px 16px;margin:0 0 10px;max-width:92%;font-size:16px;line-height:1.6}
+.chat p:last-child{margin-bottom:0}
+.ltp{columns:3 170px;column-gap:14px;margin-top:14px}
+.ltp figure{break-inside:avoid;margin:0 0 14px}
+.ltp figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:620px){.lth,.ltn{grid-template-columns:1fr}}
+</style>
+<section class="band" id="letters">
+  <div class="in sec">
+    <div class="hd">
+      <small>학생들의 편지</small>
+      <h2>수업이 끝난 뒤에도,<br class="m"> 학생들의 이야기는 이어집니다</h2>
+      <p>과정을 마치며 학생들이 손편지와 선물, 메시지를 건넸습니다. 학생이 쓴 문장을 그대로 옮겼고, 이름은 가렸습니다.</p>
+    </div>
+    <div>
+      <div class="kk rev" style="margin:0 0 28px">
+        <div class="kkp"><img data-zoom src="dm2.jpg" alt="함께 취업을 준비한 수강생이 보내온 최종 합격 소식 메시지, 프로필 사진은 흐리게 처리" width="800" height="590" loading="lazy"></div>
+        <div class="kkt">
+          <small>최종 합격 소식</small><b class="win">토스뱅크 최종 합격</b>
+          <blockquote>"저 한화 최종 마무리 하고 <mark>토스뱅크로 최종 결정했습니다!</mark> 그전에 시간 내주시면 1년 걸린 보은을 하고 싶습니다."</blockquote>
+          <p>1년 동안 함께 취업을 준비한 수강생이 보내온 메시지입니다. 두 회사의 최종 단계까지 올랐고, 토스뱅크 입사를 앞두고 있습니다.</p>
+        </div>
+      </div>
+      <div class="kk" style="margin:0 0 28px">
+        <div class="kkp"><img data-zoom src="dm.jpg" alt="대학 수업에서 가르친 학생이 시간이 지나 보내온 메시지, 보낸 사람 이름은 흐리게 처리" width="800" height="1001" loading="lazy"></div>
+        <div class="kkt">
+          <small>정규직 전환 소식</small><b class="win">의료 B2B 기업 정규직 전환</b>
+          <blockquote>"교수님께 배웠던 피그마 덕분에 여러 가지 새로운 경험을 할 수 있었고, <mark>그때 배웠던 것들이 지금까지도 많은 도움이 되고 있습니다.</mark>"</blockquote>
+          <p>대학 수업에서 Figma를 배운 학생이 보내온 메시지입니다. 수업 뒤에는 BTS 콘서트 관련 아르바이트를 직접 연결해 주었고, 학생은 의료 분야 B2B 회사 인턴을 거쳐 정규직으로 전환되었습니다.</p>
+        </div>
+      </div>
+      <div class="gnav"><button type="button" class="gb" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" class="gb" data-dir="1" aria-label="다음 사진">›</button></div>
+      <div class="ltp" id="ltp">
+        <figure><img data-zoom src="gift-acrostic.jpg" alt="희와 주 두 글자로 쓴 분홍 포스트잇 편지" width="750" height="1000" loading="lazy"><figcaption>이름 두 글자로 써 준 편지</figcaption></figure>
+        <figure><img data-zoom src="gift-card.jpg" alt="학생 팀이 강사 얼굴을 그려 넣은 감사 카드" width="949" height="1000" loading="lazy"><figcaption>마지막 날 팀이 강사 얼굴을 그려 준 카드</figcaption></figure>
+        <figure><img data-zoom src="gift-letters.jpg" alt="학생들이 쓴 여러 장의 손편지와 선물" width="750" height="1000" loading="lazy"><figcaption>수료하며 받은 손편지들</figcaption></figure>
+        <figure><img data-zoom src="gift-box.jpg" alt="수료 때 받은 선물 상자와 직접 그린 고양이 그림 카드" width="750" height="1000" loading="lazy"><figcaption>직접 그린 그림 카드와 선물</figcaption></figure>
+        <figure><img data-zoom src="gift-box2.jpg" alt="편지와 함께 받은 선물 상자들" width="750" height="1000" loading="lazy"><figcaption>편지와 함께 건넨 선물</figcaption></figure>
+      </div>
+      <div class="kk">
+        <div class="kkp"><img data-zoom src="kakao.jpg" alt="수업 단톡방에 수강생들이 남긴 감사 메시지 화면, 이름과 프로필은 흐리게 처리" width="700" height="1104" loading="lazy"></div>
+        <div class="kkt">
+          <small>수업 단톡방에 남은 메시지</small><b class="win">3주 과정 수강생 후기</b>
+          <blockquote>"3주간 정말 바로 실무에 적용할 수 있는 내용도 정말 좋았고, 배우는 사람 입장에서 <mark>꼼꼼하게 소통해 주신</mark> 강사님들께 정말 감사드립니다."</blockquote>
+          <p>동그라미재단 × 패스트캠퍼스 AI 콘텐츠 크리에이터 과정 · 3주 6회 · 2025년 12월 · 공동 강의</p>
+        </div>
+      </div>
+      <details class="more"><summary>특강 수강생 설문 응답 보기</summary>
+      <figure class="svy">
+        <small>특강 후 수강생 설문 응답</small>
+        <p class="svc">실무 이야기, 실무진의 목소리, 발표자의 진심에 대한 응답이 많았습니다.</p>
+        <img data-zoom src="survey.jpg" alt="특강 후 수강생 설문 응답 화면. 실무 이야기, 실무진의 목소리, 발표자의 진심에 대한 응답에 형광펜 표시" width="1264" height="1094" loading="lazy">
+      </figure>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="project" style="background:var(--bg)">
+  <div class="in sec">
+    <div class="hd">
+      <small>프로젝트 지도</small>
+      <h2>학생이 만든 화면에서,<br class="m"> 그 화면을 만든 생각까지 살펴봅니다</h2>
+      <p>단계마다 넘어가기 전에 답할 질문을 둡니다. 결과물의 양보다 왜 그렇게 만들었는지 말할 수 있는지를 봅니다.</p>
+    </div>
+    <div>
+      <div class="sub" style="margin:0 0 4px">직접 지도한 프로젝트</div>
+      <div class="list" style="margin-bottom:36px">
+        <div><b>설문 서비스</b><p>데이터 해석과 실험 설계의 오류를 함께 찾았습니다.</p></div>
+        <div><b>배리어프리 키오스크</b><p>가설이 기각된 뒤 문제를 다시 정의하도록 지도했습니다.</p></div>
+        <div><b>단체 체크인 키오스크</b><p>복잡한 사용자 흐름과 예외 상황을 설계했습니다.</p></div>
+        <div><b>숙박업 B2B 어드민</b><p>B2B 비즈니스를 이해하고 데이터를 시각화했습니다.</p></div>
+        <div><b>디자인 시스템</b><p>UI 완성도와 일관성을 검토했습니다.</p></div>
+      </div>
+      <details class="more"><summary>단계마다 넘어가기 전에 답할 질문 8가지</summary>
+      <div class="steps" id="steps"></div>
+      </details>
+      <div class="ex">
+        <small>면접 답변을 이렇게 바꾸도록 지도합니다 · 예시</small>
+        <div class="ba2"><span>바꾸기 전</span><p>"저희 팀은 설문 화면을 개선했습니다."</p></div>
+        <div class="ba2 on"><span>바꾼 뒤</span><p>"저는 사용자들이 이전 질문으로 돌아가는 버튼을 거의 쓰지 않는 걸 직접 관찰했고, 그 근거로 팀에 버튼을 빼자고 제안했습니다."</p></div>
+        <p class="exn">팀이 한 일이 아니라, 내가 직접 보고 결정한 것을 말하게 합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <button type="button" id="lbx" aria-label="닫기">닫기</button>
+  <div id="lbw"><img id="lbi" alt=""></div>
+  <p id="lbc"></p>
+</div>
+<section class="band" id="contact">
+  <div class="in">
+    <h2>다음 교육과정을<br class="m"> 함께 설계해 볼까요?</h2>
+    <p>과정명과 일정, 교육 대상을 보내주시면 증빙서류와 자격 사본을 정리해 드리고, 커리큘럼 검토부터 함께 시작하겠습니다.</p>
+    <a class="mail" href="mailto:doyouknowhj@gmail.com">doyouknowhj@gmail.com</a>
+  </div>
+</section>
+<footer>강희주 (Sylvia Kang) · SylviaLab</footer>
+
+<style>
+br.m,.mo,.ncta,.hb,.proof,.kdt,.gnav,.kkt .win{display:none}
+#mnav{display:none}
+h1,h2,h3{text-wrap:balance}
+img[data-zoom]{cursor:zoom-in}
+.svc{color:var(--mute);font-size:15px;margin:0 0 12px}
+#lb{position:fixed;inset:0;z-index:50;background:#0b0d12;display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+#lbw{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:64px 12px 8px}
+#lbi{max-width:min(100%,1400px);height:auto;border-radius:8px;cursor:zoom-in;margin:auto}
+#lbw.big{justify-content:flex-start}
+#lbw.big #lbi{max-width:none;width:240%;cursor:zoom-out}
+#lbx{position:absolute;top:10px;right:12px;z-index:1;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#111;font:700 15px Pretendard,system-ui,sans-serif;cursor:pointer}
+#lbc{color:#dfe1e7;font-size:14px;line-height:1.5;padding:10px 20px 22px;margin:0;text-align:center}
+@media(max-width:900px){
+ nav{height:60px;padding:0 16px 0 20px;gap:8px;flex-wrap:nowrap}
+ nav .scroll{display:none!important}
+ nav b{font-size:16px;margin-right:auto}
+ .ncta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+ .hb{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:0;background:transparent;padding:0 11px;color:var(--ink);cursor:pointer;flex:none}
+ .hb i{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+ .hb[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .hb[aria-expanded=true] i:nth-child(2){opacity:0}
+ .hb[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .hb:focus-visible,.ncta:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ #mnav{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;z-index:6;background:var(--hb);border-bottom:1px solid var(--line);padding:4px 20px 12px;box-shadow:0 14px 30px rgba(0,0,0,.14);max-height:calc(100vh - 60px);overflow:auto}
+ #mnav[hidden]{display:none}
+ #mnav a{min-height:50px;display:flex;align-items:center;text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid var(--line)}
+ #mnav a:last-child{border-bottom:0;color:var(--link)}
+ html{scroll-padding-top:76px}
+ .proof{display:block;padding:40px max(5vw,20px);background:var(--bg);border-bottom:1px solid var(--line)}
+ .proof small{display:block;font-size:13px;font-weight:700;color:var(--link);margin-bottom:14px}
+ .pq{margin:0 0 18px;font-size:18px;line-height:1.5;font-weight:700;letter-spacing:-.01em}
+ .pq b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:4px}
+ .proof a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--link)}
+}
+@media(max-width:760px){
+ body{font-size:16px}
+ .band{padding-inline:20px;padding-block:56px}
+ #quals{padding-block:24px}
+ .proof{padding-inline:20px}
+ .hero{padding-block:36px 44px}
+ .hero .who{font-size:14px}
+ .who .dk,h1 .dk,.nums .dk{display:none}
+ br.m{display:inline}
+ .hero h1{font-size:clamp(28px,8.4vw,32px);line-height:1.28;margin:10px 0 14px}
+ .hero p{font-size:16px;line-height:1.7}
+ .hero .kw{display:none}
+ .btns{flex-direction:column;align-items:stretch;gap:8px}
+ .btn{justify-content:center;min-height:52px;font-size:16px}
+ .btns .btn.o{display:none}
+ .btns .btn.mo{display:inline-flex;min-height:48px}
+ .nums{gap:10px;margin-top:4px}
+ .nums div{padding:16px 14px;border-radius:14px}
+ .nums strong{font-size:clamp(24px,7.2vw,30px);margin-bottom:8px}
+ .nums b{font-size:14.5px}
+ .nums span{font-size:13px}
+ .qg{grid-template-columns:1fr 1fr;gap:14px 16px}
+ .kdt{display:block;grid-column:1/-1}
+ .qg b{font-size:15px}
+ .qg small{font-size:13px}
+ .sec{gap:24px}
+ .hd small{font-size:13px;margin-bottom:8px}
+ .hd h2{font-size:clamp(23px,6.6vw,25px);line-height:1.35;margin-bottom:10px}
+ .hd p{font-size:15px}
+ .sub{font-size:14px;margin-top:32px}
+ .list>div{padding:14px 0;gap:4px;border-top:0}
+ .list>div:last-child{border-bottom:0}
+ .list b{font-size:17px}
+ .list p{font-size:15.5px}
+ .jobs{grid-template-columns:1fr 1fr;gap:10px}
+ .jobs div{padding:16px 14px;border-radius:14px}
+ .jobs h3{font-size:18px}
+ .jobs p{font-size:14px;line-height:1.55}
+ .note,.kkt p,.svc{font-size:14px}
+ .hr{padding:14px 0}
+ .hr .c span{font-size:14px}
+ .tl{grid-template-columns:1fr 1fr;row-gap:20px}
+ .ask{padding:20px}
+ .ask q{font-size:17px}
+ .kk,.kk.rev{grid-template-columns:1fr;gap:14px}
+ .kk .kkt{order:0}
+ .kk .kkp,.kk.rev .kkp{order:1;position:relative;padding:8px;border-radius:20px}
+ .kkp img{aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:14px}
+ .kkp::after{content:"탭하면 실제 메시지를 크게 볼 수 있어요";position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#111;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+ .kkt .win{display:block;font-size:21px;line-height:1.3;color:var(--ink);margin:4px 0 10px;letter-spacing:-.02em}
+ .kkt small{display:none}
+ .kkt blockquote{font-size:18px;line-height:1.6}
+ .gnav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+ .gnav::before{content:"손편지와 선물";font-weight:700;font-size:15px}
+ .gb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;margin-left:8px}
+ .gnav .gb:first-of-type{margin-left:auto}
+ .ltp{columns:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -20px 0;padding:0 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
+ .ltp::-webkit-scrollbar{display:none}
+ .ltp figure{flex:0 0 78%;scroll-snap-align:start;margin:0;min-width:0}
+ .ltp img{aspect-ratio:3/4;object-fit:cover;height:auto;width:100%}
+ .boards{columns:1}
+ .boards figcaption,.shot figcaption{font-size:14px}
+ .ai>div{padding:16px}
+ .ba2{grid-template-columns:1fr;gap:2px}
+ .steps{grid-template-columns:1fr}
+ .ex{padding:20px}
+ #contact h2{font-size:clamp(24px,7vw,28px)}
+ #contact p{font-size:16px}
+ .mail{font-size:clamp(18px,5.4vw,22px)}
+ details.more>summary{font-size:15.5px}
+}
+@media(max-width:400px){.enm{display:none}}
+@media(max-width:360px){.nums strong{font-size:22px}.nums div{padding:14px 12px}.jobs{grid-template-columns:1fr}.nums b{font-size:14px}.ncta{padding:0 12px;font-size:14px}nav b{font-size:15px}}
+</style>
+<script>
+{
+const hb=document.getElementById('hb'),mn=document.getElementById('mnav');
+const setMenu=o=>{hb.setAttribute('aria-expanded',String(o));hb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');mn.hidden=!o};
+hb.addEventListener('click',()=>setMenu(mn.hidden));
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbw=document.getElementById('lbw'),lbc=document.getElementById('lbc');let lbFrom=null;
+const closeLb=()=>{if(lb.hidden)return;lb.hidden=true;lbw.classList.remove('big');document.body.style.overflow='';if(lbFrom)lbFrom.focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);closeLb()}});
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]');if(!im||lb.contains(im))return;lbFrom=im;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;
+ const f=im.closest('figure'),fc=f&&f.querySelector('figcaption');lbc.textContent=(fc?fc.textContent:im.alt)+' · 이미지를 누르면 더 크게 볼 수 있어요';lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()});
+lbi.addEventListener('click',()=>lbw.classList.toggle('big'));
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbw)closeLb()});
+document.querySelectorAll('.gb').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById('ltp');g.scrollBy({left:+b.dataset.dir*g.clientWidth*.8,behavior:'smooth'})}));
+document.querySelectorAll('img[data-zoom]').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();im.click()}})});
+}
+</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const steps=[['문제 정의','누구의 어떤 행동을 바꾸려는지 한 문장으로 말할 수 있는가'],['사용자 조사','들은 말과 관찰한 행동을 구분했는가'],['가설 설정','어떤 반응이면 방향을 바꿀지 정했는가'],['데이터 분석','이탈한 사람까지 기록했는가'],['디자인 시스템','화면이 늘어도 같은 규칙으로 만들어지는가'],['프로토타입','AI가 만든 안에서 무엇을 남기고 뺐는가'],['사용자 검증','사용자가 어디서 멈췄고 무엇을 바꿨는가'],['발표·포트폴리오','팀의 결과와 내 결정을 구분해 말하는가']];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div><i>${i+1}</i><span><b>${esc(s[0])}</b><p>${esc(s[1])}</p></span></div>`).join('');
+
+// 피드백 전후 결과물과 교육 자료. 항목이 생기면 섹션이 나타납니다.
+// {title, note, before:'파일명', after:'파일명'} 또는 {title, note, img:'파일명'}
+const works=[];
+// 학생 이야기. 학생 동의를 받은 실제 자료만 넣습니다.
+// {type, title, worry, feedback, change, quote}
+const stories=[];
+if(works.length){document.getElementById('works').hidden=false;
+ document.getElementById('gal').innerHTML=works.map(w=>`<figure>${w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}">`:`<div class="ba"><img src="${esc(w.before)}" alt="피드백 전"><img src="${esc(w.after)}" alt="피드백 후"></div>`}<figcaption><b>${esc(w.title)}</b><span>${esc(w.note)}</span></figcaption></figure>`).join('');}
+if(stories.length&&document.getElementById('stories')){document.getElementById('stories').hidden=false;
+ document.getElementById('st').innerHTML=stories.map(s=>`<article><small>${esc(s.type)}</small><h3>${esc(s.title)}</h3><dl><dt>처음의 고민</dt><dd>${esc(s.worry)}</dd><dt>받은 피드백</dt><dd>${esc(s.feedback)}</dd><dt>달라진 것</dt><dd>${esc(s.change)}</dd></dl>${s.quote?`<blockquote>${esc(s.quote)}</blockquote>`:''}</article>`).join('');}
+
+const bars=(id,rows,max,fmt)=>document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar${r[2]?' dim':''}"><span>${esc(r[0])}</span><div class="tr"><i style="width:${Math.max(r[1]/max*100,0.2)}%"></i></div><b>${esc(fmt(r[1]))}</b></div>`).join('');
+
+const grp=[['취업 준비·직무 전환',295,'#2f5bea'],['재직자',50,'var(--ink)'],['크리에이터',40,'#8aa2f2'],['대학생',25,'#c9cbd2']];
+document.getElementById('stack').innerHTML=grp.map(g=>`<i style="flex:${g[1]};background:${g[2]}"></i>`).join('');
+document.getElementById('legend').innerHTML=grp.map(g=>`<span style="--c:${g[2]}">${esc(g[0])} ${g[1]}명</span>`).join('');
+document.getElementById('waf').innerHTML=Array.from({length:35},(_,i)=>`<i${i>=32?' class="off"':''}></i>`).join('');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const els=[...document.querySelectorAll('[data-n]')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,sm=el.querySelector('small'),t0=performance.now();
+  const step=t=>{const k=Math.min((t-t0)/1100,1),v=Math.round(n*(1-(1-k)**3));el.firstChild.nodeValue=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+ els.forEach(el=>io.observe(el));
+}
+if(matchMedia('(min-width:901px)').matches)document.querySelectorAll('details.more').forEach(d=>d.open=true);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const nums=[...document.querySelectorAll('.nums strong')];
+ nums.forEach((el,k)=>{const t=el.textContent,m=t.match(/[\d,]+/);if(!m)return;const n=+m[0].replace(/,/g,''),pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length),t0=performance.now()+250+k*100;
+  const step=now=>{const q=Math.max(0,Math.min((now-t0)/1200,1)),v=Math.round(n*(1-(1-q)**3));el.textContent=pre+v.toLocaleString('ko-KR')+post;if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ const waf=document.getElementById('waf'),stk=document.getElementById('stack'),tl=document.querySelector('.tl');
+ const grows=[...stk.children].map(i=>i.style.flexGrow||i.style.flex);
+ waf.classList.add('pre');[...waf.children].forEach((d,i)=>d.style.transitionDelay=i*25+'ms');
+ stk.classList.add('pre');[...stk.children].forEach(i=>i.style.flexGrow='0.001');
+ tl&&tl.classList.add('pre');tl&&[...tl.children].forEach((d,i)=>d.style.setProperty('transition-delay',i*.2+'s'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;
+  if(el===stk)[...stk.children].forEach((i,k)=>i.style.flexGrow=parseFloat(grows[k])); else el.classList.add('go')}),{threshold:.35});
+ [waf,stk,tl].forEach(el=>el&&io.observe(el));
+}
+const hist=[
+ ['코드잇','부트캠프','프로덕트 디자인 12기 주강사','7개월 · 1,950시간 · 35명 중 <em>32명</em> 수강 유지 · 1명 과정 중 취업'],
+ ['오픈패스','취업 부트캠프','AI × 디자인 과정 총괄','8주 192시간 · 완주율 <em>98%</em> · 포트폴리오 완성률 <em>88%</em>'],
+ ['부산과학기술대학교','대학','생활조형디자인과 겸임교수','16주 96시간 · 프로젝트 완주율 <em>90%</em> 이상'],
+ ['신한 커리어업','청년 취업 지원 과정','UX/UI 디자인 직무 팀장','과정 운영과 참여자 서류 평가'],
+ ['블루타이거 · 리메인 · 인프런','온라인 강의·멘토링','UX/UI 강사 · PM 전환 멘토','약 235명 · 포트폴리오 완성률 <em>85%</em> 이상'],
+ ['NHN','기업 교육','바이브코딩 강사','서비스기획자 50명 · 만족도 <em>4.7/5</em>'],
+ ['동그라미재단 × 패스트캠퍼스','재단 지원 과정','AI 콘텐츠 크리에이터 과정 강사','40명 · 3주 6회 · 제작 시간 <em>50%</em> 이상 단축'],
+ ['DMC 매력일자리','외국인 취업 과정','AI 활용 사무역량 마케팅 과정 강사','D10 비자 외국인 · 32시간'],
+ ['국민대학교 · 명지대학교','대학 특강','바이브코딩·포트폴리오 특강','']
+];
+const hrow=h=>`<div class="hr"><div><b>${esc(h[0])}</b><span class="t">${esc(h[1])}</span></div><div class="c">${esc(h[2])}${h[3]?`<span>${h[3]}</span>`:''}</div></div>`;
+document.getElementById('hl').innerHTML=hist.slice(0,3).map(hrow).join('');
+document.getElementById('hl2').innerHTML=hist.slice(3).map(hrow).join('');
+}
+</script>
+</body>
+</html>
