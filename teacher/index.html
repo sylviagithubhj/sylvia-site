@@ -463,6 +463,22 @@ footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);fon
 .done{text-align:center;padding:24px 0 8px}
 .done b{display:block;font-size:20px;margin-bottom:8px}
 .done p{color:var(--sub);font-size:15px}
+#mbody>p{color:var(--sub);font-size:15px}
+@media(max-width:600px){
+.md{padding:0;align-items:flex-end}
+.mb{max-width:none;max-height:92svh;border-radius:22px 22px 0 0;padding:22px 20px calc(12px + env(safe-area-inset-bottom))}
+.mb h3{font-size:20px;padding-right:44px}
+#mbody>p{font-size:14px;margin-bottom:4px}
+.mb label{margin:12px 0 5px;font-size:13px}
+.mb input,.mb textarea{padding:11px 12px;border-radius:10px}
+.mb textarea{min-height:64px}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ck label{margin:0;padding:9px 10px;font-size:14px;border-radius:9px}
+.mx{top:16px;right:16px;width:36px;height:36px;font-size:18px}
+.mf{position:sticky;bottom:calc(-12px - env(safe-area-inset-bottom));background:#fff;margin:16px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mf .btn{min-height:48px;font-size:15px}
+.mn{font-size:12.5px}
+}
 </style>
 <div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
   <form class="mb" id="mform" novalidate>
@@ -473,7 +489,7 @@ footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);fon
       <label for="f_org">기관명</label><input id="f_org" required placeholder="예: OO아카데미">
       <label for="f_name">담당자 이름</label><input id="f_name" required>
       <label for="f_mail">회신 받을 이메일</label><input id="f_mail" type="email" required placeholder="name@company.com">
-      <label for="f_course">과정명, 일정</label><input id="f_course" placeholder="예: KDT 프로덕트 디자인, 2027년 3월 개강">
+      <label for="f_course">과정명, 일정</label><input id="f_course" placeholder="예: KDT 프로덕트 디자인, 27년 3월">
       <label>필요한 서류</label>
       <div class="ck">
         <label><input type="checkbox" id="d1" value="경력증명서" checked>경력증명서</label>
