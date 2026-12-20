@@ -209,14 +209,13 @@ html.inm .vw{display:none}
 .stat strong em{font-style:normal;color:var(--blue)}
 .stat span{display:block;font-size:14.5px;color:var(--sub);margin-top:4px}
 @media(max-width:860px){.sec{grid-template-columns:1fr}.hd{position:static}}
-@media(max-width:620px){.stat{grid-template-columns:1fr}}
+@media(max-width:620px){.stat{gap:8px}.stat>div{padding:14px 10px;border-radius:12px}.stat strong{font-size:24px}.stat span{font-size:12.5px;line-height:1.4}}
 </style>
 <section class="band" id="approach">
   <div class="in sec">
     <div class="hd">
       <small>교육 방식</small>
       <h2>학생을 대할 때는 따뜻하게,<br>결과물을 볼 때는 실무자의 시선으로.</h2>
-      <p>학생마다 멈추는 지점이 달라요. 그걸 먼저 찾는 게 주강사의 일이라고 생각해요.</p>
     </div>
     <div>
       <div class="stat">
@@ -248,11 +247,10 @@ html.inm .vw{display:none}
 .gr b em{font-style:normal;color:var(--blue)}
 .gr p{font-size:15.5px;color:var(--sub)}
 .gr p strong{color:var(--ink)}
-@media(max-width:620px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.steps div{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
-.steps i{display:block;font-size:13px;margin-bottom:4px}
-.steps b{font-size:15px}
-.steps p{font-size:13px;line-height:1.5;margin-top:4px}
+@media(max-width:620px){.steps{grid-template-columns:1fr}
+.steps div{grid-template-columns:22px minmax(0,1fr);gap:8px;padding:12px 0}
+.steps b{font-size:15.5px}
+.steps p{font-size:14px;line-height:1.55}
 .gr>div{grid-template-columns:1fr;gap:2px;padding:14px 0}}
 </style>
 
@@ -366,7 +364,7 @@ html.inm .vw{display:none}
 .hr .c{font-size:15px;color:var(--sub)}
 .hr .c strong{color:var(--ink);font-weight:700}
 .hr em{font-style:normal;font-weight:700;color:var(--blue)}
-@media(max-width:620px){.hn{grid-template-columns:1fr}.hr{grid-template-columns:1fr;gap:4px}}
+@media(max-width:620px){.hn{gap:8px}.hn div{padding:14px 10px;border-radius:12px}.hn strong{font-size:22px}.hn span{font-size:12.5px}.hr{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="band" id="history">
   <div class="in sec">
@@ -409,6 +407,7 @@ footer p{line-height:1.7}
 footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 @media(max-width:760px){footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg>div:first-child{grid-column:1/-1}}
 @media(max-width:820px){#contact .box{grid-template-columns:1fr}}
+@media(max-width:620px){.mailbox{padding:20px}.mailbox .row .btn{flex:1;justify-content:center}.att{padding:24px 20px;border-left-width:4px}.att p{font-size:15.5px}.pf{max-width:160px}.band{padding-block:56px}}
 </style>
 <section class="band" id="contact">
   <div class="in box">
