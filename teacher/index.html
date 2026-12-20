@@ -49,7 +49,7 @@ p{margin:0}a{color:inherit}
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px);height:48px;display:flex;align-items:center;gap:16px}
 nav b{font-size:15px;margin-right:auto;white-space:nowrap}
 nav b span{color:var(--mute);font-weight:500;margin-left:6px}
-nav a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--blue2);color:var(--blue);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+nav a{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:8px;background:var(--blue2);color:var(--blue);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 nav a:hover{background:#d6e8ff}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .vw{display:flex;background:var(--grey);border-radius:8px;padding:2px}
@@ -404,13 +404,15 @@ footer{padding:48px max(5vw,20px) 120px;font-size:14px;color:var(--sub);backgrou
 footer .fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
 footer b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
 footer small{display:block;font-size:13px;color:var(--mute);margin-bottom:10px;font-weight:600}
-footer a{color:var(--sub);text-decoration:none;display:block;padding:3px 0}
+footer a{color:var(--sub);text-decoration:none;display:block;padding:8px 0}
 footer a:hover{color:var(--ink)}
 footer p{line-height:1.7}
 footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 @media(max-width:760px){footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg>div:first-child{grid-column:1/-1}}
 @media(max-width:820px){#contact .box{grid-template-columns:1fr}}
-@media(max-width:620px){.mailbox{padding:20px}.mailbox .row .btn{flex:1;justify-content:center}.att{padding:24px 20px;border-left-width:4px}.att p{font-size:15.5px}.pf{max-width:160px}.band{padding-block:56px}}
+.nums strong,.hn strong{white-space:nowrap}
+@media(max-width:360px){.nums strong{font-size:25px}.hn strong{font-size:18px}#qb .t span{display:none}.stat span{font-size:12px}.mailbox .row{flex-direction:column}}
+@media(max-width:620px){.mailbox{padding:20px}.mailbox .row .btn{flex:1;justify-content:center;padding:0 12px;white-space:nowrap;font-size:15px}.att{padding:24px 20px;border-left-width:4px}.att p{font-size:15.5px}.pf{max-width:160px}.band{padding-block:56px}}
 </style>
 <section class="band" id="contact">
   <div class="in box">
@@ -571,7 +573,7 @@ const setV=v=>{vbs.forEach(b=>b.classList.toggle('on',b.dataset.v===v));const m=
 vbs.forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));addEventListener('resize',fit);
 
 const md=document.getElementById('md'),mf=document.getElementById('mform'),mn=document.getElementById('mn');let lastF=null;
-const openM=e=>{e&&e.preventDefault();lastF=document.activeElement;md.classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('f_org').focus(),50)};
+const openM=e=>{e&&e.preventDefault();lastF=document.activeElement;md.classList.add('show');document.body.style.overflow='hidden';const bd=document.getElementById('mbody');if(bd)bd.scrollTop=0;if(document.getElementById('mft')){mn.textContent='보내기를 누르면 doyouknowhj@gmail.com 으로 바로 전달돼요.';mn.style.color=''}if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>{const f=document.getElementById('f_org');f&&f.focus({preventScroll:true})},50)};
 const closeM=()=>{md.classList.remove('show');document.body.style.overflow='';lastF&&lastF.focus&&lastF.focus()};
 document.querySelectorAll('[data-req]').forEach(a=>a.addEventListener('click',openM));
 document.getElementById('mx').addEventListener('click',closeM);
@@ -579,7 +581,7 @@ md.addEventListener('click',e=>{if(e.target===md)closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('show'))closeM()});
 const val=id=>document.getElementById(id).value.trim();
 const kinds=()=>[...mf.querySelectorAll('.ck input:checked')].map(i=>i.value).join(', ')||'(선택 없음)';const body=()=>`기관명 / 담당자: ${val('f_org')}\n회신 이메일: ${val('f_mail')}\n원하는 협업: ${kinds()}\n\n${val('f_memo')}`;
-const check=()=>{for(const id of ['f_org','f_mail','f_memo']){const el=document.getElementById(id);if(!el.value.trim()||(id==='f_mail'&&!el.checkValidity())){el.focus();mn.textContent=id==='f_mail'?'회신 받을 이메일을 확인해 주세요.':'기관명 / 담당자명, 이메일, 문의 내용은 꼭 적어 주세요.';mn.style.color='#f04452';return false}}mn.style.color='';return true};
+const check=()=>{for(const id of ['f_org','f_mail','f_memo']){const el=document.getElementById(id);if(!el.value.trim()||(id==='f_mail'&&!el.checkValidity())){el.focus();mn.textContent=id==='f_mail'?'회신받을 이메일을 확인해 주세요.':'기관명 / 담당자명, 이메일, 문의 내용은 꼭 적어 주세요.';mn.style.color='#f04452';return false}}mn.style.color='';return true};
 mf.addEventListener('submit',async e=>{e.preventDefault();if(!check())return;const sub=`[강의 문의] ${val('f_org')}`;const sb=mf.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='보내는 중…';try{const r=await fetch('https://formsubmit.co/ajax/doyouknowhj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:sub,_template:'table',_captcha:'false',_replyto:val('f_mail'),'기관명 / 담당자':val('f_org'),'회신 이메일':val('f_mail'),'원하는 협업':kinds(),'문의 내용':val('f_memo')})});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;const em=val('f_mail');document.getElementById('mbody').innerHTML=`<div class="done"><b>요청을 보냈어요</b><p>확인하는 대로 ${esc(em)} 으로 회신드릴게요.</p></div><div class="mf"><button type="button" class="btn" id="mok">닫기</button></div>`;document.getElementById('mok').addEventListener('click',closeM);document.getElementById('mft').hidden=true}catch(_){sb.disabled=false;sb.textContent='메일로 보내기';mn.style.color='#f04452';mn.textContent='바로 전송이 안 돼서 메일 앱으로 열게요. 안 열리면 내용 복사 후 doyouknowhj@gmail.com 으로 보내 주세요.';location.href=`mailto:doyouknowhj@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body())}`}});
 document.getElementById('mcopy').addEventListener('click',async()=>{if(!check())return;try{await navigator.clipboard.writeText('받는 곳: doyouknowhj@gmail.com\n\n'+body());mn.textContent='복사했어요. doyouknowhj@gmail.com 으로 붙여 넣어 보내 주세요.'}catch(e){mn.textContent='복사가 막혀 있어요. doyouknowhj@gmail.com 으로 직접 보내 주세요.'}});
 const cp=document.getElementById('cp');
