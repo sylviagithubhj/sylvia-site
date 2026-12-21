@@ -525,7 +525,7 @@ footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);fon
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 // 로고는 logo 폴더의 흑백 PNG예요. 파일이 없는 곳은 이름 글자로 보여요.
-const orgs=[['코드잇','logo/codeit.png'],['오픈패스','logo/openpath.png'],['부산과학기술대학교','logo/bist.png'],['신한 커리어업','logo/shinhan.png'],['블루타이거','logo/bluetiger.png'],['리메인','logo/remain.png'],['인프런','logo/inflearn.png'],['NHN','logo/nhn.png'],['동그라미재단','logo/circle.png'],['패스트캠퍼스','logo/fastcampus.png'],['DMC 매력일자리','logo/dmc.png','sq'],['국민대학교','logo/kookmin.png'],['명지대학교','logo/mju.png','sq']];
+const orgs=[['코드잇','logo/codeit.png'],['오픈패스','logo/openpath.png'],['부산과학기술대학교','logo/bist.png'],['신한 커리어업','logo/shinhan.png'],['블루타이거','logo/bluetiger.png'],['리메인','logo/remain.png'],['인프런','logo/inflearn.png'],['NHN','logo/nhn.png'],['동그라미재단','logo/circle.png'],['패스트캠퍼스','logo/fastcampus.png'],['DMC코넷','logo/dmc.png','sq'],['국민대학교','logo/kookmin.png'],['명지대학교','logo/mju.png','sq']];
 const ul=`<ul>${orgs.map(o=>`<li>${o[1]?`<img${o[2]?' class="sq"':''} src="${esc(o[1])}" alt="${esc(o[0])}">${o[2]?esc(o[0]):''}`:esc(o[0])}</li>`).join('')}</ul>`;
 document.getElementById('mq').innerHTML=ul+ul.replace('<ul>','<ul aria-hidden="true">');
 
@@ -548,7 +548,7 @@ const hist=[
  ['블루타이거 · 리메인 · 인프런','온라인 강의','<strong>UX/UI 강사, PM 전환 멘토</strong> · 약 235명 · 포폴 완성률 <em>85%</em>+'],
  ['NHN','기업 교육','<strong>바이브코딩 강사</strong> · 50명 · 만족도 <em>4.7/5</em>'],
  ['동그라미재단 × 패스트캠퍼스','재단 지원 과정','<strong>AI 콘텐츠 크리에이터 강사</strong> · 40명'],
- ['DMC 매력일자리','외국인 취업 과정','<strong>AI 활용 마케팅 강사</strong> · 32시간'],
+ ['DMC코넷','외국인 취업 과정','<strong>AI 활용 마케팅 강사</strong> · 32시간'],
  ['국민대 · 명지대','대학 특강','<strong>바이브코딩, 포트폴리오 특강</strong>']
 ];
 document.getElementById('hl').innerHTML=hist.map(h=>{const p=h[2].split(' · ');return `<div class="hr"><div class="nm"><b>${esc(h[0])}</b><small>${esc(h[1])}</small></div><div class="c">${p[0]}${p.length>1?`<span class="ms">${p.slice(1).map(m=>`<span>${m}</span>`).join('')}</span>`:''}</div></div>`}).join('');
