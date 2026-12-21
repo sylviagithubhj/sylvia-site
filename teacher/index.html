@@ -525,7 +525,7 @@ footer .cp{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);fon
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 // 로고는 logo 폴더의 흑백 PNG예요. 파일이 없는 곳은 이름 글자로 보여요.
-const orgs=[['코드잇','logo/codeit.png'],['오픈패스','logo/openpath.png'],['부산과학기술대학교','logo/bist.png'],['신한 커리어업','logo/shinhan.png'],['블루타이거',''],['리메인','logo/remain.png'],['인프런','logo/inflearn.png'],['NHN','logo/nhn.png'],['동그라미재단','logo/circle.png'],['패스트캠퍼스','logo/fastcampus.png'],['DMC 매력일자리',''],['국민대학교','logo/kookmin.png'],['명지대학교','logo/mju.png','sq']];
+const orgs=[['코드잇','logo/codeit.png'],['오픈패스','logo/openpath.png'],['부산과학기술대학교','logo/bist.png'],['신한 커리어업','logo/shinhan.png'],['블루타이거',''],['리메인','logo/remain.png'],['인프런','logo/inflearn.png'],['NHN','logo/nhn.png'],['동그라미재단','logo/circle.png'],['패스트캠퍼스','logo/fastcampus.png'],['DMC 매력일자리','logo/dmc.png','sq'],['국민대학교','logo/kookmin.png'],['명지대학교','logo/mju.png','sq']];
 const ul=`<ul>${orgs.map(o=>`<li>${o[1]?`<img${o[2]?' class="sq"':''} src="${esc(o[1])}" alt="${esc(o[0])}">${o[2]?esc(o[0]):''}`:esc(o[0])}</li>`).join('')}</ul>`;
 document.getElementById('mq').innerHTML=ul+ul.replace('<ul>','<ul aria-hidden="true">');
 
