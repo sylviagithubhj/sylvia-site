@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>@font-face{font-family:'Gamdasal';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611101345@font-412/font-412/감다살체.woff2') format('woff2');font-weight:400;font-display:swap}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05060d;color:#eef0f6;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
@@ -123,8 +124,8 @@ function setCard(n,s){NAME=(n||'').trim().slice(0,10);S=s;HO=(s*137)%360;LK=LUCK
 function label(s){const a=sm((s-.3)/.8),b=sm((s-6.8)/.8)
  X.textAlign='center';X.textBaseline='middle'
  if(NAME&&a){X.save();X.globalAlpha=a;X.shadowColor='rgba(255,210,120,.9)';X.shadowBlur=24;X.fillStyle='#fff3d6'
-  X.font='84px Gamdasal,sans-serif';const w1=X.measureText('To. ').width;const w2=X.measureText(NAME).width
-  X.font='84px Gamdasal,sans-serif';X.textAlign='left';X.fillText('To. ',W/2-(w1+w2)/2,190)
+  X.font='81px Galmuri9,monospace';const w1=X.measureText('To. ').width;const w2=X.measureText(NAME).width
+  X.font='81px Galmuri9,monospace';X.textAlign='left';X.fillText('To. ',W/2-(w1+w2)/2,190)
   X.fillText(NAME,W/2-(w1+w2)/2+w1,190);X.restore()}
  if(b){X.save();X.globalAlpha=b;X.textAlign='center';X.font='48px Gamdasal,sans-serif';X.shadowColor='rgba(49,130,246,.9)';X.shadowBlur=20;X.fillStyle='#e8f0ff';X.fillText('2027, '+LK,W/2,1030+12*(1-b));X.restore()}}
 function loop(m){const t=(m-T0)/1e3%12;const s=min(t,8.9);fr(s);label(s);requestAnimationFrame(loop)}
