@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Gamdasal';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611101345@font-412/font-412/감다살체.woff2') format('woff2');font-weight:400;font-display:swap}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05060d;color:#eef0f6;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:520px;margin:0 auto;padding:28px 18px 60px}
@@ -33,7 +34,7 @@ pre{white-space:pre-wrap;background:#0d1019;border:1px solid #1f2436;border-radi
 .by{margin-top:36px;text-align:center;color:#5f6b86;font-size:13px}
 </style></head><body><div class="wrap">
 <div class="eyebrow">글자로만 그린 새해 카드</div>
-<h1>내 이름으로 뽑는<br>2027 새해 카드</h1><p class="en">all made of text</p>
+<h1 style="font-family:Gamdasal,Pretendard,sans-serif;font-weight:400;font-size:40px">내 이름으로 뽑는<br>2027 새해 카드</h1><p class="en">all made of text</p>
 <div class="row"><input id="nm" maxlength="10" placeholder="받는 사람 이름" autocomplete="off"><button class="go" id="go">뽑기</button></div>
 <div class="card"><canvas id="cv"></canvas></div>
 <div class="acts"><button id="again">다시 뽑기</button><button id="save">이미지 저장</button><button id="send">링크 보내기</button></div>
@@ -59,7 +60,7 @@ for(let y=2;y<H-2;y+=3)for(let x=2;x<W-2;x+=3)if(on(x,y)&&(FACE.push([x,y]),1)&&
 const STARS=[...Array(260)].map(()=>[rnd()*W,rnd()*H*.6,rnd()*6])
 const CITY=[...Array(26)].map((_,i)=>[i*44-10,40+rnd()*170,40+rnd()*10])
 const BULB=[...Array(19)].map((_,i)=>i/18)
-const BUR=[...Array(9)].map((_,i)=>({t:3+i*.55+rnd()*.3,x:120+rnd()*840,y:120+rnd()*260,c:['#ffd36b','#ff6fae','#7fd3ff','#b48cff','#ffffff','#7dffb2'][i%6]}))
+const BUR=[...Array(22)].map((_,i)=>({t:2.7+i*.27+rnd()*.2,x:80+rnd()*920,y:80+rnd()*420,c:['#ffd36b','#ff6fae','#7fd3ff','#b48cff','#ffffff','#7dffb2'][i%6]}))
 const CONF=[...Array(140)].map(()=>[rnd()*W,rnd()*H,2+rnd()*3,rnd()*6,['#ffd36b','#ff6fae','#7fd3ff','#b48cff'][rnd()*4|0]])
 
 function scene(s){o.globalCompositeOperation='source-over'
@@ -78,18 +79,21 @@ function scene(s){o.globalCompositeOperation='source-over'
  const gl=sm((s-3.6)/1);if(gl)BULB.forEach((u,i)=>{const x=40+u*1000,y=70+120*sin(u*PI)*.6,b=gl*(.6+.4*sin(s*5+i))
   const r=o.createRadialGradient(x,y,0,x,y,34);r.addColorStop(0,`rgba(255,220,140,${b})`);r.addColorStop(1,'rgba(255,180,80,0)');o.fillStyle=r;o.fillRect(x-34,y-34,68,68)})
  // 폭죽
- for(const b of BUR){const d=s-b.t;if(d<0||d>1.8)continue;const r=60+300*(1-M.exp(-d*2.4)),a=1-d/1.8;o.strokeStyle=b.c;o.globalAlpha=a;o.lineWidth=3
+ for(const b of BUR){const d=s-b.t;if(d<0||d>1.8)continue;const r=80+380*(1-M.exp(-d*2.4)),a=1-d/1.8;o.strokeStyle=b.c;o.globalAlpha=a;o.lineWidth=3
   for(let k=0;k<70;k++){const an=k/70*P2;for(let j=0;j<5;j++){const rr=r*(1-j*.09);o.fillStyle=b.c;o.fillRect(b.x+cos(an)*rr*1.3,b.y+sin(an)*rr*1.3+d*d*50,5-j*.6,5-j*.6)}}
   const fx=o.createRadialGradient(b.x,b.y,0,b.x,b.y,r);fx.addColorStop(0,b.c);fx.addColorStop(1,'rgba(0,0,0,0)');o.globalAlpha=a*.35;o.fillStyle=fx;o.fillRect(b.x-r,b.y-r,2*r,2*r);o.globalAlpha=1}
  // 2027 입체: 드론 카메라가 한 바퀴 돌아요
- const fl=sm((s-1.4)/1.2);if(fl){const th=P2*sm((s-2.8)/3.6),ph=.28*sin(PI*sm((s-2.8)/3.6)),ct=cos(th),st=sin(th),cp=cos(ph),sp=sin(ph),zoom=1+.25*sin(PI*sm((s-2.8)/3.6))
+ const fl=sm((s-1.4)/1.2);if(fl){const u=sm((s-2.6)/5.2),th=P2*2*u,ph=.5*sin(P2*u*1.5)*(1-sm((s-7)/1)),ct=cos(th),st=sin(th),cp=cos(ph),sp=sin(ph),zoom=1-.3*sm((s-2.6)/.5)+.8*sm((s-3.1)/.6)-.5*sm((s-6.6)/1.2),rl=.25*sin(P2*u)*(1-u),cr=cos(rl),sr=sin(rl),ox=120*sin(P2*u)
   const hl=o.createRadialGradient(W/2,540,0,W/2,540,560);hl.addColorStop(0,`rgba(255,190,90,${.14*fl})`);hl.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=hl;o.fillRect(0,0,W,H)
   o.globalCompositeOperation='source-over';o.globalAlpha=fl
-  const pj=(x,y,z,c)=>{x-=W/2;y-=540;const X1=x*ct+z*st,Z1=-x*st+z*ct,Y1=y*cp-Z1*sp,Z2=y*sp+Z1*cp,f=zoom*900/(900+Z2);o.fillStyle=c;o.fillRect(W/2+X1*f,540+Y1*f,4*f,4*f)}
+  const pj=(x,y,z,c)=>{x-=W/2;y-=540;const X1=x*ct+z*st,Z1=-x*st+z*ct,Y1=y*cp-Z1*sp,Z2=y*sp+Z1*cp;if(Z2<-800)return;const f=zoom*900/(900+Z2),xa=X1*f,ya=Y1*f;o.fillStyle=c;o.fillRect(W/2+ox+xa*cr-ya*sr,540+xa*sr+ya*cr,4*f,4*f)}
   const face=z=>{for(const[x,y]of FACE){const h=(x/W*300+s*60+HO)%360;pj(x,y,z,`hsl(${h},90%,${62+10*sin(x*.02+s*4)}%)`)}}
   const side=()=>{for(const[x,y]of EDGE)for(let z=-45;z<=45;z+=7)pj(x,y,z,`hsl(${(x/W*300+s*60+HO)%360},70%,${30+z/3}%)`)}
   if(ct>0){face(45);side();face(-45)}else{face(-45);side();face(45)}
   o.globalAlpha=1;o.globalCompositeOperation='lighter'}
+ // 번쩍, 그리고 카메라가 달려들 때 빛줄기
+ if(s>2.6&&s<3.0){o.fillStyle=`rgba(255,250,235,${.55*(1-sm((s-2.6)/.4))})`;o.fillRect(0,0,W,H)}
+ const wp=sm((s-3.0)/.25)*(1-sm((s-3.7)/.3));if(wp>0){o.lineWidth=3;for(let k=0;k<140;k++){const an=k*2.399,r0=60+(k*53+s*900)%560,r1=r0+140*wp;o.strokeStyle=`hsla(${(k*37+s*80)%360},90%,75%,${.55*wp})`;o.beginPath();o.moveTo(W/2+cos(an)*r0,540+sin(an)*r0);o.lineTo(W/2+cos(an)*r1,540+sin(an)*r1);o.stroke()}}
  // 불꽃 펜: 왼쪽부터 윤곽을 따라 그려요
  const sw=sm(s/1.6)*W;let hx=0,hy=0
  const ea=1-sm((s-2.2)/.6);if(ea)for(const[x,y]of EDGE)if(x<sw){o.fillStyle=`rgba(255,235,180,${ea})`;o.fillRect(x-1,y-1,5,5);if(x>hx-12){hx=x;hy=y}}
@@ -119,10 +123,10 @@ function setCard(n,s){NAME=(n||'').trim().slice(0,10);S=s;HO=(s*137)%360;LK=LUCK
 function label(s){const a=sm((s-.3)/.8),b=sm((s-6.8)/.8)
  X.textAlign='center';X.textBaseline='middle'
  if(NAME&&a){X.save();X.globalAlpha=a;X.shadowColor='rgba(255,210,120,.9)';X.shadowBlur=24;X.fillStyle='#fff3d6'
-  X.font='italic 700 54px "Playfair Display",Georgia,serif';const w1=X.measureText('To. ').width;X.font='800 64px '+FONT;const w2=X.measureText(NAME).width
-  X.font='italic 700 54px "Playfair Display",Georgia,serif';X.textAlign='left';X.fillText('To. ',W/2-(w1+w2)/2,190)
-  X.font='800 64px '+FONT;X.fillText(NAME,W/2-(w1+w2)/2+w1,192);X.restore()}
- if(b){X.save();X.globalAlpha=b;X.textAlign='center';X.font='700 40px '+FONT;X.shadowColor='rgba(49,130,246,.9)';X.shadowBlur=20;X.fillStyle='#e8f0ff';X.fillText('2027, '+LK,W/2,1030+12*(1-b));X.restore()}}
+  X.font='84px Gamdasal,sans-serif';const w1=X.measureText('To. ').width;const w2=X.measureText(NAME).width
+  X.font='84px Gamdasal,sans-serif';X.textAlign='left';X.fillText('To. ',W/2-(w1+w2)/2,190)
+  X.fillText(NAME,W/2-(w1+w2)/2+w1,190);X.restore()}
+ if(b){X.save();X.globalAlpha=b;X.textAlign='center';X.font='48px Gamdasal,sans-serif';X.shadowColor='rgba(49,130,246,.9)';X.shadowBlur=20;X.fillStyle='#e8f0ff';X.fillText('2027, '+LK,W/2,1030+12*(1-b));X.restore()}}
 function loop(m){const t=(m-T0)/1e3%12;const s=min(t,8.9);fr(s);label(s);requestAnimationFrame(loop)}
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.textContent='',1800)}
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('복사해 주세요',t)}}
