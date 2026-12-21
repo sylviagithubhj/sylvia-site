@@ -536,7 +536,7 @@ const chips=['프로젝트별 FAQ','단계별 가이드','포트폴리오 보완
 document.getElementById('chips').innerHTML=chips.map(c=>`<span>${esc(c)}</span>`).join('');
 
 // 회사 로고도 같은 방식이에요. 세 번째 값에 파일명을 넣으면 로고가 보여요.
-const jobs=[['IBM','글로벌 컨설팅','logo/ibm.png','금융 사용자 여정 분석, 디지털뱅킹 UI 개선'],['KB','금융 대기업','logo/kb.png','KB국민은행 앱 여정 설계, 비대면 채널 UX'],['코빗','핀테크 스타트업','','비대면 채널 거래량, 마케팅 전략, 퍼널 설계'],['IGA','마케팅 테크','logo/igaworks.png','IGAWorks, 데이터로 일하는 현장']];
+const jobs=[['IBM','글로벌 컨설팅','logo/ibm.png','금융 사용자 여정 분석, 디지털뱅킹 UI 개선'],['KB','금융 대기업','logo/kb.png','KB국민은행 앱 여정 설계, 비대면 채널 UX'],['코빗','핀테크 스타트업','','PM, 비대면 채널 거래량, 마케팅 전략, 퍼널 설계'],['IGA','마케팅 테크','logo/igaworks.png','IGAWorks, 데이터로 일하는 현장']];
 const full={IBM:'IBM',KB:'KB국민은행','코빗':'코빗',IGA:'IGAWorks'};
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div><span class="logo">${j[2]?`<img src="${esc(j[2])}" alt="${esc(full[j[0]])} 로고">`:esc(j[0])}</span><div><small>${esc(j[1])}</small><b>${esc(full[j[0]])}</b><p>${esc(j[3])}</p></div></div>`).join('');
 
