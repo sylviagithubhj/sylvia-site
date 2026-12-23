@@ -23,6 +23,7 @@
 
 - Home — https://sylvialab.kr/ (EN: https://sylvialab.kr/en/)
 - About — https://sylvialab.kr/about.html
+- Instructor profile (강사 소개) — Sylvia as a lecturer for KDT, bootcamps, universities and companies: product design, AI, and Physical AI / robot UX lectures; 15 institutions, about 410 students since 2021, from 10-hour talks to a 1,950-hour course. https://sylvialab.kr/teacher/
 - Writing — https://sylvialab.kr/writing.html · Archive — https://sylvialab.kr/archive.html
 - Contact — https://sylvialab.kr/contact.html (opens email to heeju.s.kang@gmail.com)
 
