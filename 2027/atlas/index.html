@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 디자인 트렌드 아틀라스 | SylviaLab</title>
+<meta name="description" content="2027 디자인 트렌드를 움직이는 카드 101장, 75개 흐름으로 이은 SylviaLab 트렌드 아틀라스. 카드를 누르면 설명과 출처가 나와요.">
+<meta property="og:title" content="2027 디자인 트렌드 아틀라스 | SylviaLab">
+<meta property="og:description" content="움직이는 트렌드 카드 101장 · 75개 흐름. 올해의 색부터 서체, 손맛, 거친 스윗, 플랫까지.">
+<meta property="og:url" content="https://sylvialab.kr/2027/atlas/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sylvialab.kr/2027/atlas/">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#efeeea;--ink:#1d1d1f;--mute:#8b8a86;--card:#fbfbf9;--line:#d9d7d1;--accent:#C8102E}
+body.ux{--r:1.7}
+body.tr{--r:1.333}
+body.dark{--bg:#19191b;--ink:#ecebe7;--mute:#77767a;--card:#232326;--line:#38373b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;transition:background .7s,color .7s}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.serif{font-family:"Instrument Serif",serif}
+#stage{position:fixed;inset:0;cursor:grab}
+#stage.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#lines{position:absolute;left:0;top:0;pointer-events:none}
+.node{position:absolute;transform:translate(-50%,-50%);transition:opacity .5s}
+.op{width:96px;height:96px;border-radius:50%;border:1.5px solid currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);cursor:pointer;font-size:15px;gap:2px;transition:box-shadow .3s,opacity .5s,background .7s}
+.op small{font-size:9px;letter-spacing:.08em;opacity:.7}
+.op:hover{box-shadow:0 0 0 6px color-mix(in srgb,currentColor 12%,transparent)}
+.dom{padding:3px 8px;border:1px solid currentColor;border-radius:4px;font-size:10px;background:var(--bg);white-space:nowrap;cursor:default}
+.tech{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;width:84px;text-align:center}
+.tech .ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--mute);display:flex;align-items:center;justify-content:center;background:var(--bg);transition:transform .25s,border-color .3s}
+.tech:hover .ic{transform:scale(1.18)}
+.tech span{font-size:9.5px;line-height:1.25;color:var(--mute)}
+.tech.on .ic{border-color:var(--accent);border-width:2px}
+.tech.on span{color:var(--ink)}
+.ref{width:var(--s,64px);height:calc(var(--s,64px)*var(--r,1.25));border-radius:3px;overflow:hidden;background:#ccc;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:width .6s,height .6s,opacity .5s,box-shadow .2s}
+.ref img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ref:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:5}
+.dim{opacity:.12!important}
+#crumb{position:fixed;left:20px;top:20px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-radius:14px;padding:14px 18px 10px;min-width:250px;box-shadow:0 8px 30px rgba(0,0,0,.12);transition:background .7s,transform .5s,opacity .5s;z-index:10}
+.cr{display:flex;align-items:center;gap:12px;padding:5px 0;transition:opacity .4s,transform .4s}
+.cr .b{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.cr .b img{width:100%;height:100%;object-fit:cover}
+.cr .k{font-size:9px;letter-spacing:.12em;color:var(--accent)}
+.cr .k b{color:var(--mute);font-weight:400}
+.cr .v{font-size:22px;line-height:1}
+.cr .v.m{font-family:"JetBrains Mono",monospace;font-size:15px}
+.cr .v.i{font-family:"Instrument Serif",serif;font-style:italic;font-size:17px}
+.cr.off{opacity:.25}
+#bar{position:fixed;right:20px;top:20px;display:flex;gap:6px;z-index:10}
+#bar button,.btn{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .3s}
+#bar button.on{background:var(--ink);color:var(--bg)}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);z-index:10;text-align:center}
+#panel,#detail{position:fixed;right:20px;top:72px;width:320px;max-height:calc(100% - 92px);overflow:auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.2);z-index:20;display:none}
+#panel.show,#detail.show{display:block;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:translateY(-8px) scale(.97);opacity:0}}
+#panel h3,#detail h3{margin:0 0 12px;font-weight:600;font-size:15px}
+label{display:block;font-size:11px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#drop{border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;font-size:12px;color:var(--mute);cursor:pointer}
+#drop.hot{border-color:var(--accent);color:var(--ink)}
+#prev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#prev img{width:46px;height:58px;object-fit:cover;border-radius:3px}
+.row{display:flex;gap:8px;margin-top:14px}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+#detail img{width:100%;border-radius:8px;display:block;margin-bottom:10px}
+#detail .meta{font-size:12px;color:var(--mute);line-height:1.6}
+#msg{font-size:12px;color:var(--accent);margin-top:8px;min-height:1em}
+
+#crumb{min-width:0;max-width:360px;padding:14px 16px}
+#crumb .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+#crumb .chip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;white-space:nowrap;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+#crumb .chip.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#crumb .sep{color:var(--mute)}
+#crumb h4{margin:10px 0 4px;font-size:20px;font-weight:700;line-height:1.25}
+#crumb p{margin:0;font-size:12.5px;line-height:1.55;color:var(--mute)}
+#crumb .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#crumb .lg{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit}
+#crumb .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#crumb .cnt{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><canvas id="lines"></canvas></div></div>
+
+<div id="crumb"></div>
+
+<div id="bar">
+  
+  
+  
+  <span style="width:10px"></span>
+  <button data-v="tree" class="on">트리</button>
+  <button data-v="radial">방사</button>
+  <button data-v="board">보드</button>
+  
+</div>
+<div id="hint">동그라미를 누르면 갈래가 펼쳐지고, 작은 기법을 누르면 그 기법의 레퍼런스가 모여요 · 드래그로 이동, 휠로 확대 · Esc 뒤로</div>
+
+<div id="panel">
+  <h3>레퍼런스 추가</h3>
+  <div id="drop">이미지를 끌어다 놓거나 눌러서 고르세요<input id="file" type="file" accept="image/*" multiple hidden></div>
+  <div id="prev"></div>
+  <label>제목 (예: Esquire, 1969)</label><input id="fTitle" maxlength="80">
+  <label>출처 링크</label><input id="fSrc" placeholder="https://" maxlength="300">
+  <label>기법</label><select id="fTech"></select>
+  <label>메모</label><textarea id="fNote" rows="3" maxlength="500"></textarea>
+  <div id="msg"></div>
+  <div class="row"><button class="btn pri" id="save">저장</button><button class="btn" id="cancel">닫기</button></div>
+</div>
+<div id="detail"></div>
+
+<script>
+// ---------- taxonomy ----------
+const V_OPS=[
+ {id:'diff',en:'Differentiate',ko:'차별화',c:'#C8102E'},
+ {id:'infer',en:'Infer',ko:'추론',c:'#7A2FB0'},
+ {id:'group',en:'Group',ko:'묶기',c:'#2F6FDB'},
+ {id:'seq',en:'Sequence',ko:'순서',c:'#1F8A5B'}];
+const V_DOMS=[{id:'feature',en:'Feature'},{id:'space',en:'Space'},{id:'semantic',en:'Semantic'},{id:'cultural',en:'Cultural'},{id:'social',en:'Social'},{id:'grouping',en:'Grouping'}];
+const T=(op,dom,en,ko,g)=>({id:en.toLowerCase().replace(/[^a-z]+/g,'-'),op,dom,en,ko,g});
+const V_TECHS=[
+ T('diff','feature','Color isolation','색 하나만 튀게','dot'),T('diff','feature','Scale contrast','크기 대비','scale'),
+ T('diff','space','Figure–ground','형태와 바탕','half'),T('diff','space','Negative space','비움','ring'),
+ T('diff','semantic','Semantic contrast','의미 대비','yin'),T('diff','semantic','Juxtaposition','나란히 두기','two'),
+ T('diff','cultural','Subverted icon','아이콘 비틀기','x'),
+ T('infer','semantic','Contextual metaphor','맥락 은유','tri'),T('infer','semantic','Visual pun','시각 말장난','q'),
+ T('infer','space','Leading lines','시선 유도선','lines'),T('infer','space','Implied motion','움직임 암시','arc'),
+ T('infer','cultural','Homage','오마주','star'),T('infer','social','Gaze cue','시선 단서','eye'),
+ T('group','feature','Repetition','반복','grid'),T('group','feature','Similarity','유사성','dots'),
+ T('group','space','Proximity','근접','pair'),T('group','space','Framing','프레임 안의 프레임','frame'),
+ T('group','grouping','Closure','닫힘','open'),T('group','grouping','Common region','공통 영역','box'),
+ T('seq','space','Reading path','읽는 순서','z'),T('seq','space','Rhythm','리듬','wave'),
+ T('seq','feature','Gradient progression','점진적 변화','grad'),T('seq','semantic','Before / after','전과 후','ba')];
+
+const U_OPS=[
+ {id:'search',en:'Search',ko:'검색',c:'#C8102E'},
+ {id:'discover',en:'Discover',ko:'탐색',c:'#7A2FB0'},
+ {id:'convert',en:'Convert',ko:'전환',c:'#2F6FDB'},
+ {id:'validate',en:'Validate',ko:'검증',c:'#1F8A5B'},
+ {id:'ours',en:'Our work',ko:'우리 시안',c:'#D97757'}];
+const U_DOMS=[{id:'input',en:'Input'},{id:'results',en:'Results'},{id:'content',en:'Content'},{id:'product',en:'Product'},{id:'compare',en:'Compare'},{id:'home',en:'Home'},{id:'flow',en:'Flow'}];
+const U_TECHS=[
+ T('search','input','Recent & popular','최근·인기 검색어','lines'),T('search','input','Autocomplete','자동완성·지역 제안','q'),
+ T('search','input','Date & party','날짜·인원 선택','grid'),T('search','results','Filter chips','필터 칩','dots'),
+ T('search','results','Map results','지도 결과','ring'),T('search','results','Sort sheet','정렬 시트','z'),
+ T('discover','content','Search curation','검색 후 추천','star'),T('discover','content','Icon grid','카테고리 아이콘','box'),
+ T('discover','content','Ranking','랭킹·베스트','grad'),T('discover','content','Editorial','에디토리얼','frame'),
+ T('discover','content','Category browse','카테고리 둘러보기','pair'),T('discover','content','Home layout','홈 구성','grid'),
+ T('convert','product','Product detail','상품 상세','half'),T('convert','product','Time-slot CTA','시간 칩 바로 예약','dot'),T('convert','product','Promo banner','프로모션 배너','tri'),
+ T('validate','compare','Before / after','개선 전·후','ba'),T('validate','compare','A/B test','A/B 시안','two'),
+ T('ours','home','Home 1 · curation','홈 1안 큐레이션 먼저','star'),T('ours','home','Home 2 · studio','홈 2안 스튜디오 먼저','frame'),T('ours','home','Home 3 · space','홈 3안 공간 먼저','box'),
+ T('ours','flow','Search before','검색 전 시안','q'),T('ours','flow','Search after','검색 후 결과','dots'),T('ours','flow','Brand & curation','브랜드·기획전 페이지','grid'),
+ T('ours','flow','Purchase sheet','구매하기 창','dot'),T('ours','flow','As-is flow','현재 탐색-구매 플로우','lines')];
+U_TECHS.forEach((t,i)=>t.id=['recent-popular','autocomplete','date-party','filter-chips','map-results','sort-sheet','search-curation','icon-grid','ranking','editorial','cat-browse','home-layout','pdp','time-slot','promo','before-after','ab-test','home-curation','home-studio','home-space','search-before','search-after','brand-page','purchase-sheet','current-flow'][i]);
+const BENCH=[];
+
+// ---------- 2027 trend mode (cards drawn here; facts from linked sources) ----------
+const R_OPS=[{id:'color',en:'Color',ko:'색',c:'#2BA8A4'},{id:'type',en:'Type & Layout',ko:'글자·배치',c:'#2F4BD6'},{id:'texture',en:'Texture & Image',ko:'질감·이미지',c:'#E0662A'},{id:'ux',en:'Experience',ko:'경험',c:'#8E44C9'},{id:'brand',en:'Brand & Pack',ko:'브랜드·패키지',c:'#C8102E'},{id:'mood',en:'Mood & Culture',ko:'무드·문화',c:'#1F8A5B'},{id:'space',en:'Space & Fashion',ko:'공간·패션',c:'#B07A3B'},{id:'korea',en:'Korea 2027',ko:'한국 소비 트렌드',c:'#3B5BA9'}];
+const R_DOMS=[{id:'coty',en:'Color of the year'},{id:'season',en:'Season palette'},{id:'typo',en:'Typography'},{id:'layout',en:'Layout'},{id:'human',en:'Human-made'},{id:'digital',en:'Digital-native'},{id:'agent',en:'AI products'},{id:'system',en:'Design system'},{id:'pack',en:'Packaging'},{id:'identity',en:'Identity'},{id:'interface',en:'Interface'},{id:'canva',en:'Canva 2027'},{id:'pin',en:'Pinterest 2027'},{id:'web',en:'Web & AI'},{id:'graphic',en:'Graphic'},{id:'interior',en:'Interior'},{id:'fashion',en:'Fashion'},{id:'tk',en:'Trend Korea 2027'},{id:'tp',en:'Trend Plus 2027'}];
+const R_TECHS=[
+ T('color','coty','Aqua Splash','팬톤 아쿠아 스플래시','dot'),T('color','coty','Luminous Blue','WGSN 루미너스 블루','dot'),
+ T('color','season','S/S 27 key colours','27 봄여름 핵심 색','dots'),T('color','season','Back to colour','뉴트럴에서 색으로','grad'),
+ T('type','typo','Type as image','글자가 그림이 되다','tri'),T('type','typo','Hand-drawn type','손글씨 서체','star'),T('type','typo','Editorial serif','에디토리얼 세리프','frame'),
+ T('type','typo','Y2K retro futurism','Y2K 레트로 퓨처','ring'),T('type','typo','Type mashup','서체 섞어 쓰기','two'),T('type','typo','Responsive type','움직이는 글자','wave'),T('type','layout','Editorial layout','에디토리얼 배치','frame'),
+ T('type','layout','Floating layout','떠 있는 배치','pair'),T('type','layout','Micrographics','작은 디테일','grid'),
+ T('texture','human','Human craft','손맛, 손그림','star'),T('texture','human','Tactile texture','종이결·질감','ring'),
+ T('texture','digital','Phone-native collage','폰 화면 콜라주','two'),T('texture','digital','Low fidelity','일부러 거칠게','x'),
+ T('texture','digital','Bedazzled','반짝이 장식','star'),T('texture','digital','Whimsical','엉뚱한 상상','q'),T('texture','digital','Dark gothic','다크 & 고딕','x'),T('texture','human','Collectors','수집가 감성','grid'),T('texture','human','Rough sweet','거친 스윗','half'),T('texture','digital','Flat color block','플랫 색면','box'),
+ T('ux','agent','Agentic UX','승인과 되돌리기','eye'),T('ux','agent','Trust & transparency','신뢰와 투명성','q'),
+ T('ux','system','Expressive system','유리·굵은 형태·움직임','half'),T('ux','system','Accessibility baseline','접근성은 기본','box'),
+ T('ux','interface','Generative UI','생성형 UI','grid'),T('ux','interface','Multimodal','말·손짓·터치','wave'),T('ux','interface','Motion that explains','설명하는 움직임','arc'),
+ T('ux','interface','Textured glass','질감 있는 유리','ring'),T('ux','interface','Slow browsing','천천히 둘러보기','lines'),T('ux','system','Design in code','코드로 디자인','z'),
+ T('ux','system','Lean design','가벼운 디자인','dot'),T('ux','agent','What designers expect','디자이너 100명의 전망','grad'),
+ T('brand','identity','Chunky wordmark','굵은 워드마크','box'),T('brand','pack','Thumbnail-first pack','썸네일에서도 읽히는 패키지','frame'),
+ T('brand','pack','Collectable pack','모으고 싶은 패키지','star'),T('brand','identity','Warm trust color','따뜻한 신뢰의 색','half'),
+ T('mood','canva','Archive era','기억을 디자인으로','frame'),T('mood','canva','Slow burn','공들인 티 내기','grad'),T('mood','canva','Codebreaking','코드가 디자인','z'),
+ T('mood','canva','Rebel by design','큰 목소리','x'),T('mood','canva','Wonderstruck','일상 속 판타지','star'),
+ T('color','season','Moss green core','이끼 초록','dot'),T('texture','digital','Pixiedusted','요정 반짝이','star'),T('texture','digital','Cyber grime','사이버 그라임','x'),
+ T('texture','human','Jelly plaid','젤리 체크','grid'),T('mood','pin','Physical media','손에 잡히는 매체','box'),T('mood','pin','Hobby hangs','아날로그 취미 모임','pair'),
+ T('ux','web','Expressive minimalism','표현하는 미니멀','dot'),T('ux','web','Trust by design','신뢰를 설계','q'),T('ux','web','Web for people and AI','사람과 AI가 같이 읽는 웹','two'),
+ T('ux','interface','Post-morphism UI','유리·깊이·플랫 섞기','half'),T('ux','interface','Soft tech','따뜻한 소프트 테크','ring'),T('ux','interface','Bento grid','벤토 그리드','grid'),
+ T('type','layout','Wonky','삐뚤빼뚤','wave'),T('type','layout','Process as product','과정이 결과물','lines'),T('type','layout','Format borrowing','포맷 빌려오기','frame'),
+ T('type','layout','Controlled maximalism','절제된 맥시멀','box'),T('texture','digital','Neo-brutalism','네오 브루탈리즘','x'),T('brand','identity','Posters worth keeping','걸어 두고 싶은 광고','frame'),
+ T('color','season','Royalberry','로열베리','dot'),T('space','interior','Lived-in luxury','살아 본 듯한 럭셔리','box'),T('space','interior','Bold curves','큰 곡선 가구','arc'),T('space','fashion','Return of craft','공예의 귀환','star'),
+ T('korea','tk','Alpha sheep','알파쉽','star'),T('korea','tk','Saving humans','저장인류','box'),T('korea','tk','Try-it economy','해봄경제','arc'),T('korea','tk','Human edge','휴먼엣지','half'),
+ T('korea','tk','Eye capital','안목자본','eye'),T('korea','tk','Bored society','권태사회','ring'),T('korea','tk','Life ROI','라이프 ROI','grad'),T('korea','tk','Form factor shift','폼팩터 시프트','two'),
+ T('korea','tp','Slowness as luxury','느림의 계급화','wave')];
+R_TECHS.forEach(t=>t.id='t-'+t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''));
+const SRC={pantone:'https://www.dezeen.com/?p=2390397',pantone2:'https://hospitalitydesign.com/news/pantone-2027-color-of-the-year-aqua-splash/645362',wgsn:'https://www.wgsn.com/en/wgsn/press/press-releases/wgsn-and-coloro-reveal-colour-year-2027-luminous-blue-and-s-s-27-key',kittl:'https://www.kittl.com/blogs/graphic-design-trends-2027/',juke:'https://www.jukeboxprint.com/blog/the-biggest-graphic-design-trends-for-2027',lolly:'https://lollypop.design/blog/2026/december/design-trends-2027/',godaddy:'https://www.godaddy.com/resources/skills/design-trends-2027'};
+function tile(draw){const c=document.createElement('canvas');c.width=240;c.height=320;const x=c.getContext('2d');draw(x,240,320);return c.toDataURL('image/jpeg',.88)}
+const F='600 15px Pretendard,system-ui,sans-serif',FS='12px "JetBrains Mono",monospace';
+function label(x,t,sub,col){x.fillStyle=col||'#111';x.font=F;x.fillText(t,16,286);if(sub){x.font=FS;x.globalAlpha=.7;x.fillText(sub,16,304);x.globalAlpha=1}}
+function swatch(hex,name,code,ink){return tile((x,w,h)=>{x.fillStyle=hex;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.92)';x.fillRect(0,262,w,58);label(x,name,code+' · '+hex+' 근사값',ink)})}
+function palette(cols,name){return tile((x,w,h)=>{const n=cols.length;cols.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,i*(262/n),w,262/n+1)});x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,name,cols.join(' '))})}
+let sd=31;const RR=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
+const AQ='#86CFCB',LB='#2F4BD6',EO='#F2762E',PP='#F09BC3',MG='#7FA46A',CL='#B98A6E';
+function trendCards(){const L=[];const add=(tech,img,title,note,src)=>L.push({id:'tr'+L.length,tech:'t-'+tech,img,title,note,src,sample:false,bench:true});
+ add('aqua-splash',swatch(AQ,'Aqua Splash','PANTONE 14-4812','#0f3b39'),'팬톤 2027 올해의 색','팬톤이 고른 2027년 색은 바다처럼 파랑과 초록 사이의 아쿠아예요. 화면과 AI에 지친 마음을 깨우고 집중을 돕는 색이라고 설명해요. 색 값은 화면용 근사값이에요.',SRC.pantone);
+ add('aqua-splash',palette([AQ,'#F4F1EA','#0F3B39','#FFE48F'],'아쿠아 + 크림 + 딥틸'),'아쿠아 스플래시 조합 예시','제가 만든 조합 예시예요. 밝은 아쿠아를 넓게, 짙은 청록을 글자색으로 쓰면 읽기 좋아요.',SRC.pantone2);
+ add('aqua-splash',tile((x,w,h)=>{x.fillStyle='#F4F1EA';x.fillRect(0,0,w,h);x.fillStyle=AQ;x.beginPath();x.roundRect(24,40,192,120,18);x.fill();x.fillStyle='#0F3B39';x.font='700 22px Pretendard';x.fillText('물 마시기',44,92);x.font='13px Pretendard';x.fillText('오늘 6/8잔',44,118);x.fillStyle='#0F3B39';x.beginPath();x.roundRect(24,180,192,48,24);x.fill();x.fillStyle='#fff';x.font='600 15px Pretendard';x.fillText('기록하기',90,210);label(x,'UI에 적용해 보기','아쿠아는 넓은 면, 버튼은 딥틸')}),'아쿠아 스플래시 UI 예시','앱 화면에 적용한 예시예요. 웰니스, 휴식, 여행 앱처럼 쉬는 느낌이 필요한 곳에 잘 맞아요.',SRC.pantone);
+ add('luminous-blue',swatch(LB,'Luminous Blue','Coloro 125-28-38','#111'),'WGSN·Coloro 2027 올해의 색','WGSN과 Coloro가 고른 2027년 색은 강렬한 파랑이에요. 신비롭고 엉뚱하다고 표현하고, 행사복부터 운동복까지 두루 쓰일 거라고 봐요.',SRC.wgsn);
+ add('luminous-blue',palette([LB,'#0B0F2E','#F3F0E8',PP],'루미너스 블루 + 핑크 포인트'),'루미너스 블루 조합 예시','제가 만든 조합 예시예요. 짙은 남색 바탕에 루미너스 블루를 빛처럼 쓰고, 핑크를 아주 조금 넣어요.',SRC.wgsn);
+ [[EO,'Energy Orange','018-57-34'],[PP,'Pop Pink','151-73-22'],[MG,'Meadowland Green','050-61-19'],[CL,'Clay','014-60-13']].forEach(([h,n,c])=>add('s-s-27-key-colours',swatch(h,n,'Coloro '+c,'#111'),'S/S 27 핵심 색 · '+n,'WGSN이 꼽은 27 봄여름 핵심 색 다섯 가지 중 하나예요. 2027년의 큰 주제를 서로 반대되는 것들의 연결로 보고 골랐대요.',SRC.wgsn));
+ add('s-s-27-key-colours',palette([LB,EO,PP,MG,CL],'S/S 27 핵심 5색'),'S/S 27 핵심 색 한눈에','루미너스 블루, 에너지 오렌지, 팝 핑크, 메도랜드 그린, 클레이예요. 흙빛과 즐거운 색이 같이 있는 게 특징이에요.',SRC.wgsn);
+ add('back-to-colour',palette(['#F0EEE9','#A78B71','#FFBE98','→',AQ].filter(c=>c!=='→'),'2024 → 2027 팬톤 흐름'),'뉴트럴에서 다시 색으로','팬톤 올해의 색이 피치 퍼즈(2024), 모카 무스(2025), 클라우드 댄서(2026) 같은 차분한 색에서 2027년 아쿠아로 넘어왔어요. 오랜만에 진짜 색다운 색이라는 평가가 많아요.','https://www.creativeboom.com/news/pantones-colour-of-the-year-for-2027/');
+ add('type-as-image',tile((x,w,h)=>{x.fillStyle=LB;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='900 128px Pretendard';x.fillText('27',14,190);x.font='900 30px Pretendard';x.fillStyle=PP;x.fillText('글자가',24,60);label(x,'글자가 곧 그림','타이포가 주인공','#fff')}),'글자가 그림이 되는 디자인','사진 없이 글자 자체를 크게 써서 화면의 주인공으로 만드는 흐름이에요.',SRC.juke);
+ add('type-as-image',tile((x,w,h)=>{x.fillStyle='#F3F0E8';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font='italic 72px "Instrument Serif",serif';x.fillText('Slow',20,120);x.font='900 72px Pretendard';x.fillText('FAST',20,200);label(x,'굵기와 서체를 섞기','세리프 이탤릭 + 굵은 고딕')}),'서체 섞어 쓰기 예시','제가 만든 예시예요. 부드러운 이탤릭과 아주 굵은 고딕을 한 화면에 붙여 대비를 만들어요.',SRC.juke);
+ add('editorial-layout',tile((x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#111';x.fillRect(16,16,208,2);x.font='italic 34px "Instrument Serif",serif';x.fillText('The Issue',16,62);x.fillStyle=CL;x.fillRect(16,80,120,150);x.fillStyle='#111';for(let i=0;i<9;i++)x.fillRect(146,84+i*16,78,3);label(x,'잡지처럼 배치','큰 제목 + 단 나누기')}),'에디토리얼 배치','잡지처럼 큰 제목과 여러 단으로 나눈 배치가 커머스와 브랜드 화면에 많이 쓰여요.',SRC.kittl);
+ add('floating-layout',tile((x,w,h)=>{x.fillStyle='#EEF2F7';x.fillRect(0,0,w,h);[[30,40,90,110,AQ,-6],[120,90,96,70,'#fff',4],[60,170,120,60,PP,-3]].forEach(([a,b,c,d,col,r])=>{x.save();x.translate(a+c/2,b+d/2);x.rotate(r*Math.PI/180);x.shadowColor='rgba(0,0,0,.15)';x.shadowBlur=14;x.fillStyle=col;x.beginPath();x.roundRect(-c/2,-d/2,c,d,10);x.fill();x.restore()});label(x,'떠 있는 배치','요소가 겹치고 흘러다님')}),'떠 있는 배치','이미지, 글자, 화면 부품 같은 요소들이 정렬에서 벗어나 떠 있는 듯 겹치는 배치예요.',SRC.juke);
+ add('micrographics',tile((x,w,h)=>{x.fillStyle='#F7F5F0';x.fillRect(0,0,w,h);x.strokeStyle='#111';x.lineWidth=.6;for(let i=0;i<6;i++){x.beginPath();x.moveTo(20,40+i*36);x.lineTo(220,40+i*36);x.stroke()}x.font='9px "JetBrains Mono"';x.fillStyle='#111';['FIG.01','N 37.56°','REF—27','×0.5','(A)','v2.7'].forEach((t,i)=>x.fillText(t,24+(i%3)*70,34+i*36));x.beginPath();x.arc(170,150,22,0,7);x.stroke();x.beginPath();x.moveTo(140,150);x.lineTo(200,150);x.moveTo(170,120);x.lineTo(170,180);x.stroke();label(x,'작은 디테일','눈금, 번호, 작은 라벨')}),'마이크로그래픽','마지막에 발견하는 아주 작은 라벨, 눈금, 번호 같은 디테일로 완성도를 보여 주는 흐름이에요.',SRC.juke);
+ add('human-craft',tile((x,w,h)=>{x.fillStyle='#FFF6E5';x.fillRect(0,0,w,h);x.strokeStyle='#2A2A2A';x.lineWidth=3;x.lineCap='round';x.beginPath();for(let i=0;i<40;i++){const a=i/40*Math.PI*2;const r=60+RR()*6;i?x.lineTo(120+Math.cos(a)*r,130+Math.sin(a)*r):x.moveTo(120+Math.cos(a)*r,130+Math.sin(a)*r)}x.closePath();x.stroke();x.fillStyle=EO;x.beginPath();x.arc(100,120,8,0,7);x.arc(142,120,8,0,7);x.fill();x.beginPath();x.arc(120,150,22,.2,Math.PI-.2);x.stroke();label(x,'손으로 그린 느낌','일부러 삐뚤게')}),'손맛, 손그림','매끈한 AI 이미지가 흔해지면서, 사람이 직접 만든 티가 나는 손그림과 손글씨가 오히려 눈에 띈대요.',SRC.kittl);
+ add('human-craft',tile((x,w,h)=>{x.fillStyle='#EDE6DA';x.fillRect(0,0,w,h);for(let i=0;i<7;i++){x.fillStyle=[CL,MG,EO,'#fff'][i%4];x.beginPath();x.ellipse(50+(i%3)*70,70+Math.floor(i/3)*70,24+RR()*6,20+RR()*6,RR(),0,7);x.fill()}label(x,'불완전함의 미학','와비사비, 일부러 불완전하게')}),'일부러 불완전하게','기계처럼 완벽한 디자인 대신 손때 묻고 살아온 느낌을 주는 쪽으로 미감이 돌아가고 있대요.',SRC.godaddy);
+ add('tactile-texture',tile((x,w,h)=>{x.fillStyle='#E9E3D6';x.fillRect(0,0,w,h);const d=x.getImageData(0,0,w,262);for(let i=0;i<d.data.length;i+=4){const n=(RR()-.5)*28;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);x.fillStyle=AQ;x.globalAlpha=.85;x.beginPath();x.arc(120,130,64,0,7);x.fill();x.globalAlpha=1;label(x,'종이결과 질감','만지고 싶은 화면')}),'종이결·질감','보기만 해도 촉감이 느껴지는 종이결과 거친 질감을 화면에 더하는 흐름이에요.',SRC.juke);
+ add('phone-native-collage',tile((x,w,h)=>{x.fillStyle='#F2EFEA';x.fillRect(0,0,w,h);x.save();x.translate(90,120);x.rotate(-.12);x.fillStyle='#fff';x.fillRect(-60,-80,120,150);x.fillStyle=MG;x.fillRect(-52,-72,104,112);x.restore();x.fillStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=12;x.beginPath();x.roundRect(100,60,126,44,14);x.fill();x.shadowBlur=0;x.fillStyle='#111';x.font='600 11px Pretendard';x.fillText('AirDrop · 사진 1장',112,80);x.font='10px Pretendard';x.fillText('수락  거절',112,96);x.fillStyle='#111';x.beginPath();x.roundRect(120,170,100,30,15);x.fill();x.fillStyle='#fff';x.font='11px Pretendard';x.fillText('▶ 2:41',150,190);label(x,'폰 화면 콜라주','알림, 플레이어, 폴라로이드')}),'폰 화면 콜라주','알림창, 음악 플레이어, 댓글 같은 앱 화면 조각을 사진 위에 겹쳐 붙이는 콜라주가 다시 떴대요.',SRC.kittl);
+ add('low-fidelity',tile((x,w,h)=>{x.fillStyle='#111';x.fillRect(0,0,w,h);for(let yy=0;yy<262;yy+=8)for(let xx=0;xx<w;xx+=8){const v=Math.sin(xx/30)+Math.cos(yy/40);if(RR()<(v+2)/4){x.fillStyle=LB;x.fillRect(xx,yy,7,7)}}x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'일부러 거칠게','픽셀, 디더링')}),'로우파이','일부러 해상도를 낮춘 듯 거친 픽셀과 디더링으로 날것의 느낌을 내는 흐름이에요.',SRC.kittl);
+ add('bedazzled',tile((x,w,h)=>{x.fillStyle='#1B1033';x.fillRect(0,0,w,h);for(let i=0;i<26;i++){const a=RR()*w,b=RR()*250,s=3+RR()*9;x.fillStyle=['#fff',PP,'#FFE48F',AQ][i%4];x.beginPath();x.moveTo(a,b-s);x.lineTo(a+s*.3,b-s*.3);x.lineTo(a+s,b);x.lineTo(a+s*.3,b+s*.3);x.lineTo(a,b+s);x.lineTo(a-s*.3,b+s*.3);x.lineTo(a-s,b);x.lineTo(a-s*.3,b-s*.3);x.fill()}x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'반짝이 장식','라인스톤, 크리스털')}),'반짝이 장식','라인스톤이나 크리스털처럼 과하게 반짝이는 장식을 일부러 쓰는 흐름이에요.',SRC.kittl);
+ add('agentic-ux',tile((x,w,h)=>{x.fillStyle='#F4F3FA';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.beginPath();x.roundRect(18,40,204,170,16);x.fill();x.fillStyle='#8E44C9';x.font='600 11px Pretendard';x.fillText('✦ AI가 대신 할게요',32,66);x.fillStyle='#111';x.font='600 14px Pretendard';x.fillText('금요일 7시 2명 예약',32,92);x.font='12px Pretendard';x.fillStyle='#666';x.fillText('성수 · 스케줄 성수',32,112);x.fillStyle='#111';x.beginPath();x.roundRect(32,140,84,36,18);x.fill();x.fillStyle='#fff';x.fillText('승인',62,163);x.strokeStyle='#ccc';x.beginPath();x.roundRect(124,140,84,36,18);x.stroke();x.fillStyle='#111';x.fillText('되돌리기',140,163);label(x,'승인과 되돌리기','AI가 일하고 사람이 확인')}),'에이전트 UX','제품이 사용자 대신 일을 끝내 주면서, 승인 버튼과 되돌리기가 화면의 핵심 부품이 된대요.',SRC.lolly);
+ add('trust-transparency',tile((x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font='600 14px Pretendard';x.fillText('이 추천을 한 이유',20,50);['최근 본 상품과 비슷해요','리뷰 평점 4.6 이상','오늘 배송 가능'].forEach((t,i)=>{x.fillStyle='#8E44C9';x.beginPath();x.arc(28,82+i*30,5,0,7);x.fill();x.fillStyle='#333';x.font='12px Pretendard';x.fillText(t,42,86+i*30)});x.fillStyle='#F1ECF8';x.beginPath();x.roundRect(20,190,200,40,10);x.fill();x.fillStyle='#8E44C9';x.fillText('AI가 만든 요약이에요',36,214);label(x,'이유를 보여 주기','신뢰와 투명성')}),'신뢰와 투명성','AI가 들어간 제품일수록 왜 이런 결과가 나왔는지, AI가 만든 건지를 화면에서 밝히는 게 중요해진대요.',SRC.lolly);
+ add('expressive-system',tile((x,w,h)=>{const g=x.createLinearGradient(0,0,w,262);g.addColorStop(0,AQ);g.addColorStop(1,LB);x.fillStyle=g;x.fillRect(0,0,w,262);x.fillStyle='rgba(255,255,255,.28)';x.strokeStyle='rgba(255,255,255,.6)';x.beginPath();x.roundRect(28,60,184,130,24);x.fill();x.stroke();x.fillStyle='#fff';x.font='800 26px Pretendard';x.fillText('Glass',48,110);x.beginPath();x.arc(180,90,16,0,7);x.fill();x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'유리, 굵은 형태, 움직임','납작한 미니멀 대신')}),'표현력 있는 디자인 시스템','납작한 미니멀 대신 유리 질감, 굵은 형태, 기능이 있는 움직임이 디자인 시스템에 들어온대요.',SRC.lolly);
+ add('accessibility-baseline',tile((x,w,h)=>{x.fillStyle='#111';x.fillRect(0,0,w,262);x.fillStyle='#fff';x.font='900 96px Pretendard';x.fillText('Aa',30,150);x.font='600 14px "JetBrains Mono"';x.fillStyle='#FFE48F';x.fillText('대비 18.1 : 1',30,200);x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'접근성은 기본','법으로 지켜야 하는 수준으로')}),'접근성은 기본','접근성이 선택이 아니라 법으로 지켜야 하는 기본선이 되고 있대요. 글자 대비, 크기, 키보드 이동부터 챙겨야 해요.',SRC.lolly);
+ const wob=(x,t,X,Y,sz,col)=>{x.font='800 '+sz+'px Pretendard';x.strokeStyle=col;x.lineWidth=2.2;x.lineJoin='round';for(let k=0;k<2;k++){x.save();x.translate((RR()-.5)*2.5,(RR()-.5)*2.5);x.rotate((RR()-.5)*.03);x.strokeText(t,X,Y);x.restore()}};
+ add('hand-drawn-type',tile((x,w,h)=>{x.fillStyle='#FFF4E0';x.fillRect(0,0,w,h);wob(x,'손으로',26,110,52,'#222');wob(x,'쓴 글씨',26,180,52,EO);label(x,'손글씨 서체','삐뚤빼뚤, 사람 손맛')}),'손글씨 서체','2027년 서체 흐름 맨 앞이 손으로 그린 글씨예요. 매끈한 AI 이미지와 다르게 사람이 만든 티가 나서요.','https://www.kittl.com/blogs/font-typography-trends-2027/');
+ add('editorial-serif',tile((x,w,h)=>{x.fillStyle='#F6F2EA';x.fillRect(0,0,w,h);x.fillStyle='#1d1d1f';x.font='italic 58px "Instrument Serif",serif';x.fillText('Quiet',22,100);x.font='58px "Instrument Serif",serif';x.fillText('Luxury',22,160);x.fillRect(22,180,196,1);x.font='11px "JetBrains Mono"';x.fillText('VOL. 27 — ISSUE 01',22,200);label(x,'에디토리얼 세리프','잡지 제목 같은 세리프')}),'에디토리얼 세리프','잡지 표지처럼 우아한 세리프 제목이 다시 많이 쓰여요. 본문은 튼튼한 산세리프 하나로 받쳐 주는 조합을 권해요.','https://www.kittl.com/blogs/font-typography-trends-2027/');
+ add('y2k-retro-futurism',tile((x,w,h)=>{x.fillStyle='#0B0F2E';x.fillRect(0,0,w,262);const g=x.createLinearGradient(0,70,0,170);g.addColorStop(0,'#fff');g.addColorStop(.45,'#9fb3d9');g.addColorStop(.5,'#3a4a78');g.addColorStop(1,'#e8eefc');x.fillStyle=g;x.font='900 italic 74px Pretendard';x.fillText('Y2K',30,160);x.strokeStyle=PP;x.lineWidth=1.5;x.strokeText('Y2K',30,160);x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'Y2K 레트로 퓨처','크롬, 광택, 네온')}),'Y2K 레트로 퓨처','크롬처럼 번쩍이는 글자와 광택 있는 플라스틱 느낌이 라벨과 패키지에 많이 쓰여요.','https://www.kittl.com/get-started/trends2027');
+ add('type-mashup',tile((x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font='900 56px Pretendard';x.fillText('MIX',20,90);x.font='italic 56px "Instrument Serif",serif';x.fillStyle=LB;x.fillText('&',130,90);x.font='700 40px "JetBrains Mono"';x.fillStyle='#111';x.fillText('match',20,150);x.font='italic 40px "Instrument Serif",serif';x.fillStyle=EO;x.fillText('fonts',20,205);label(x,'서체 섞어 쓰기','한 단어 안에서도 섞기')}),'서체 섞어 쓰기','서로 다른 서체를 한 제목 안에서 섞는 실험적인 조합이 늘고 있어요.','https://www.kittl.com/blogs/font-typography-trends-2027/');
+ add('responsive-type',tile((x,w,h)=>{x.fillStyle='#EEF0FF';x.fillRect(0,0,w,h);[100,300,500,700,900].forEach((wt,i)=>{x.font=wt+' '+(30+i*4)+'px Pretendard';x.fillStyle=i===4?LB:'#222';x.fillText('Scroll',20,50+i*44)});label(x,'움직이는 글자','스크롤에 따라 굵기가 변해요')}),'움직이는 글자','스크롤이나 커서에 맞춰 글자 굵기, 폭, 기울기가 실시간으로 바뀌는 가변 서체 표현이 늘어요.','https://www.pixazo.ai/blog/graphic-design-trends');
+ add('rough-sweet',tile((x,w,h)=>{const g=x.createLinearGradient(0,0,w,262);g.addColorStop(0,'#FFD6E6');g.addColorStop(1,'#CDE9FF');x.fillStyle=g;x.fillRect(0,0,w,262);const d=x.getImageData(0,0,w,262);for(let i=0;i<d.data.length;i+=4){const n=(RR()-.5)*60;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);x.fillStyle='#fff';x.globalAlpha=.9;x.beginPath();x.arc(120,130,50,0,7);x.fill();x.globalAlpha=1;x.fillStyle='#E05A8A';x.font='800 20px Pretendard';x.fillText('sweet',92,137);x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'거친 스윗','달콤한 파스텔 + 거친 노이즈')}),'거친 스윗 (그레인 + 파스텔)','2024~2026년의 매끈한 그라데이션 대신 노이즈와 거친 질감이 표면을 덮는 흐름이에요. 달콤한 파스텔에 거친 입자를 얹으면 귀여우면서도 사람 손을 탄 느낌이 나요.','https://www.lovart.ai/ja/blog/design-trends-2027');
+ add('rough-sweet',tile((x,w,h)=>{x.fillStyle='#FFF1C9';x.fillRect(0,0,w,262);const d=x.getImageData(0,0,w,262);for(let i=0;i<d.data.length;i+=4){const n=(RR()-.5)*50;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);wob(x,'달달',40,150,70,'#E0662A');x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'거친 스윗 × 손글씨','버터색 + 노이즈 + 손글씨')}),'거친 스윗 조합 예시','제가 만든 조합 예시예요. 버터색 바탕에 노이즈를 얹고 손글씨를 올렸어요.','https://www.kittl.com/blogs/graphic-design-trends-2027/');
+ add('flat-color-block',tile((x,w,h)=>{const C=[LB,EO,'#F3F0E8',MG];x.fillStyle=C[2];x.fillRect(0,0,w,262);x.fillStyle=C[0];x.fillRect(0,0,140,150);x.fillStyle=C[1];x.beginPath();x.arc(170,190,60,0,7);x.fill();x.fillStyle=C[3];x.fillRect(140,0,100,70);x.fillStyle='#111';x.font='900 26px Pretendard';x.fillText('FLAT',16,236);x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'플랫 색면','그림자 없이 2~3색으로 나누기')}),'플랫 색면','그림자나 그라데이션 없이 색 면을 크게 나누는 플랫한 표현이에요. 질감 흐름의 반대편에서, 패턴과 반복을 브랜드 도구로 쓰는 쪽과 잘 어울려요. 설명에는 해석이 섞여 있어요.','https://www.jukeboxprint.com/blog/the-biggest-graphic-design-trends-for-2027');
+ add('flat-color-block',tile((x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);for(let i=0;i<4;i++)for(let j=0;j<5;j++){x.fillStyle=[AQ,LB,PP,'#FFE48F'][(i+j)%4];if((i+j)%3===0){x.beginPath();x.arc(30+i*60,26+j*52,22,0,7);x.fill()}else x.fillRect(10+i*60,6+j*52,40,40)}x.fillStyle='#fff';x.fillRect(0,262,w,58);label(x,'플랫 패턴','반복을 창의적으로')}),'플랫 패턴','반복 패턴을 정해진 공식이 아니라 표현 도구로 쓰는 흐름이에요.','https://www.jukeboxprint.com/blog/the-biggest-graphic-design-trends-for-2027');
+
+ const AN=(tech,key,title,note,src)=>L.push({id:'tr'+L.length,tech:'t-'+tech,img:tile((x,w,h)=>ANIM[key](x,w,h,1.3)),anim:key,title:title+' (움직임)',note,src,sample:false,bench:true});
+ AN('aqua-splash','wave','아쿠아 스플래시','물결처럼 흐르는 아쿠아로 색을 보여 주는 예시예요. 제가 직접 만든 움직임이에요.',SRC.pantone);
+ AN('responsive-type','weight','움직이는 글자','스크롤이나 시간에 따라 굵기가 바뀌는 가변 서체 예시예요.','https://www.pixazo.ai/blog/graphic-design-trends');
+ AN('rough-sweet','grain','거친 스윗','파스텔 위에서 노이즈가 지글거리는 예시예요. 매끈한 그라데이션 대신 거친 입자가 표면을 덮는 흐름을 보여 줘요.','https://www.lovart.ai/ja/blog/design-trends-2027');
+ AN('phone-native-collage','collage','폰 화면 콜라주','사진 위로 알림이 툭 떨어지고 플레이어가 재생되는 콜라주 예시예요.',SRC.kittl);
+ AN('agentic-ux','agent','에이전트 UX','AI가 일을 진행하고, 사람이 승인하고, 바로 되돌릴 수 있는 흐름을 움직임으로 보여 줘요.',SRC.lolly);
+ AN('floating-layout','float','떠 있는 배치','요소들이 정렬에서 벗어나 둥둥 떠다니는 배치 예시예요.',SRC.juke);
+ AN('type-as-image','marquee','거대한 글자','화면을 꽉 채우는 큰 글자가 흐르는 예시예요. 손그림 디테일, 거대한 글자, 만드는 과정 보여 주기가 2027 흐름으로 꼽혀요.','https://klingit.com/resources/global-design-trends-2027/');
+ AN('expressive-system','glass','유리 질감 UI','뒤에서 색이 흐르고 앞의 유리판이 그걸 흐리게 비추는 예시예요.',SRC.lolly);
+ AN('human-craft','scribble','손그림','선이 그려지는 과정까지 보이게 한 손그림 예시예요.',SRC.kittl);
+ AN('bedazzled','sparkle','반짝이 장식','라인스톤처럼 반짝이는 장식 예시예요.',SRC.kittl);
+ AN('micrographics','scan','마이크로그래픽','작은 좌표 표시가 화면 위를 따라다니는 예시예요.',SRC.juke);
+ AN('low-fidelity','dither','로우파이','거친 픽셀이 일렁이는 예시예요.',SRC.kittl);
+ AN('y2k-retro-futurism','chrome','Y2K 크롬 글자','크롬 글자 위로 빛이 지나가는 예시예요.','https://www.kittl.com/get-started/trends2027');
+ AN('flat-color-block','pattern','플랫 패턴','플랫한 도형이 돌고 바뀌는 패턴 예시예요.',SRC.juke);
+ AN('flat-color-block','blocks','플랫 색면','색 면이 밀고 당기는 예시예요.',SRC.juke);
+ AN('whimsical','whimsy','엉뚱한 상상','둥둥 헤엄치는 물고기처럼 엉뚱하고 귀여운 장면이 2027 흐름 중 하나로 꼽혀요.',SRC.kittl);
+ AN('dark-gothic','gothic','다크 & 고딕','어둡고 깊은 분위기의 다크·고딕 무드도 2027 흐름으로 꼽혀요.',SRC.kittl);
+ AN('collectors','collect','수집가 감성','Z세대의 소품 수집 취미를 디자인 언어로 바꾼 흐름이에요.',SRC.godaddy);
+
+ AN('generative-ui','genui','생성형 UI','사람과 상황에 따라 화면 구성이 스스로 다시 짜이는 흐름이에요.',SRC.lolly);
+ AN('multimodal','multi','말·손짓·터치','음성, 제스처, 스마트 안경이 터치와 함께 쓰이는 인터페이스예요.','https://lollypop.design/blog/2026/december/design-trends-2027/');
+ AN('motion-that-explains','explain','설명하는 움직임','움직임이 장식이 아니라 무슨 일이 일어났는지 설명하는 도구가 돼요.',SRC.lolly);
+ AN('textured-glass','tglass','질감 있는 유리','흐린 유리 표면에 노이즈와 질감을 살짝 더해 만지는 듯한 느낌을 주는 흐름이에요.','https://shopify.com/blog/ux-design-trends');
+ AN('slow-browsing','slow','천천히 둘러보기','빠르게 지나가게 하는 대신 천천히 머물며 둘러보게 만드는 쇼핑 경험이에요.','https://shopify.com/blog/ux-design-trends');
+ AN('design-in-code','code','코드로 디자인','디자이너가 코드에서 바로 디자인하는 흐름이에요. 설문에서 디자이너 47%가 꼽았어요.','https://www.lyssna.com/blog/ux-design-trends/');
+ AN('lean-design','lean','가벼운 디자인','페이지를 가볍게 만들어 에너지와 로딩 시간을 줄이는 흐름이에요.',SRC.lolly);
+ AN('what-designers-expect','survey','디자이너 100명의 2027 전망','디자이너 100명에게 2027년 영향이 클 트렌드를 물었더니 AI 에이전트(74%), AI 협업 디자인(60%), 코드로 디자인(47%), 생성형 UI(36%) 순이었어요.','https://www.lyssna.com/blog/ux-design-trends/');
+ AN('chunky-wordmark','chunky','굵은 워드마크','통통하고 대담한 로고타입이 2027 패키지 트렌드로 다시 꼽혔어요.','https://thedieline.com/dielines-2027-trend-report/');
+ AN('thumbnail-first-pack','thumb','썸네일에서도 읽히는 패키지','2027 패키지는 매장 진열대와 폰 속 작은 썸네일 양쪽에서 한눈에 읽혀야 해요.','https://www.bigeyeagency.com/insights/packaging-design-trends-2027-what-shelf-impact-looks-like-next-year');
+ AN('collectable-pack','collectpk','모으고 싶은 패키지','스캔하면 연결되고, 모으고 싶어지는 스마트·수집형 패키지가 2027 흐름으로 꼽혀요.','https://www.foodnavigator.com/Article/2026/12/14/smart-collectable-packaging-trends-transforming-food-and-beverage/');
+ add('warm-trust-color',palette(['#C8643C','#E8B98A','#F4EADB','#5A3B2E','#86CFCB'],'테라코타 · 앰버 · 크림'),'따뜻한 신뢰의 색','2027년에는 색이 장식이 아니라 일을 해야 한대요. 한눈에 따뜻함, 에너지, 신뢰를 전해야 해서 따뜻한 흙빛 계열이 많이 쓰여요. 조합은 제가 만든 예시예요.','https://www.bigeyeagency.com/insights/2027-design-trends-reshaping-consumer-brands');
+ AN('archive-era','archive','기억을 디자인으로','Canva가 꼽은 2027 트렌드 중 하나예요. 기억과 오래된 기록을 꺼내 디자인 언어로 쓰는 흐름이에요.','https://omr.com/de/reviews/contenthub/design-trends');
+ AN('slow-burn','slowburn','공들인 티 내기','Canva 2027 트렌드예요. 빨리 만든 것보다 시간과 손길이 눈에 보이는 결과물이 가치 있어져요.','https://omr.com/de/reviews/contenthub/design-trends');
+ AN('codebreaking','codebreak','코드가 디자인','Canva 2027 트렌드예요. 코드와 디지털 문법 자체를 그림처럼 쓰는 흐름이에요.','https://omr.com/de/reviews/contenthub/design-trends');
+ AN('rebel-by-design','rebel','큰 목소리','Canva 2027 트렌드예요. 분명한 태도를 크고 시끄럽게 드러내는 디자인이에요.','https://omr.com/de/reviews/contenthub/design-trends');
+ AN('wonderstruck','wonder','일상 속 판타지','Canva 2027 트렌드예요. 평범한 일상에 환상적인 장면을 섞는 흐름이에요.','https://omr.com/de/reviews/contenthub/design-trends');
+ AN('moss-green-core','moss','이끼 초록','Pinterest Predicts 2027에 이끼처럼 깊은 초록이 Z세대와 밀레니얼의 색으로 올랐어요. 식탁보, 네일, 디저트까지 번진대요.','https://business.pinterest.com/ja/pinterest-predicts/');
+ AN('pixiedusted','pixie','요정 반짝이','Pinterest Predicts 2027에 반짝이 가루를 뿌린 듯한 요정 같은 뷰티 흐름이 들어갔어요.','https://community.pinterest.biz/t/pinterest-predicts-2027-is-finally-here-which-trend-feels-like-you/54356');
+ AN('cyber-grime','grime','사이버 그라임','Pinterest Predicts 2027 트렌드 중 하나예요. 알고리즘이 긴장할 만큼 반항적인 디지털 그런지예요.','https://business.pinterest.com/pinterest-predicts/');
+ AN('jelly-plaid','jelly','젤리 체크','Pinterest Predicts 2027에서 말랑하고 투명한 체크무늬 네일이 눈에 띄는 신호로 꼽혔어요. 패턴과 그래픽에도 응용하기 좋아요.','https://www.latintimes.com/pinterest-predicts-2027-beauty-fashion-trends-602404');
+ AN('physical-media','physical','손에 잡히는 매체','Pinterest 검색에서 DVD 컬렉션이 50%, 잡지 진열이 35% 늘었대요. 손에 잡히는 매체가 다시 주목받아요.','https://retailboss.co/clips/pinterest-predicts-2027/');
+ AN('hobby-hangs','hobby','아날로그 취미 모임','Pinterest Predicts 2027 트렌드예요. 밀레니얼과 Z세대가 클럽 대신 집에서 취미를 같이 하는 모임을 즐긴대요.','https://business.pinterest.com/nl/pinterest-predicts/');
+ AN('expressive-minimalism','expmin','표현하는 미니멀','Dribbble이 에이전시 10곳의 2027 전망을 모은 글에 나온 흐름이에요. 덜어내되 한 가지는 크고 분명하게 보여 줘요.','https://dribbble.com/stories/2026/12/15/top-design-trends-2027');
+ AN('trust-by-design','trust','신뢰를 설계','Dribbble 2027 전망에 나온 흐름이에요. 신뢰를 기능처럼 화면에서 설계해요.','https://dribbble.com/stories/2026/12/15/top-design-trends-2027');
+ AN('web-for-people-and-ai','humanai','사람과 AI가 같이 읽는 웹','Dribbble 2027 전망에 나온 흐름이에요. 사람이 보는 화면과 AI가 읽는 구조를 같이 설계하는 웹이에요.','https://dribbble.com/stories/2026/12/15/top-design-trends-2027');
+ AN('post-morphism-ui','postmorph','유리·깊이·플랫 섞기','Behance의 Design Trends 2027에 실린 흐름이에요. 유리 질감, 깊이감, 플랫을 한 화면에 섞어 써요.','https://www.behance.net/gallery/256605865/Design-Trends-2027');
+ AN('soft-tech','softtech','소프트 테크','Dreamstime 2027 비주얼 전망에 실린 흐름이에요. 반투명한 층, 흐린 유리, 입체 아이콘으로 따뜻한 UI를 만들어요.','https://www.afp.com/en/infos/post-luxury-craft-neo-brutalism-dreamstime-unveils-2027-visual-forecast-brands-pivot-toward');
+ AN('bento-grid','bento','벤토 그리드','도시락처럼 칸을 나눠 정보를 담는 레이아웃이에요. 한국어 트렌드 큐레이션에도 UI 항목으로 올랐어요.','https://designrefs.com/trends/');
+ AN('wonky','wonky','삐뚤빼뚤','Creative Bloq이 꼽은 2027 그래픽 트렌드 첫 번째가 일부러 삐뚤게 만들기예요.','https://www.creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027');
+ AN('process-as-product','process','과정이 결과물','Creative Bloq 2027 그래픽 트렌드예요. 만드는 과정 자체가 결과물이 돼요.','https://www.creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027');
+ AN('format-borrowing','borrow','포맷 빌려오기','Creative Bloq 2027 그래픽 트렌드예요. 영수증, 티켓, 서류 같은 익숙한 형식을 빌려 디자인해요.','https://www.creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027');
+ AN('controlled-maximalism','cmax','절제된 맥시멀','Behance Design Trends 2027에 실린 흐름이에요. 꽉 채우되 질서는 지키는 맥시멀이에요.','https://www.behance.net/gallery/256605865/Design-Trends-2027');
+ AN('neo-brutalism','brutal','네오 브루탈리즘','Dreamstime 2027 비주얼 전망에 수작업 질감과 함께 꼽힌 흐름이에요. 두꺼운 선과 원색, 다듬지 않은 날것의 느낌이에요.','https://www.afp.com/en/infos/post-luxury-craft-neo-brutalism-dreamstime-unveils-2027-visual-forecast-brands-pivot-toward');
+ AN('posters-worth-keeping','poster','걸어 두고 싶은 광고','Creative Bloq 2027 그래픽 트렌드예요. 벽에 걸어 두고 싶을 만큼 잘 만든 옥외 광고가 늘어요.','https://www.creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027');
+ AN('royalberry','royal','로열베리','Pinterest Predicts 2027 키워드 중 보라와 빨강 사이의 진한 베리 색이에요.','https://designdb.com/?menuno=1283');
+ AN('lived-in-luxury','livedin','살아 본 듯한 럭셔리','Design Milk가 꼽은 2027 인테리어 흐름이에요. 새것 같은 반짝임 대신 손때 묻은 고급스러움과 흙빛 팔레트예요.','https://design-milk.com/2027-interior-design-trends/');
+ AN('bold-curves','curves','큰 곡선 가구','Furniture Today에 실린 2027 가구 전망이에요. 블루 톤, 큰 곡선, 데코 스타일의 귀환이에요.','https://www.furnituretoday.com/design-trends/blue-hues-bold-curves-and-deco-revival-sunpans-vision-for-2027-4/');
+ AN('return-of-craft','craft','공예의 귀환','삼성패션연구소가 꼽은 2027 패션 키워드 중 하나예요. 손으로 만든 공예의 가치가 다시 커져요.','https://fashionbiz.co.kr/article/232091');
+ AN('alpha-sheep','alpha','알파쉽','트렌드 코리아 2027의 슬로건이에요. 열 가지 키워드 첫 글자를 모은 말이고, 무리에서 벗어나 가장 먼저 변화를 시도하는 양을 뜻해요.','https://viva100.com/article/20261001500253');
+ AN('saving-humans','saving','저장인류','트렌드 코리아 2027 키워드예요. 사진 찍게 하는 것을 넘어 저장하고 싶어지는 것을 만들어야 한다는 흐름이에요.','https://letter.wepick.kr/post/26323');
+ AN('try-it-economy','tryit','해봄경제','트렌드 코리아 2027 키워드예요. 먼저 해 보고 경험을 쌓아 다음 선택을 하는 흐름이에요.','https://brunch.co.kr/@about-now/302');
+ AN('human-edge','edge','휴먼엣지','트렌드 코리아 2027 키워드예요. AI가 일상이 된 시대에 사람만이 가진 날카로운 차이를 키우는 흐름이에요.','https://www.dailian.co.kr/news/view/1696181/');
+ AN('eye-capital','eyecap','안목자본','트렌드 코리아 2027 키워드예요. 좋은 것을 알아보고 가치를 판단하는 눈이 자산이 돼요.','https://www.i-boss.co.kr/ab-74668-6077');
+ AN('bored-society','bored','권태사회','트렌드 코리아 2027 키워드예요. 즐길 거리가 넘칠수록 오히려 더 자주 심심함을 느끼는 사회예요.','https://letter.wepick.kr/post/26323');
+ AN('life-roi','roi','라이프 ROI','트렌드 코리아 2027 키워드예요. 투자 대비 효율을 따지는 잣대가 인간관계와 인생 설계까지 들어온 흐름이에요.','https://heypop.kr/?p=144345');
+ AN('form-factor-shift','formshift','폼팩터 시프트','트렌드 코리아 2027 키워드예요. 스펙 경쟁이 한계에 오면서 제품의 형태와 구조를 바꾸는 혁신이 새 수요를 만들어요.','https://www.hankyung.com/article/202609304006g');
+ AN('slowness-as-luxury','slowlux','느림의 계급화','트렌드 플러스 2027에 나온 흐름이에요. 여유 있는 사람들은 돈을 내고 기다림을 줄이면서도, 장인이 만드는 것은 몇 달씩 기다려요.','https://brunch.co.kr/@kap/2021');
+ return L}
+
+// ---------- moving cards (drawn live, original) ----------
+let animList=[];
+const NZ=(()=>{const c=document.createElement('canvas');c.width=120;c.height=131;const x=c.getContext('2d');const frames=[];for(let f=0;f<6;f++){const d=x.createImageData(120,131);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=60}x.putImageData(d,0,0);const k=document.createElement('canvas');k.width=120;k.height=131;k.getContext('2d').drawImage(c,0,0);frames.push(k)}return frames})();
+function cap(x,t1,t2,dark){x.fillStyle=dark?'#111':'#fff';x.fillRect(0,262,240,58);x.fillStyle=dark?'#fff':'#111';x.font='600 15px Pretendard,sans-serif';x.fillText(t1,16,286);x.font='12px "JetBrains Mono",monospace';x.globalAlpha=.7;x.fillText(t2,16,304);x.globalAlpha=1}
+const ANIM={
+ wave:(x,w,h,t)=>{x.fillStyle='#F4F1EA';x.fillRect(0,0,w,262);for(let k=0;k<4;k++){x.fillStyle=['#86CFCB','#5FB9B5','#3E9E9A','#0F3B39'][k];x.beginPath();x.moveTo(0,262);for(let i=0;i<=w;i+=6)x.lineTo(i,120+k*34+Math.sin(i/30+t*(1.5+k*.4)+k)*10);x.lineTo(w,262);x.fill()}cap(x,'Aqua Splash','물결처럼 움직이는 아쿠아')},
+ weight:(x,w,h,t)=>{x.fillStyle='#EEF0FF';x.fillRect(0,0,w,262);for(let i=0;i<5;i++){const wt=Math.round((Math.sin(t*2-i*.6)*.5+.5)*8+1)*100;x.font=wt+' 40px Pretendard';x.fillStyle=i===2?'#2F4BD6':'#222';x.fillText('Scroll',20,58+i*46)}cap(x,'움직이는 글자','스크롤 따라 굵기가 변해요')},
+ grain:(x,w,h,t)=>{const g=x.createLinearGradient(0,0,w,262);g.addColorStop(0,'#FFD6E6');g.addColorStop(1,'#CDE9FF');x.fillStyle=g;x.fillRect(0,0,w,262);x.drawImage(NZ[Math.floor(t*12)%6],0,0,240,262);x.fillStyle='rgba(255,255,255,.92)';x.beginPath();x.arc(120,130+Math.sin(t*2)*6,50,0,7);x.fill();x.fillStyle='#E05A8A';x.font='800 20px Pretendard';x.fillText('sweet',92,137+Math.sin(t*2)*6);cap(x,'거친 스윗','지글거리는 노이즈 + 파스텔')},
+ collage:(x,w,h,t)=>{x.fillStyle='#F2EFEA';x.fillRect(0,0,w,262);x.save();x.translate(90,130);x.rotate(-.12+Math.sin(t)*.04);x.fillStyle='#fff';x.fillRect(-60,-80,120,150);x.fillStyle='#7FA46A';x.fillRect(-52,-72,104,112);x.restore();const p=(t*.5)%2,s=Math.min(1,p*3)*(p<1.6?1:Math.max(0,1-(p-1.6)*3));x.globalAlpha=s;x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=12;x.beginPath();x.roundRect(100,40+(1-s)*-30,126,44,14);x.fill();x.shadowBlur=0;x.fillStyle='#111';x.font='600 11px Pretendard';x.fillText('새 알림 · 사진 1장',112,60+(1-s)*-30);x.globalAlpha=1;x.fillStyle='#111';x.beginPath();x.roundRect(120,190,100,30,15);x.fill();x.fillStyle='#fff';x.fillRect(132,203,70*((t*.2)%1),4);cap(x,'폰 화면 콜라주','알림이 툭, 플레이어가 재생')},
+ agent:(x,w,h,t)=>{x.fillStyle='#F4F3FA';x.fillRect(0,0,w,262);const p=(t*.4)%3;x.fillStyle='#fff';x.beginPath();x.roundRect(18,40,204,170,16);x.fill();x.fillStyle='#8E44C9';x.font='600 11px Pretendard';x.fillText('✦ AI가 대신 예약하는 중',32,66);x.fillStyle='#eee';x.fillRect(32,80,176,6);x.fillStyle='#8E44C9';x.fillRect(32,80,176*Math.min(1,p),6);if(p>1){x.fillStyle='#111';x.font='600 14px Pretendard';x.fillText('금요일 7시 2명',32,112);const pul=1+Math.sin(t*6)*.04*(p<2);x.save();x.translate(74,158);x.scale(pul,pul);x.fillStyle='#111';x.beginPath();x.roundRect(-42,-18,84,36,18);x.fill();x.fillStyle='#fff';x.font='13px Pretendard';x.fillText('승인',-12,5);x.restore();x.strokeStyle='#ccc';x.beginPath();x.roundRect(124,140,84,36,18);x.stroke();x.fillStyle='#111';x.font='13px Pretendard';x.fillText('되돌리기',140,163)}if(p>2){x.fillStyle='#111';x.beginPath();x.roundRect(40,222,160,30,15);x.fill();x.fillStyle='#fff';x.font='12px Pretendard';x.fillText('예약 완료 · 실행 취소',62,242)}cap(x,'에이전트 UX','AI가 하고, 사람이 승인')},
+ float:(x,w,h,t)=>{x.fillStyle='#EEF2F7';x.fillRect(0,0,w,262);[[30,40,90,110,'#86CFCB',-6,0],[120,90,96,70,'#fff',4,1],[60,170,120,60,'#F09BC3',-3,2],[150,30,60,60,'#FFE48F',8,3]].forEach(([a,b,c,d,col,r,k])=>{x.save();x.translate(a+c/2+Math.sin(t*.8+k)*8,b+d/2+Math.cos(t*.7+k)*8);x.rotate((r+Math.sin(t+k)*3)*Math.PI/180);x.shadowColor='rgba(0,0,0,.15)';x.shadowBlur=14;x.fillStyle=col;x.beginPath();x.roundRect(-c/2,-d/2,c,d,10);x.fill();x.restore()});cap(x,'떠 있는 배치','둥둥 떠다니는 요소')},
+ marquee:(x,w,h,t)=>{x.fillStyle='#111';x.fillRect(0,0,w,262);x.font='900 64px Pretendard';const txt='GIANT TYPE · 큰 글자 · ';const tw=x.measureText(txt).width;for(let r=0;r<3;r++){x.fillStyle=['#fff','#F2762E','#2F4BD6'][r];const off=((t*(60+r*25))%tw)*(r%2?1:-1);for(let k=-1;k<3;k++)x.fillText(txt,off+k*tw-(r%2?tw:0),80+r*76)}cap(x,'거대한 글자','화면을 꽉 채우며 흐르는 타이포',true)},
+ glass:(x,w,h,t)=>{x.fillStyle='#0B0F2E';x.fillRect(0,0,w,262);[[ '#86CFCB',0],['#2F4BD6',2],['#F09BC3',4]].forEach(([c,k])=>{x.fillStyle=c;x.beginPath();x.arc(120+Math.cos(t*.7+k)*70,130+Math.sin(t*.9+k)*60,58,0,7);x.fill()});x.save();x.beginPath();x.roundRect(30,70,180,120,24);x.clip();x.filter='blur(14px)';x.drawImage(x.canvas,0,0,240,262,0,0,240,262);x.filter='none';x.fillStyle='rgba(255,255,255,.22)';x.fillRect(30,70,180,120);x.restore();x.strokeStyle='rgba(255,255,255,.6)';x.beginPath();x.roundRect(30,70,180,120,24);x.stroke();x.fillStyle='#fff';x.font='800 24px Pretendard';x.fillText('Glass',50,120);cap(x,'유리 질감 UI','뒤에서 색이 흐르는 유리')},
+ scribble:(x,w,h,t)=>{x.fillStyle='#FFF6E5';x.fillRect(0,0,w,262);const p=(t*.35)%1.4;x.strokeStyle='#2A2A2A';x.lineWidth=3;x.lineCap='round';x.beginPath();const N=80;for(let i=0;i<=N*Math.min(1,p);i++){const a=i/N*Math.PI*2;const r=62+Math.sin(i*1.7)*3;const X=120+Math.cos(a)*r,Y=130+Math.sin(a)*r;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();if(p>.8){x.fillStyle='#F2762E';x.beginPath();x.arc(100,120,8,0,7);x.arc(142,120,8,0,7);x.fill()}if(p>1){x.beginPath();x.arc(120,148,22,.2,.2+(Math.PI-.4)*Math.min(1,(p-1)*3));x.stroke()}cap(x,'손그림','그려지는 과정이 보이게')},
+ sparkle:(x,w,h,t)=>{x.fillStyle='#1B1033';x.fillRect(0,0,w,262);for(let i=0;i<30;i++){const a=(i*73)%240,b=(i*131)%250,s=(3+(i%5)*2)*(.5+.5*Math.sin(t*4+i));x.fillStyle=['#fff','#F09BC3','#FFE48F','#86CFCB'][i%4];x.beginPath();x.moveTo(a,b-s);x.lineTo(a+s*.3,b-s*.3);x.lineTo(a+s,b);x.lineTo(a+s*.3,b+s*.3);x.lineTo(a,b+s);x.lineTo(a-s*.3,b+s*.3);x.lineTo(a-s,b);x.lineTo(a-s*.3,b-s*.3);x.fill()}cap(x,'반짝이 장식','라인스톤처럼 반짝반짝')},
+ scan:(x,w,h,t)=>{x.fillStyle='#F7F5F0';x.fillRect(0,0,w,262);x.strokeStyle='#111';x.lineWidth=.6;for(let i=0;i<6;i++){x.beginPath();x.moveTo(20,40+i*36);x.lineTo(220,40+i*36);x.stroke()}x.font='9px "JetBrains Mono"';x.fillStyle='#111';['FIG.01','N 37.56°','REF—27','×0.5','(A)','v2.7'].forEach((s,i)=>x.fillText(s,24+(i%3)*70,34+i*36));const cx=120+Math.sin(t*.9)*80,cy=130+Math.cos(t*.6)*80;x.strokeStyle='#F2762E';x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,18,0,7);x.moveTo(cx-30,cy);x.lineTo(cx+30,cy);x.moveTo(cx,cy-30);x.lineTo(cx,cy+30);x.stroke();x.fillStyle='#F2762E';x.fillText(cx.toFixed(1)+','+cy.toFixed(1),cx+22,cy-22);cap(x,'마이크로그래픽','작은 좌표가 따라다녀요')},
+ dither:(x,w,h,t)=>{x.fillStyle='#111';x.fillRect(0,0,w,262);for(let yy=0;yy<262;yy+=8)for(let xx=0;xx<w;xx+=8){const v=Math.sin(xx/30+t)+Math.cos(yy/40-t*.8);if(((xx*7+yy*13)%17)/17<(v+2)/4){x.fillStyle='#2F4BD6';x.fillRect(xx,yy,7,7)}}cap(x,'로우파이','픽셀이 일렁이는 화면')},
+ chrome:(x,w,h,t)=>{x.fillStyle='#0B0F2E';x.fillRect(0,0,w,262);const g=x.createLinearGradient(0,70,0,170);g.addColorStop(0,'#fff');g.addColorStop(.45,'#9fb3d9');g.addColorStop(.5,'#3a4a78');g.addColorStop(1,'#e8eefc');x.fillStyle=g;x.font='900 italic 74px Pretendard';x.fillText('Y2K',30,160);x.save();x.beginPath();x.rect(0,0,240,262);x.clip();x.globalCompositeOperation='source-atop';const sx=((t*120)%400)-100;const sg=x.createLinearGradient(sx,0,sx+60,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.9)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(0,80,240,100);x.restore();x.globalCompositeOperation='source-over';cap(x,'Y2K 크롬 글자','반짝 빛이 지나가요')},
+ pattern:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);for(let i=0;i<4;i++)for(let j=0;j<5;j++){const col=['#86CFCB','#2F4BD6','#F09BC3','#FFE48F'][(i+j)%4];x.save();x.translate(30+i*60,26+j*52);x.rotate(t*((i+j)%2?1:-1)*.8);x.fillStyle=col;if((i+j+Math.floor(t*.7))%3===0){x.beginPath();x.arc(0,0,20,0,7);x.fill()}else x.fillRect(-20,-20,40,40);x.restore()}cap(x,'플랫 패턴','면이 돌고 바뀌어요')},
+ blocks:(x,w,h,t)=>{const p=(Math.sin(t*.8)+1)/2;x.fillStyle='#F3F0E8';x.fillRect(0,0,w,262);x.fillStyle='#2F4BD6';x.fillRect(0,0,80+p*90,150);x.fillStyle='#7FA46A';x.fillRect(80+p*90,0,240,70+p*40);x.fillStyle='#F2762E';x.beginPath();x.arc(170-p*40,190,50+p*12,0,7);x.fill();x.fillStyle='#111';x.font='900 26px Pretendard';x.fillText('FLAT',16,236);cap(x,'플랫 색면','면이 밀고 당겨요')},
+ whimsy:(x,w,h,t)=>{x.fillStyle='#FFE9F1';x.fillRect(0,0,w,262);const y=130+Math.sin(t*2)*14;x.fillStyle='#86CFCB';x.beginPath();x.ellipse(120,y,58,34,Math.sin(t)*.15,0,7);x.fill();x.beginPath();x.moveTo(170,y);x.lineTo(205,y-22+Math.sin(t*6)*6);x.lineTo(205,y+22-Math.sin(t*6)*6);x.fill();x.fillStyle='#111';x.beginPath();x.arc(92,y-6,5,0,7);x.fill();for(let i=0;i<5;i++){const bx=60+i*18,by=(y-50-((t*40+i*30)%120));x.strokeStyle='#2F4BD6';x.beginPath();x.arc(bx,by,4+i%3,0,7);x.stroke()}cap(x,'엉뚱한 상상','둥둥 헤엄치는 물고기')},
+ gothic:(x,w,h,t)=>{x.fillStyle='#0d0d0f';x.fillRect(0,0,w,262);x.fillStyle='#e9e2d0';x.font='italic 64px "Instrument Serif",serif';x.globalAlpha=.6+.4*Math.sin(t*3);x.fillText('Noir',40,130);x.globalAlpha=1;for(let i=0;i<14;i++){x.fillStyle='rgba(200,16,46,'+(.5+.5*Math.sin(t*2+i))+')';x.fillRect(20+i*15,170,8,8)}cap(x,'다크 & 고딕','어둡고 깊은 무드',true)},
+ collect:(x,w,h,t)=>{x.fillStyle='#F6F1E7';x.fillRect(0,0,w,262);for(let i=0;i<9;i++){const cx=40+(i%3)*80,cy=50+Math.floor(i/3)*75,on=(Math.floor(t*1.5)%9)===i;x.fillStyle='#fff';x.strokeStyle='#ddd';x.beginPath();x.roundRect(cx-30,cy-28,60,56,10);x.fill();x.stroke();x.save();x.translate(cx,cy);x.scale(on?1.25:1,on?1.25:1);x.fillStyle=['#F2762E','#86CFCB','#F09BC3','#2F4BD6','#7FA46A','#B98A6E'][i%6];if(i%2){x.beginPath();x.arc(0,0,14,0,7);x.fill()}else{x.beginPath();x.moveTo(0,-16);x.lineTo(14,12);x.lineTo(-14,12);x.fill()}x.restore()}cap(x,'수집가 감성','작은 소품을 모으는 재미')},
+};
+
+Object.assign(ANIM,{
+ genui:(x,w,h,t)=>{x.fillStyle='#F4F3FA';x.fillRect(0,0,w,262);const L=[[[20,20,200,60],[20,90,95,90],[125,90,95,90],[20,190,200,50]],[[20,20,95,150],[125,20,95,70],[125,100,95,70],[20,180,200,60]],[[20,20,200,110],[20,140,60,100],[90,140,60,100],[160,140,60,100]]];const k=Math.floor(t*.5)%3,n=(k+1)%3,p=Math.min(1,((t*.5)%1)*1.6),e=p*p*(3-2*p);const C=['#8E44C9','#86CFCB','#F09BC3','#FFE48F'];L[k].forEach((a,i)=>{const b=L[n][i];x.fillStyle=C[i];x.beginPath();x.roundRect(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e,a[3]+(b[3]-a[3])*e,10);x.fill()});cap(x,'생성형 UI','상황 따라 화면이 다시 짜여요')},
+ multi:(x,w,h,t)=>{x.fillStyle='#0F1222';x.fillRect(0,0,w,262);x.strokeStyle='#86CFCB';x.lineWidth=3;x.beginPath();for(let i=0;i<=200;i+=4){const a=Math.sin(i/9+t*6)*Math.sin(t*2+i/40)*28;i?x.lineTo(20+i,90+a):x.moveTo(20,90+a)}x.stroke();x.fillStyle='#fff';x.font='13px Pretendard';x.fillText('"내일 7시로 바꿔 줘"',40,150);const r=(t*60)%60;x.strokeStyle='rgba(240,155,195,'+(1-r/60)+')';x.lineWidth=2;x.beginPath();x.arc(170,205,r,0,7);x.stroke();x.fillStyle='#F09BC3';x.beginPath();x.arc(170,205,8,0,7);x.fill();cap(x,'말·손짓·터치','음성과 제스처가 터치에 합류',true)},
+ explain:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);x.fillStyle='#FFE48F';x.beginPath();x.roundRect(150,170,64,50,8);x.fill();x.fillStyle='#111';x.font='11px Pretendard';x.fillText('보관함',162,236);const p=(t*.6)%1.3,q=Math.min(1,p);const sx=40,sy=50,ex=182,ey=190;const X=sx+(ex-sx)*q,Y=sy+(ey-sy)*q-Math.sin(q*Math.PI)*70,S=1-q*.6;if(p<1.15){x.fillStyle='#2F4BD6';x.beginPath();x.roundRect(X-20*S,Y-24*S,40*S,48*S,6);x.fill()}if(p>1){x.fillStyle='#E0662A';x.beginPath();x.arc(212,172,9,0,7);x.fill();x.fillStyle='#fff';x.font='10px Pretendard';x.fillText('1',209,176)}cap(x,'설명하는 움직임','파일이 날아가 보관함에 쏙')},
+ tglass:(x,w,h,t)=>{const g=x.createLinearGradient(0,0,w,262);g.addColorStop(0,'#F7D8C4');g.addColorStop(1,'#C9D9F5');x.fillStyle=g;x.fillRect(0,0,w,262);x.fillStyle='#E0662A';x.beginPath();x.arc(120+Math.sin(t)*50,130,46,0,7);x.fill();x.save();x.beginPath();x.roundRect(30,70,180,120,24);x.clip();x.filter='blur(10px)';x.drawImage(x.canvas,0,0,240,262,0,0,240,262);x.filter='none';x.fillStyle='rgba(255,255,255,.3)';x.fillRect(30,70,180,120);x.drawImage(NZ[Math.floor(t*10)%6],30,70,180,120);x.restore();x.strokeStyle='rgba(255,255,255,.7)';x.beginPath();x.roundRect(30,70,180,120,24);x.stroke();cap(x,'질감 있는 유리','블러 위에 살짝 노이즈')},
+ slow:(x,w,h,t)=>{x.fillStyle='#EFE9DC';x.fillRect(0,0,w,262);const off=(t*14)%300;for(let i=-1;i<3;i++){const y=i*150-off+150;x.fillStyle=['#B98A6E','#7FA46A','#86CFCB'][(i+3)%3];x.fillRect(24,y,192,120);x.fillStyle='#222';x.font='italic 16px "Instrument Serif",serif';x.fillText(['Chapter one','A slow walk','Stay a while'][(i+3)%3],28,y+138)}cap(x,'천천히 둘러보기','빠른 클릭 대신 머무는 경험')},
+ code:(x,w,h,t)=>{x.fillStyle='#16181D';x.fillRect(0,0,w,262);const lines=['<Button','  size="lg"','  tone="aqua">','  예약하기','</Button>'];const n=Math.floor((t*8)%60);let c=0;x.font='12px "JetBrains Mono"';lines.forEach((l,i)=>{const s=l.slice(0,Math.max(0,n-c));c+=l.length;x.fillStyle=i%4===0?'#F09BC3':'#cfd3dc';x.fillText(s,18,40+i*20)});if(n>c){x.fillStyle='#86CFCB';x.beginPath();x.roundRect(50,170,140,44,22);x.fill();x.fillStyle='#0F3B39';x.font='700 15px Pretendard';x.fillText('예약하기',88,198)}cap(x,'코드로 디자인','디자이너가 코드에서 바로',true)},
+ lean:(x,w,h,t)=>{x.fillStyle='#F3F7F2';x.fillRect(0,0,w,262);const p=(Math.sin(t*.8)+1)/2;const kb=Math.round(2400-2000*p);x.fillStyle='#111';x.font='800 34px Pretendard';x.fillText(kb+' KB',24,90);x.fillStyle='#ddd';x.fillRect(24,110,192,12);x.fillStyle='#7FA46A';x.fillRect(24,110,192*(kb/2400),12);x.fillStyle='#7FA46A';x.save();x.translate(170,180);x.rotate(-.6+Math.sin(t)*.1);x.beginPath();x.ellipse(0,0,26,12,0,0,7);x.fill();x.restore();x.font='12px Pretendard';x.fillStyle='#333';x.fillText('가벼울수록 빨리, 덜 쓰게',24,160);cap(x,'가벼운 디자인','페이지가 가벼워지면 에너지도 덜')},
+ survey:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);x.fillStyle='#111';x.font='600 12px Pretendard';x.fillText('2027에 영향이 클 트렌드 (디자이너 100명)',14,24);const D=[['AI 에이전트',74],['AI 협업 디자인',60],['코드로 디자인',47],['생성형 UI',36],['실시간 개인화',14]];const p=Math.min(1,(t*.5)%1.6);D.forEach(([l,v],i)=>{x.fillStyle='#555';x.font='11px Pretendard';x.fillText(l,14,52+i*40);x.fillStyle='#eee';x.fillRect(14,58+i*40,170,12);x.fillStyle=i?'#8E44C9':'#2F4BD6';x.fillRect(14,58+i*40,170*v/100*p,12);x.fillStyle='#111';x.font='600 11px "JetBrains Mono"';x.fillText(Math.round(v*p)+'%',190,68+i*40)});cap(x,'디자이너 100명의 전망','Lyssna 설문, 최대 3개 선택')},
+ chunky:(x,w,h,t)=>{x.fillStyle='#FFD6E6';x.fillRect(0,0,w,262);const s=1+Math.sin(t*4)*.06;x.save();x.translate(120,140);x.scale(1/s,s);x.fillStyle='#E0347A';x.font='900 66px Pretendard';x.textAlign='center';x.fillText('maybe',0,20);x.restore();x.textAlign='left';cap(x,'굵은 워드마크','통통하고 대담한 로고')},
+ thumb:(x,w,h,t)=>{x.fillStyle='#F3F0E8';x.fillRect(0,0,w,262);const p=(Math.sin(t*.9)+1)/2,s=1-p*.62;x.save();x.translate(120,130);x.scale(s,s);x.fillStyle='#2F4BD6';x.beginPath();x.roundRect(-60,-90,120,180,10);x.fill();x.fillStyle='#FFE48F';x.font='900 44px Pretendard';x.textAlign='center';x.fillText('OAT',0,-10);x.fillStyle='#fff';x.font='800 22px Pretendard';x.fillText('귀리',0,30);x.restore();x.textAlign='left';x.fillStyle='#111';x.font='11px "JetBrains Mono"';x.fillText(Math.round(s*100)+'%',196,24);cap(x,'썸네일 패키지','작아져도 바로 읽혀요')},
+ collectpk:(x,w,h,t)=>{x.fillStyle='#F6F1E7';x.fillRect(0,0,w,262);const k=Math.floor(t*.8)%4;for(let i=0;i<4;i++){const on=i===k;x.save();x.translate(36+i*56,120);x.scale(1,on?1:.92);x.fillStyle=['#F2762E','#86CFCB','#F09BC3','#7FA46A'][i];x.beginPath();x.roundRect(-24,-50,48,100,8);x.fill();x.fillStyle='#fff';x.font='700 12px "JetBrains Mono"';x.fillText('0'+(i+1),-8,0);x.restore()}x.fillStyle='#111';x.fillRect(150,190,40,40);x.fillStyle='#fff';for(let i=0;i<4;i++)for(let j=0;j<4;j++)if((i*3+j)%3)x.fillRect(153+i*9,193+j*9,6,6);const sy=190+((t*40)%40);x.strokeStyle='#E0662A';x.beginPath();x.moveTo(146,sy);x.lineTo(194,sy);x.stroke();cap(x,'모으고 싶은 패키지','시리즈 수집 + QR로 연결')},
+});
+
+Object.assign(ANIM,{
+ archive:(x,w,h,t)=>{x.fillStyle='#E9E1D0';x.fillRect(0,0,w,262);for(let i=0;i<4;i++){const a=i*0.9+t*.5;x.save();x.translate(120+Math.sin(a)*40,130+Math.cos(a*.8)*30);x.rotate(Math.sin(a)*.15);x.fillStyle='#fff';x.fillRect(-46,-56,92,104);x.fillStyle=['#B98A6E','#7FA46A','#C8643C','#86CFCB'][i];x.fillRect(-38,-48,76,70);x.fillStyle='#555';x.font='9px "JetBrains Mono"';x.fillText('199'+(i+3),-38,40);x.restore()}cap(x,'기억을 디자인으로','오래된 사진과 기록을 꺼내요')},
+ slowburn:(x,w,h,t)=>{x.fillStyle='#FBF5EA';x.fillRect(0,0,w,262);const p=(t*.12)%1;x.strokeStyle='#5A3B2E';x.lineWidth=1;for(let i=0;i<Math.floor(p*60);i++){const yy=30+i*3.6;x.beginPath();x.moveTo(30,yy);for(let xx=30;xx<=210;xx+=6)x.lineTo(xx,yy+Math.sin(xx/14+i)*1.5);x.stroke()}x.fillStyle='#C8643C';x.font='11px "JetBrains Mono"';x.fillText(Math.floor(p*100)+'% · 한 땀씩',30,252);cap(x,'공들인 티 내기','시간과 손길이 보이는 결과')},
+ codebreak:(x,w,h,t)=>{x.fillStyle='#0A0A0A';x.fillRect(0,0,w,262);x.font='11px "JetBrains Mono"';for(let c=0;c<16;c++){for(let r=0;r<18;r++){const v=Math.sin(c*1.3+r*.7+t*2);x.fillStyle=v>.6?'#7EE36B':v>.2?'#2C6B25':'#163514';x.fillText(String.fromCharCode(33+((c*7+r*13+Math.floor(t*6))%90)),8+c*14,14+r*14)}}x.fillStyle='#fff';x.font='900 40px Pretendard';x.fillText('</>',80,150);cap(x,'코드가 디자인','코드와 글리치가 그대로 그림이 돼요',true)},
+ rebel:(x,w,h,t)=>{x.fillStyle='#FF2E2E';x.fillRect(0,0,w,262);const s=1+Math.abs(Math.sin(t*3))*.08;x.save();x.translate(120,130);x.scale(s,s);x.rotate(-.08);x.fillStyle='#111';x.font='900 58px Pretendard';x.textAlign='center';x.fillText('NO.',0,-10);x.fillStyle='#fff';x.fillText('LOUD',0,50);x.restore();x.textAlign='left';cap(x,'큰 목소리','분명한 태도를 크게 외치는 디자인')},
+ wonder:(x,w,h,t)=>{const g=x.createLinearGradient(0,0,0,262);g.addColorStop(0,'#BFD8FF');g.addColorStop(1,'#FFE3F0');x.fillStyle=g;x.fillRect(0,0,w,262);x.fillStyle='#fff';x.beginPath();x.roundRect(70,150,100,70,8);x.fill();x.fillStyle='#F2762E';x.fillRect(110,180,22,40);for(let i=0;i<6;i++){const yy=140-((t*30+i*30)%140),xx=80+i*16+Math.sin(t+i)*8;x.fillStyle=['#86CFCB','#F09BC3','#FFE48F'][i%3];x.beginPath();x.arc(xx,yy,6,0,7);x.fill()}x.fillStyle='#fff';x.beginPath();x.ellipse(120+Math.sin(t*.6)*60,50,34,12,0,0,7);x.fill();cap(x,'일상 속 판타지','평범한 집에서 거품이 둥둥')},
+ moss:(x,w,h,t)=>{x.fillStyle='#2F3B24';x.fillRect(0,0,w,262);for(let i=0;i<70;i++){const a=(i*47)%240,b=(i*83)%262,r=8+(i%5)*4+Math.sin(t*1.5+i)*2;x.fillStyle=['#4E6B34','#6E8B3D','#3F5A2B','#8AA65A'][i%4];x.beginPath();x.arc(a,b,r,0,7);x.fill()}cap(x,'이끼 초록','깊은 모스 그린이 뜬대요',true)},
+ pixie:(x,w,h,t)=>{x.fillStyle='#F7EAFB';x.fillRect(0,0,w,262);for(let i=0;i<60;i++){const xx=(i*37+t*20*(i%3+1))%240,yy=(i*53+t*25)%262,s=1+((i+Math.floor(t*8))%4);x.fillStyle=['#C9A3FF','#FFD1F0','#FFE48F','#fff'][i%4];x.globalAlpha=.6+.4*Math.sin(t*5+i);x.fillRect(xx,yy,s,s)}x.globalAlpha=1;x.fillStyle='#8E44C9';x.font='italic 40px "Instrument Serif",serif';x.fillText('pixie',70,140);cap(x,'요정 반짝이','반짝이 가루를 뿌린 듯')},
+ grime:(x,w,h,t)=>{x.fillStyle='#1A1C1A';x.fillRect(0,0,w,262);x.drawImage(NZ[Math.floor(t*14)%6],0,0,240,262);x.drawImage(NZ[(Math.floor(t*14)+3)%6],0,0,240,262);const gy=(t*90)%262;x.fillStyle='#C6FF3D';x.font='900 44px Pretendard';x.fillText('GRIME',30,140);x.fillStyle='rgba(198,255,61,.35)';x.fillRect(0,gy,240,6);x.save();x.beginPath();x.rect(0,gy-10,240,20);x.clip();x.fillStyle='#FF2E88';x.fillText('GRIME',36,140);x.restore();cap(x,'사이버 그라임','지저분하고 반항적인 디지털',true)},
+ jelly:(x,w,h,t)=>{x.fillStyle='#FFF';x.fillRect(0,0,w,262);x.globalAlpha=.45;for(let i=0;i<8;i++){x.fillStyle=['#F09BC3','#86CFCB'][i%2];x.fillRect(i*32+Math.sin(t+i)*3,0,16,262);x.fillRect(0,i*34+Math.cos(t+i)*3,240,16)}x.globalAlpha=1;x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(80,70,40,16,-.4,0,7);x.fill();cap(x,'젤리 체크','말랑하고 투명한 체크 무늬')},
+ physical:(x,w,h,t)=>{x.fillStyle='#EDE7DC';x.fillRect(0,0,w,262);for(let i=0;i<6;i++){const on=Math.floor(t*.8)%6===i;x.fillStyle=['#2F4BD6','#C8643C','#7FA46A','#111','#F09BC3','#B98A6E'][i];x.fillRect(24+i*34,on?40:60,28,170);x.fillStyle='#fff';x.font='9px "JetBrains Mono"';x.save();x.translate(42+i*34,on?200:220);x.rotate(-Math.PI/2);x.fillText('VOL.0'+(i+1),0,0);x.restore()}cap(x,'손에 잡히는 매체','DVD, 잡지, 책을 다시 모아요')},
+ hobby:(x,w,h,t)=>{x.fillStyle='#F4EADB';x.fillRect(0,0,w,262);x.fillStyle='#C8643C';x.beginPath();x.ellipse(120,150,90,60,0,0,7);x.fill();for(let i=0;i<4;i++){const a=i/4*Math.PI*2+t*.3;x.fillStyle=['#86CFCB','#FFE48F','#7FA46A','#F09BC3'][i];x.beginPath();x.arc(120+Math.cos(a)*110,150+Math.sin(a)*75,16,0,7);x.fill()}x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();for(let k=0;k<=40;k++){const a=k/40*Math.PI*2;x.lineTo(120+Math.cos(a)*28+Math.sin(t*3+k)*2,150+Math.sin(a)*18)}x.stroke();cap(x,'아날로그 취미 모임','클럽 대신 뜨개와 그림 모임')},
+});
+
+Object.assign(ANIM,{
+ expmin:(x,w,h,t)=>{x.fillStyle='#F7F6F2';x.fillRect(0,0,w,262);const r=40+Math.sin(t*1.5)*10;x.fillStyle='#E0662A';x.beginPath();x.arc(170,90,r,0,7);x.fill();x.fillStyle='#111';x.font='800 30px Pretendard';x.fillText('Less,',24,200);x.font='italic 30px "Instrument Serif",serif';x.fillText('but loud.',100,200);cap(x,'표현하는 미니멀','덜어내되 한 방은 크게')},
+ trust:(x,w,h,t)=>{x.fillStyle='#F1F5F2';x.fillRect(0,0,w,262);const p=(t*.5)%3;['개인정보는 기기 안에만','언제든 삭제할 수 있어요','AI가 만든 결과예요'].forEach((s,i)=>{const on=p>i;x.fillStyle=on?'#1F8A5B':'#ccc';x.beginPath();x.arc(36,60+i*50,10,0,7);x.fill();if(on){x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.moveTo(31,60+i*50);x.lineTo(35,64+i*50);x.lineTo(42,55+i*50);x.stroke()}x.fillStyle='#222';x.font='13px Pretendard';x.fillText(s,56,65+i*50)});cap(x,'신뢰를 설계','약속을 하나씩 보여 주기')},
+ humanai:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,120,262);x.fillStyle='#0F1222';x.fillRect(120,0,120,262);x.fillStyle='#111';x.font='800 18px Pretendard';x.fillText('사람에게',14,50);x.fillStyle='#F09BC3';x.beginPath();x.roundRect(14,70,92,70,10);x.fill();x.fillStyle='#7EE36B';x.font='10px "JetBrains Mono"';['{"name":','"오트밀",','"price":','8900,','"stock":',(Math.floor(t)%2?'true':'false')+'}'].forEach((l,i)=>x.fillText(l,128,50+i*16));x.strokeStyle='#999';x.setLineDash([4,4]);x.beginPath();x.moveTo(120,0);x.lineTo(120,262);x.stroke();x.setLineDash([]);cap(x,'사람과 AI가 같이 읽는 웹','보이는 화면 + 읽히는 데이터')},
+ postmorph:(x,w,h,t)=>{x.fillStyle='#E9EEF6';x.fillRect(0,0,w,262);x.fillStyle='#2F4BD6';x.fillRect(20,40,90,90);x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=20;x.shadowOffsetY=10;x.fillStyle='#fff';x.beginPath();x.roundRect(90+Math.sin(t)*10,90,110,80,18);x.fill();x.restore();x.fillStyle='rgba(255,255,255,.35)';x.strokeStyle='rgba(255,255,255,.8)';x.beginPath();x.roundRect(50,150+Math.cos(t)*8,120,70,18);x.fill();x.stroke();cap(x,'유리·깊이·플랫 섞기','한 화면에 셋을 같이')},
+ softtech:(x,w,h,t)=>{const g=x.createLinearGradient(0,0,w,262);g.addColorStop(0,'#FFE3D3');g.addColorStop(1,'#E3E8FF');x.fillStyle=g;x.fillRect(0,0,w,262);for(let i=0;i<3;i++){x.fillStyle='rgba(255,255,255,'+(.35+i*.15)+')';x.beginPath();x.roundRect(30+i*18,50+i*22+Math.sin(t+i)*4,160,90,20);x.fill()}x.fillStyle='#F2762E';x.beginPath();x.arc(186,186,18+Math.sin(t*2)*2,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(180,180,6,0,7);x.fill();cap(x,'소프트 테크','반투명 층과 말랑한 입체 아이콘')},
+ bento:(x,w,h,t)=>{x.fillStyle='#F3F2EE';x.fillRect(0,0,w,262);const k=(Math.sin(t*.8)+1)/2;const B=[[12,12,130+k*30,110],[150+k*30,12,78-k*30,110],[12,130,70,120],[90,130,138,56],[90,194,138,56]];const C=['#2F4BD6','#FFE48F','#86CFCB','#F09BC3','#111'];B.forEach((b,i)=>{x.fillStyle=C[i];x.beginPath();x.roundRect(...b,14);x.fill()});x.fillStyle='#fff';x.font='800 18px Pretendard';x.fillText('Bento',24,40);cap(x,'벤토 그리드','도시락처럼 칸을 나눈 화면')},
+ wonky:(x,w,h,t)=>{x.fillStyle='#FFF7E6';x.fillRect(0,0,w,262);const W='WONKY';x.font='900 46px Pretendard';for(let i=0;i<5;i++){x.save();x.translate(26+i*40,140+Math.sin(t*3+i)*10);x.rotate(Math.sin(t*2+i*1.3)*.25);x.fillStyle=['#E0662A','#2F4BD6','#1F8A5B','#E0347A','#111'][i];x.fillText(W[i],0,0);x.restore()}cap(x,'삐뚤빼뚤','일부러 어긋나게')},
+ process:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);const p=(t*.35)%1;const steps=['스케치','와이어','컬러','완성'];steps.forEach((s,i)=>{const on=p*4>i;x.strokeStyle=on?'#111':'#ddd';x.lineWidth=1.5;x.strokeRect(16+i*56,60,48,64);if(on&&i>=1){x.fillStyle=['','#eee','#86CFCB','#2F4BD6'][i];x.fillRect(20+i*56,64,40,i>2?56:30)}if(i===0&&on){x.beginPath();x.moveTo(22,110);x.lineTo(40,72);x.lineTo(58,110);x.stroke()}x.fillStyle=on?'#111':'#bbb';x.font='11px Pretendard';x.fillText(s,20+i*56,142)});cap(x,'과정이 결과물','만드는 과정을 그대로 보여 줘요')},
+ borrow:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);const k=Math.floor(t*.6)%3;if(k===0){x.fillStyle='#111';x.font='700 12px "JetBrains Mono"';x.fillText('RECEIPT',80,40);['아쿠아 블루 ..... 1','손글씨 서체 ..... 2','거친 스윗 ...... 1','TOTAL 2027'].forEach((l,i)=>x.fillText(l,30,80+i*28))}else if(k===1){x.fillStyle='#2F4BD6';x.fillRect(30,40,180,190);x.fillStyle='#fff';x.font='800 16px Pretendard';x.fillText('BOARDING PASS',46,70);x.font='900 40px Pretendard';x.fillText('ICN→27',42,140)}else{x.strokeStyle='#111';for(let i=0;i<6;i++){x.strokeRect(30,40+i*32,180,32)}x.fillStyle='#111';x.font='12px Pretendard';['이름','기분','좋아하는 색','2027 목표','서명','날짜'].forEach((l,i)=>x.fillText(l,38,61+i*32))}cap(x,'포맷 빌려오기','영수증·티켓·서류 형식 빌리기')},
+ cmax:(x,w,h,t)=>{x.fillStyle='#FFF';x.fillRect(0,0,w,262);for(let i=0;i<4;i++)for(let j=0;j<4;j++){const c=['#E0347A','#2F4BD6','#FFE48F','#1F8A5B','#F2762E','#86CFCB'][(i*3+j+Math.floor(t))%6];x.fillStyle=c;const k=(i+j)%3;x.save();x.translate(30+i*60,30+j*60);x.rotate(t*.3*(k-1));if(k===0)x.fillRect(-26,-26,52,52);else if(k===1){x.beginPath();x.arc(0,0,26,0,7);x.fill()}else{x.beginPath();x.moveTo(0,-26);x.lineTo(26,26);x.lineTo(-26,26);x.fill()}x.restore()}x.strokeStyle='#111';x.lineWidth=1;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(i*60,0);x.lineTo(i*60,240);x.stroke()}cap(x,'절제된 맥시멀','꽉 채우되 격자로 정리')},
+ brutal:(x,w,h,t)=>{x.fillStyle='#FFFF00';x.fillRect(0,0,w,262);x.fillStyle='#111';x.fillRect(16,20,208,4);x.font='900 38px Pretendard';x.fillText('RAW',20,80);x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=3;const o=Math.abs(Math.sin(t*3))*6;x.fillStyle='#111';x.fillRect(26,120,140,46);x.fillStyle='#FF5CA8';x.fillRect(20-o/2,114-o/2,140,46);x.strokeRect(20-o/2,114-o/2,140,46);x.fillStyle='#111';x.font='800 18px Pretendard';x.fillText('CLICK ME',44-o/2,144-o/2);x.font='12px "JetBrains Mono"';x.fillText('font-family: system-ui;',20,210);cap(x,'네오 브루탈리즘','두꺼운 선, 원색, 날것')},
+ poster:(x,w,h,t)=>{x.fillStyle='#3A3A3A';x.fillRect(0,0,w,262);x.save();x.translate(120,130);x.rotate(Math.sin(t)*.02);x.fillStyle='#F4EADB';x.fillRect(-70,-100,140,190);x.fillStyle='#C8643C';x.beginPath();x.arc(0,-30,40,0,7);x.fill();x.fillStyle='#111';x.font='italic 20px "Instrument Serif",serif';x.fillText('Summer',-34,40);x.font='9px "JetBrains Mono"';x.fillText('SINCE 1987',-28,62);x.restore();cap(x,'걸어 두고 싶은 광고','액자에 넣고 싶은 옥외 광고',true)},
+ royal:(x,w,h,t)=>{for(let i=0;i<6;i++){x.fillStyle=['#4B1D5C','#6A2C70','#8E2C5A','#B3263E','#D9415C','#F3C6D3'][i];x.fillRect(0,i*44,240,44)}const y=(t*40)%262;x.fillStyle='rgba(255,255,255,.15)';x.fillRect(0,y,240,20);cap(x,'로열베리','보라와 빨강 사이')},
+ livedin:(x,w,h,t)=>{x.fillStyle='#E9DFCF';x.fillRect(0,0,w,262);x.fillStyle='#8A6A4A';x.beginPath();x.roundRect(30,120,180,70,30);x.fill();x.fillStyle='#B39271';x.beginPath();x.roundRect(40,100,70,40,16);x.fill();x.beginPath();x.roundRect(120,100,70,40,16);x.fill();x.fillStyle='#5A3B2E';x.fillRect(190,40,6,150);x.fillStyle='#F4E3B5';x.globalAlpha=.5+.3*Math.sin(t*2);x.beginPath();x.arc(193,40,20,0,7);x.fill();x.globalAlpha=1;cap(x,'살아 본 듯한 럭셔리','흙빛 팔레트와 손때')},
+ curves:(x,w,h,t)=>{x.fillStyle='#EAF0F8';x.fillRect(0,0,w,262);x.fillStyle='#3F67B5';x.beginPath();x.moveTo(30,200);x.bezierCurveTo(30,90+Math.sin(t)*10,210,90-Math.sin(t)*10,210,200);x.closePath();x.fill();x.fillStyle='#7FA6E0';x.beginPath();x.ellipse(120,205,90,20,0,0,7);x.fill();cap(x,'큰 곡선 가구','블루 톤과 둥근 선')},
+ craft:(x,w,h,t)=>{x.fillStyle='#F2E9DA';x.fillRect(0,0,w,262);x.strokeStyle='#8A5A3B';x.lineWidth=2;for(let i=0;i<12;i++){x.beginPath();for(let k=0;k<=24;k++){const xx=20+k*8.5,yy=30+i*18+Math.sin(k*.8+i+t*2)*4;k?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}cap(x,'공예의 귀환','손으로 짠 결이 다시')},
+});
+
+Object.assign(ANIM,{
+ alpha:(x,w,h,t)=>{x.fillStyle='#F3EFE6';x.fillRect(0,0,w,262);for(let i=0;i<14;i++){const sx=30+(i%7)*28,sy=170+Math.floor(i/7)*30;x.fillStyle='#fff';x.beginPath();x.arc(sx+Math.sin(t+i)*2,sy,11,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(sx+8,sy-2,3,0,7);x.fill()}const ax=40+((t*30)%200);x.fillStyle='#C8102E';x.beginPath();x.arc(ax,110,16,0,7);x.fill();x.fillStyle='#fff';x.font='800 12px Pretendard';x.fillText('α',ax-4,114);x.fillStyle='#111';x.font='900 22px Pretendard';x.fillText('ALPHA SHEEP',30,50);cap(x,'알파쉽','무리를 벗어나 먼저 움직이는 양')},
+ saving:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);for(let i=0;i<9;i++){const cx=24+(i%3)*68,cy=24+Math.floor(i/3)*76;x.fillStyle=['#86CFCB','#F09BC3','#FFE48F','#B98A6E','#7FA46A','#2F4BD6'][i%6];x.fillRect(cx,cy,60,60)}const k=Math.floor(t*1.5)%9;const cx=24+(k%3)*68,cy=24+Math.floor(k/3)*76;x.fillStyle='#111';x.beginPath();x.moveTo(cx+44,cy+6);x.lineTo(cx+56,cy+6);x.lineTo(cx+56,cy+24);x.lineTo(cx+50,cy+19);x.lineTo(cx+44,cy+24);x.fill();cap(x,'저장인류','찍는 것보다 저장하고 싶은 것')},
+ tryit:(x,w,h,t)=>{x.fillStyle='#E9F4EE';x.fillRect(0,0,w,262);const p=(t*.5)%1;x.fillStyle='#1F8A5B';x.beginPath();x.roundRect(40,90,160,70,35);x.fill();x.fillStyle='#fff';x.font='800 20px Pretendard';x.fillText('일단 해 봄',72,132);x.strokeStyle='rgba(31,138,91,'+(1-p)+')';x.lineWidth=3;x.beginPath();x.roundRect(40-p*20,90-p*20,160+p*40,70+p*40,35+p*20);x.stroke();cap(x,'해봄경제','먼저 경험해 보고 고르기')},
+ edge:(x,w,h,t)=>{x.fillStyle='#111';x.fillRect(0,0,w,262);x.fillStyle='#333';for(let i=0;i<20;i++)x.fillRect(10+(i%5)*46,20+Math.floor(i/5)*46,40,40);const k=Math.floor(t)%20;x.fillStyle='#F2762E';x.save();x.translate(30+(k%5)*46,40+Math.floor(k/5)*46);x.rotate(t*2);x.fillRect(-20,-20,40,40);x.restore();cap(x,'휴먼엣지','AI 사이에서 사람만의 날',true)},
+ eyecap:(x,w,h,t)=>{x.fillStyle='#F6F1E7';x.fillRect(0,0,w,262);for(let i=0;i<12;i++){x.fillStyle='#ddd';x.fillRect(20+(i%4)*52,30+Math.floor(i/4)*64,44,54)}const k=Math.floor(t*.8)%12;const lx=20+(k%4)*52+22,ly=30+Math.floor(k/4)*64+27;x.fillStyle='#C8643C';x.fillRect(lx-22,ly-27,44,54);x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.arc(lx+6,ly+6,26,0,7);x.stroke();x.beginPath();x.moveTo(lx+24,ly+24);x.lineTo(lx+40,ly+40);x.stroke();cap(x,'안목자본','좋은 걸 알아보는 눈이 자산')},
+ bored:(x,w,h,t)=>{x.fillStyle='#EEF0F3';x.fillRect(0,0,w,262);x.fillStyle='#fff';x.beginPath();x.roundRect(70,20,100,200,14);x.fill();const off=(t*120)%60;for(let i=-1;i<5;i++){x.fillStyle=['#F09BC3','#86CFCB','#FFE48F','#2F4BD6'][(i+4+Math.floor(t*2))%4];x.fillRect(78,28+i*60-off+60,84,52)}x.fillStyle='#EEF0F3';x.fillRect(70,0,100,20);x.fillRect(70,220,100,42);x.fillStyle='#555';x.font='13px Pretendard';x.fillText('…심심해',92,244);cap(x,'권태사회','볼 게 넘쳐도 더 심심해요')},
+ roi:(x,w,h,t)=>{x.fillStyle='#fff';x.fillRect(0,0,w,262);x.strokeStyle='#ccc';x.beginPath();x.moveTo(30,220);x.lineTo(220,220);x.moveTo(30,220);x.lineTo(30,30);x.stroke();const p=Math.min(1,(t*.4)%1.3);x.strokeStyle='#3B5BA9';x.lineWidth=3;x.beginPath();for(let i=0;i<=40*p;i++){const xx=30+i*4.6,yy=210-Math.pow(i/40,1.6)*160+Math.sin(i)*6;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke();x.fillStyle='#111';x.font='12px Pretendard';x.fillText('관계 · 시간 · 경험',40,40);cap(x,'라이프 ROI','삶의 선택까지 효율로 계산')},
+ formshift:(x,w,h,t)=>{x.fillStyle='#F2F2EF';x.fillRect(0,0,w,262);const p=(Math.sin(t)+1)/2;x.fillStyle='#2F4BD6';x.beginPath();x.roundRect(120-60+p*30,130-80+p*40,120-p*60,160-p*80,10+p*60);x.fill();x.fillStyle='#fff';x.font='700 12px "JetBrains Mono"';x.fillText(p<.5?'SPEC↑':'FORM↻',96,134);cap(x,'폼팩터 시프트','스펙 대신 형태를 바꿔요')},
+ slowlux:(x,w,h,t)=>{x.fillStyle='#EFE7DA';x.fillRect(0,0,w,262);x.strokeStyle='#5A3B2E';x.lineWidth=2;x.beginPath();x.arc(120,120,70,0,7);x.stroke();const a=t*.15;x.beginPath();x.moveTo(120,120);x.lineTo(120+Math.cos(a-Math.PI/2)*55,120+Math.sin(a-Math.PI/2)*55);x.stroke();x.beginPath();x.moveTo(120,120);x.lineTo(120+Math.cos(a*12-Math.PI/2)*40,120+Math.sin(a*12-Math.PI/2)*40);x.stroke();x.fillStyle='#5A3B2E';x.font='italic 16px "Instrument Serif",serif';x.fillText('worth the wait',70,220);cap(x,'느림의 계급화','기다림도 고급이 돼요')},
+});
+let TREND=null;
+let mode='ux',OPS=U_OPS,DOMS=U_DOMS,TECHS=U_TECHS;
+const opOf=id=>OPS.find(o=>o.id===id), techOf=id=>TECHS.find(t=>t.id===id);
+function glyph(g,col){const s='stroke="'+col+'" fill="none" stroke-width="1.4"';const f='fill="'+col+'"';const m={
+ dot:`<circle cx="9" cy="9" r="3" ${f}/><circle cx="9" cy="9" r="7" ${s}/>`,scale:`<circle cx="6" cy="11" r="2" ${f}/><circle cx="11" cy="8" r="5" ${s}/>`,
+ half:`<path d="M9 2a7 7 0 0 1 0 14z" ${f}/><circle cx="9" cy="9" r="7" ${s}/>`,ring:`<circle cx="9" cy="9" r="6" ${s}/><circle cx="9" cy="9" r="2.5" ${s}/>`,
+ yin:`<path d="M9 2a7 7 0 0 0 0 14a3.5 3.5 0 0 0 0-7a3.5 3.5 0 0 1 0-7z" ${f}/><circle cx="9" cy="9" r="7" ${s}/>`,two:`<rect x="2" y="5" width="6" height="8" ${f}/><rect x="10" y="5" width="6" height="8" ${s}/>`,
+ x:`<path d="M4 4l10 10M14 4L4 14" ${s}/>`,tri:`<path d="M9 3l6 11H3z" ${s}/><circle cx="9" cy="10" r="1.6" ${f}/>`,q:`<path d="M6 7a3 3 0 1 1 3 3v2" ${s}/><circle cx="9" cy="14.5" r="1" ${f}/>`,
+ lines:`<path d="M2 15L16 3M5 15L16 6M8 15l8-6" ${s}/>`,arc:`<path d="M3 13a8 8 0 0 1 12-8" ${s}/><circle cx="15" cy="5" r="1.8" ${f}/>`,
+ star:`<path d="M9 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" ${s}/>`,eye:`<path d="M2 9q7-7 14 0q-7 7-14 0z" ${s}/><circle cx="9" cy="9" r="2" ${f}/>`,
+ grid:`<path d="M3 3h4v4H3zM11 3h4v4h-4zM3 11h4v4H3zM11 11h4v4h-4z" ${s}/>`,dots:`<circle cx="5" cy="5" r="1.8" ${f}/><circle cx="13" cy="5" r="1.8" ${f}/><circle cx="5" cy="13" r="1.8" ${f}/><circle cx="13" cy="13" r="1.8" ${f}/>`,
+ pair:`<circle cx="6" cy="9" r="2.4" ${f}/><circle cx="11" cy="9" r="2.4" ${f}/>`,frame:`<rect x="2" y="2" width="14" height="14" ${s}/><rect x="6" y="6" width="6" height="6" ${f}/>`,
+ open:`<path d="M9 2a7 7 0 1 1-6 3.5" ${s}/>`,box:`<rect x="2" y="4" width="14" height="10" rx="2" ${s}/><circle cx="6" cy="9" r="1.5" ${f}/><circle cx="12" cy="9" r="1.5" ${f}/>`,
+ z:`<path d="M3 4h12L3 14h12" ${s}/>`,wave:`<path d="M2 9q2-5 4 0t4 0t4 0t2-2" ${s}/>`,grad:`<rect x="2" y="7" width="3" height="4" ${f} opacity=".25"/><rect x="6" y="7" width="3" height="4" ${f} opacity=".55"/><rect x="10" y="7" width="3" height="4" ${f}/>`,
+ ba:`<path d="M2 9h5M11 9h5M7 6l3 3-3 3" ${s}/>`};return '<svg width="18" height="18" viewBox="0 0 18 18">'+(m[g]||m.dot)+'</svg>'}
+
+// ---------- sample tiles (made here, not real works) ----------
+let seed=5;const R=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const PAL=[['#111','#e8e3d6','#C8102E'],['#1e3d2f','#f1e9d2','#e2b23a'],['#f3efe6','#222','#2F6FDB'],['#d9c7a3','#3a2a1a','#b8452b'],['#0c1f3f','#e9eef6','#f2c14e'],['#e7e1f5','#2b2140','#7A2FB0'],['#c9e4d6','#13392a','#ef6f4a'],['#1a1a1a','#cfcfcf','#7ee36b'],['#f6d7d2','#5a1e1e','#1d1d1f'],['#efe9dc','#9b2c2c','#1f6f8b']];
+function sampleTile(i,g){const c=document.createElement('canvas');c.width=120;c.height=150;const x=c.getContext('2d');const p=PAL[Math.floor(R()*PAL.length)];
+ x.fillStyle=p[0];x.fillRect(0,0,120,150);x.fillStyle=p[1];x.strokeStyle=p[1];
+ const k=Math.floor(R()*6);
+ if(k===0){x.beginPath();x.arc(60,70,28+R()*20,0,7);x.fill();x.fillStyle=p[2];x.beginPath();x.arc(60+R()*20-10,70,8+R()*8,0,7);x.fill()}
+ else if(k===1){for(let j=0;j<6;j++){x.fillRect(10,16+j*20,100,8)}x.fillStyle=p[2];x.fillRect(10+R()*60,16+Math.floor(R()*6)*20,40,8)}
+ else if(k===2){x.fillRect(0,0,60,150);x.fillStyle=p[2];x.beginPath();x.arc(60,75,22,0,7);x.fill()}
+ else if(k===3){for(let a=0;a<4;a++)for(let b=0;b<5;b++){x.beginPath();x.arc(20+a*27,20+b*27,8,0,7);x.fill()}x.fillStyle=p[2];x.beginPath();x.arc(20+Math.floor(R()*4)*27,20+Math.floor(R()*5)*27,8,0,7);x.fill()}
+ else if(k===4){x.lineWidth=6;x.beginPath();x.moveTo(0,150);x.lineTo(120,20);x.stroke();x.fillStyle=p[2];x.fillRect(80,20,26,26)}
+ else{x.fillRect(16,16,88,96);x.fillStyle=p[0];x.fillRect(30,30,60,68);x.fillStyle=p[2];x.fillRect(46,46,28,36)}
+ x.fillStyle=p[1];x.globalAlpha=.85;x.fillRect(10,128,50,4);x.fillRect(10,136,32,3);x.globalAlpha=1;
+ return c.toDataURL('image/jpeg',.8)}
+const SAMPLE_TITLES=['Poster study','Magazine cover','Campaign key visual','Book jacket','Gallery flyer','Album sleeve','Packaging','Billboard'];
+const samples=[];V_TECHS.forEach((t,ti)=>{const n=2+Math.floor(R()*4);for(let j=0;j<n;j++)samples.push({id:'s'+ti+'_'+j,tech:t.id,title:SAMPLE_TITLES[Math.floor(R()*8)]+' · 샘플',src:'',note:'',img:sampleTile(ti,t.g),sample:true})});
+
+// ---------- state ----------
+let refs=[],mine=[],view='tree',selOp=null,selTech=null,selRef=null;
+const world=document.getElementById('world'),stage=document.getElementById('stage'),cv=document.getElementById('lines'),g2=cv.getContext('2d');
+const W=2600,H=1800;cv.width=W;cv.height=H;cv.style.width=W+'px';cv.style.height=H+'px';
+const items=new Map(); // key -> {el,x,y,tx,ty,kind,data}
+function mk(key,kind,html,data,cls){let it=items.get(key);if(!it){const el=document.createElement('div');el.className='node '+cls;el.innerHTML=html;world.appendChild(el);it={el,x:W/2,y:H/2,tx:W/2,ty:H/2,kind,data};items.set(key,it);el.style.left='0';el.style.top='0'}else{it.data=data}return it}
+function build(){
+ OPS.forEach(o=>{const it=mk('op:'+o.id,'op',`<div class="op" style="color:${o.c}"><small class="mono">${o.ko}</small><span class="serif" style="font-size:19px">${o.en}</span></div>`,o,'');it.el.onclick=e=>{e.stopPropagation();pickOp(o.id)}});
+ DOMS.forEach(d=>mk('dom:'+d.id,'dom',`<div class="dom mono">→ ${d.en}</div>`,d,''));
+ TECHS.forEach(t=>{const it=mk('tech:'+t.id,'tech',`<div class="tech"><div class="ic">${glyph(t.g,opOf(t.op).c)}</div><span class="mono">${t.en}<br>${t.ko}</span></div>`,t,'');it.el.onclick=e=>{e.stopPropagation();pickTech(t.id)}});
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function syncRefs(){
+ const want=new Set(refs.map(r=>'ref:'+r.id));animList=animList.filter(a=>want.has('ref:'+a.it.data.id));
+ for(const [k,it] of items){if(k.startsWith('ref:')&&!want.has(k)){it.el.remove();items.delete(k)}}
+ refs.forEach(r=>{const has=items.has('ref:'+r.id);const it=mk('ref:'+r.id,'ref',`<div class="ref"><img loading="lazy" alt=""></div>`,r,'');if(!has){if(r.anim&&ANIM[r.anim]){const im=it.el.querySelector('img');const c=document.createElement('canvas');c.width=240;c.height=320;c.style.cssText='width:100%;height:100%;display:block;pointer-events:none';im.replaceWith(c);animList.push({c,x:c.getContext('2d'),fn:ANIM[r.anim],it});ANIM[r.anim](c.getContext('2d'),240,320,0)}else it.el.querySelector('img').src=r.img;const t=techOf(r.tech);const p=t?posOf('tech:'+t.id):null;if(p){it.x=p.x;it.y=p.y}it.el.onclick=e=>{e.stopPropagation();showDetail(r)}}});
+ layout();
+}
+const posOf=k=>items.get(k);
+
+// ---------- layouts ----------
+function layout(){
+ document.body.classList.toggle('dark',view==='radial'||view==='board');
+ const list=refs;
+ const byTech={};list.forEach(r=>{(byTech[r.tech]=byTech[r.tech]||[]).push(r)});
+ if(view==='tree'&&!selTech){
+  const ord=OPS.flatMap(o=>DOMS.flatMap(d=>TECHS.filter(t=>t.op===o.id&&t.dom===d.id)));const tx={};
+  ord.forEach((t,i)=>{tx[t.id]=170+i*(2260/Math.max(1,ord.length-1));set('tech:'+t.id,tx[t.id],560)});
+  const avg=a=>a.length?a.reduce((p,c)=>p+c,0)/a.length:-400;
+  OPS.forEach(o=>set('op:'+o.id,avg(ord.filter(t=>t.op===o.id).map(t=>tx[t.id])),150));
+  DOMS.forEach(d=>set('dom:'+d.id,avg(ord.filter(t=>t.dom===d.id).map(t=>tx[t.id])),360));
+  let i=0;const cols=26;ord.forEach(t=>(byTech[t.id]||[]).forEach(r=>{const c=i%cols,row=Math.floor(i/cols);set('ref:'+r.id,140+c*90+(row%2)*30,820+row*(mode==='ux'?135:110)+((c*37)%23));i++}));
+ }else if(view==='radial'&&!selTech){
+  const cx=W/2,cy=H/2;OPS.forEach((o,i)=>{const a=i/4*Math.PI*2-Math.PI/4;set('op:'+o.id,cx+Math.cos(a)*120,cy+Math.sin(a)*120)});
+  DOMS.forEach((d,i)=>{const a=i/6*Math.PI*2;set('dom:'+d.id,cx+Math.cos(a)*270,cy+Math.sin(a)*270)});
+  TECHS.forEach((t,i)=>{const a=i/TECHS.length*Math.PI*2-Math.PI/2;t._a=a;set('tech:'+t.id,cx+Math.cos(a)*470,cy+Math.sin(a)*470)});
+  TECHS.forEach(t=>(byTech[t.id]||[]).forEach((r,j)=>{const a=t._a+(j-1.5)*0.045;const rr=640+(j%3)*95;set('ref:'+r.id,cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}));
+ }else if(view==='board'&&!selTech){
+  OPS.forEach((o,i)=>set('op:'+o.id,-400,-400));DOMS.forEach(d=>set('dom:'+d.id,-400,-400));TECHS.forEach(t=>set('tech:'+t.id,-400,-400));
+  const cols=14;list.forEach((r,i)=>{const c=i%cols,row=Math.floor(i/cols);set('ref:'+r.id,330+c*150,240+row*(mode==='ux'?220:190))});
+ }
+ if(selTech){
+  const t=techOf(selTech);const mineR=byTech[selTech]||[];
+  const ox=620,oy=1250;set('tech:'+t.id,ox,oy);
+  TECHS.filter(x=>x.id!==t.id).forEach((x,i)=>{const a=Math.PI*0.62+i/TECHS.length*Math.PI*0.75;set('tech:'+x.id,ox+Math.cos(a)*260,oy+Math.sin(a)*-260*-1)});
+  OPS.forEach((o,i)=>set('op:'+o.id,ox-150+i*10,oy+330));DOMS.forEach((d,i)=>set('dom:'+d.id,ox-260+i*120,oy+430));
+  mineR.forEach((r,j)=>{const n=mineR.length;const a=-Math.PI*0.05-(j/(Math.max(1,n-1)))*Math.PI*0.42;const rr=n>12?380+(j%5)*165:430+(j%3)*170;set('ref:'+r.id,ox+Math.cos(a)*rr+120,oy+Math.sin(a)*rr)});
+  list.filter(r=>r.tech!==selTech).forEach((r,i)=>{const a=i*2.4;set('ref:'+r.id,ox+900+Math.cos(a)*(700+i%5*80),oy-500+Math.sin(a)*(500+i%7*40))});
+ }
+ // size of refs
+ for(const [k,it] of items) if(it.kind==='ref'){const nT=selTech?refs.filter(q=>q.tech===selTech).length:0;const s=selTech?(it.data.tech===selTech?(mode==='ux'?(nT>20?110:170):118):56):view==='board'?110:view==='radial'?58:64;it.el.firstChild.style.setProperty('--s',s+'px')}
+ applyDim();fitCam();crumb();
+}
+function set(k,x,y){const it=items.get(k);if(it){it.tx=x;it.ty=y}}
+function applyDim(){
+ for(const [k,it] of items){let on=true;const d=it.data;
+  if(selTech){on=it.kind==='ref'?d.tech===selTech:it.kind==='tech'?d.id===selTech:it.kind==='op'?d.id===techOf(selTech).op:it.kind==='dom'?d.id===techOf(selTech).dom:true}
+  else if(selOp){on=it.kind==='op'?d.id===selOp:it.kind==='tech'?d.op===selOp:it.kind==='ref'?(techOf(d.tech)||{}).op===selOp:it.kind==='dom'?TECHS.some(t=>t.op===selOp&&t.dom===d.id):true}
+  it.el.classList.toggle('dim',!on);if(it.kind==='tech')it.el.firstChild.classList.toggle('on',selTech===d.id||(selOp&&d.op===selOp))}
+}
+// ---------- camera ----------
+let cam={x:0,y:0,s:.5},camT={x:0,y:0,s:.5},userMoved=false;
+function fitCam(){
+ let xs=[],ys=[];for(const [k,it] of items){if(it.el.classList.contains('dim')||it.tx<0)continue;xs.push(it.tx);ys.push(it.ty)}
+ if(!xs.length)return;let x0=Math.min(...xs)-120,x1=Math.max(...xs)+120,y0=Math.min(...ys)-120,y1=Math.max(...ys)+120;
+ if(!selTech&&!selOp&&view!=='board'){x0=Math.min(x0,0);x1=Math.max(x1,W)}
+ const vw=innerWidth,vh=innerHeight;const pad=(selTech||selOp)?200:40;const s=Math.min(1.25,Math.min((vw-pad)/(x1-x0),(vh-(selTech||selOp?60:280))/(y1-y0)));
+ camT={s,x:vw/2-(x0+x1)/2*s+(selTech||selOp?80:0),y:vh/2-(y0+y1)/2*s+(selTech||selOp?20:110)};userMoved=false}
+// ---------- loop ----------
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const k=1-Math.pow(.0009,dt);
+ for(const [key,it] of items){it.x+=(it.tx-it.x)*k;it.y+=(it.ty-it.y)*k;let fx=0,fy=0;if(it.kind==='ref'){const ph=(it.data.id.length*13+key.charCodeAt(key.length-1))%60;fx=Math.sin(now/1700+ph)*3;fy=Math.cos(now/2100+ph)*3}
+  it.el.style.transform=`translate(${it.x+fx}px,${it.y+fy}px) translate(-50%,-50%)`;it.fx=it.x+fx;it.fy=it.y+fy}
+ cam.x+=(camT.x-cam.x)*k;cam.y+=(camT.y-cam.y)*k;cam.s+=(camT.s-cam.s)*k;
+ world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+ drawLines(now);if((animFrame++&1)===0)for(const a of animList){if(a.it.el.classList.contains('dim'))continue;a.fn(a.x,240,320,now/1000)}requestAnimationFrame(tick)}
+let animFrame=0;
+let drawStart=0;
+function drawLines(now){g2.clearRect(0,0,W,H);if(view==='board'&&!selTech)return;
+ const prog=Math.min(1,(now-drawStart)/1100);const dark=document.body.classList.contains('dark');
+ const curve=(a,b,col,al,w,vertical,hot)=>{if(!a||!b||a.tx<0||b.tx<0)return;const sd=(a.tx*0.013+b.ty*0.011+b.tx*0.007);const wa=Math.sin(now/1100+sd)*22,wb=Math.cos(now/1300+sd*1.7)*22;
+  const path=()=>{g2.beginPath();g2.moveTo(a.fx,a.fy);if(vertical){const my=(a.fy+b.fy)/2;g2.bezierCurveTo(a.fx+wa,my+wb*.5,b.fx-wb,my-wa*.5,b.fx,b.fy)}else{const mx=(a.fx+b.fx)/2;g2.bezierCurveTo(mx+wa*.5,a.fy+wa,mx-wb*.5,b.fy+wb,b.fx,b.fy)}};
+  g2.globalAlpha=al;g2.strokeStyle=col;g2.lineWidth=w;path();g2.setLineDash([2000]);g2.lineDashOffset=2000*(1-prog);g2.stroke();
+  if(hot&&prog>=1){g2.globalAlpha=Math.min(1,al+.1);g2.strokeStyle=dark?'#ffd0d6':'#fff';g2.lineWidth=w*1.4;g2.setLineDash([3,16]);g2.lineDashOffset=-now/22;path();g2.stroke()}};
+ const vert=view==='tree'&&!selTech;
+ TECHS.forEach(t=>{const o=opOf(t.op);const hot=selTech?t.id===selTech:selOp?t.op===selOp:false;const base=selTech||selOp?(hot?.85:.05):.22;const col=hot?(dark?'#ff4a5e':'#C8102E'):o.c;
+  curve(posOf('op:'+t.op),posOf('dom:'+t.dom),col,base,hot?1.6:1,vert,hot);curve(posOf('dom:'+t.dom),posOf('tech:'+t.id),col,base,hot?1.6:1,vert,hot);
+  refs.forEach(r=>{if(r.tech===t.id)curve(posOf('tech:'+t.id),posOf('ref:'+r.id),col,hot?.75:base*.8,hot?1.3:.7,vert,hot)})});
+ g2.globalAlpha=1;g2.setLineDash([])}
+requestAnimationFrame(tick);
+// ---------- interactions ----------
+function pickOp(id){selOp=selOp===id&&!selTech?null:id;selTech=null;drawStart=performance.now();layout()}
+function pickTech(id){selTech=id;selOp=techOf(id).op;drawStart=performance.now();layout()}
+function back(){if(document.getElementById('detail').classList.contains('show')){closeDetail();return}if(selTech){selTech=null}else selOp=null;drawStart=performance.now();layout()}
+addEventListener('keydown',e=>{if(e.key==='Escape')back()});
+stage.addEventListener('click',e=>{if(e.target===stage||e.target===world||e.target===cv){if(selTech||selOp)back()}});
+document.querySelectorAll('#bar [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('#bar [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;selTech=null;selOp=null;document.querySelectorAll('#bar [data-v]').forEach(x=>x.classList.toggle('on',x===b));drawStart=performance.now();layout()});
+// pan & zoom
+let drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('.op,.tech,.ref'))return;drag={x:e.clientX,y:e.clientY,cx:camT.x,cy:camT.y,moved:false};stage.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;camT.x=drag.cx+dx;camT.y=drag.cy+dy;cam.x=camT.x;cam.y=camT.y});
+addEventListener('pointerup',e=>{if(drag&&drag.moved){stage.addEventListener('click',ev=>ev.stopPropagation(),{once:true,capture:true})}drag=null;stage.classList.remove('drag')});
+stage.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0015);const ns=Math.max(.15,Math.min(3,camT.s*f));const mx=e.clientX,my=e.clientY;camT.x=mx-(mx-camT.x)*ns/camT.s;camT.y=my-(my-camT.y)*ns/camT.s;camT.s=ns},{passive:false});
+addEventListener('resize',fitCam);
+// ---------- breadcrumb ----------
+const MODEN={ux:'UX 패턴',visual:'시각 기법',trend:'2027 디자인 트렌드'};
+function crumb(){const C=document.getElementById('crumb');C.innerHTML='';const t=selTech?techOf(selTech):null;const o=t?opOf(t.op):selOp?opOf(selOp):null;
+ const mkb=(txt,cls,fn)=>{const b=document.createElement('button');b.className=cls;b.textContent=txt;if(fn)b.onclick=e=>{e.stopPropagation();fn()};return b};
+ const path=document.createElement('div');path.className='path';
+ path.appendChild(mkb(MODEN[mode]||'전체','chip'+(!o?' cur':''),()=>{selOp=null;selTech=null;drawStart=performance.now();layout()}));
+ if(o){const sp=document.createElement('span');sp.className='sep';sp.textContent='›';path.appendChild(sp);path.appendChild(mkb(o.ko,'chip'+(!t?' cur':''),()=>pickOp(o.id)))}
+ if(t){const sp=document.createElement('span');sp.className='sep';sp.textContent='›';path.appendChild(sp);path.appendChild(mkb(t.ko,'chip cur'))}
+ C.appendChild(path);
+ const n=refs.filter(r=>t?r.tech===t.id:o?(techOf(r.tech)||{}).op===o.id:true);
+ const h=document.createElement('h4');const p=document.createElement('p');
+ if(selRef){h.textContent=selRef.title||'';p.textContent=''}
+ else if(t){h.textContent=t.ko;p.textContent=(n.find(r=>r.note)||{}).note||t.en}
+ else if(o){h.textContent=o.ko+' ('+o.en+')';const ts=TECHS.filter(x=>x.op===o.id);p.textContent=ts.map(x=>x.ko).join(' · ')}
+ else{h.textContent=mode==='trend'?'2027년에 뜰 디자인 흐름':mode==='ux'?'앱 화면 패턴 모음':'시각 기법 모음';p.textContent='아래 갈래를 누르면 그 갈래만 펼쳐져요. 작은 동그라미(기법)를 누르면 카드가 모여요.'}
+ C.appendChild(h);if(p.textContent)C.appendChild(p);
+ if(!o){const lg=document.createElement('div');lg.className='legend';OPS.forEach(op=>{const b=document.createElement('button');b.className='lg';const i=document.createElement('i');i.style.background=op.c;b.appendChild(i);b.appendChild(document.createTextNode(op.ko));b.onclick=e=>{e.stopPropagation();pickOp(op.id)};lg.appendChild(b)});C.appendChild(lg)}
+ const c=document.createElement('div');c.className='cnt';c.textContent=n.length+'장'+(t?'':' · '+(o?TECHS.filter(x=>x.op===o.id).length:TECHS.length)+'개 기법');C.appendChild(c);
+}
+// ---------- detail ----------
+function showDetail(r){selRef=r;crumb();const p=document.getElementById('detail');document.getElementById('panel').classList.remove('show');const t=techOf(r.tech)||{};const o=opOf(t.op)||{};
+ p.innerHTML='';const im=new Image();im.src=r.img;p.appendChild(im);const h=document.createElement('h3');h.textContent=r.title||'제목 없음';p.appendChild(h);
+ const m=document.createElement('div');m.className='meta';m.textContent=`${o.en||''} → ${t.en||''} (${t.ko||''})`;p.appendChild(m);
+ if(r.note){const n=document.createElement('div');n.className='meta';n.style.color='var(--ink)';n.style.marginTop='8px';n.textContent=r.note;p.appendChild(n)}
+ if(r.src&&/^https:\/\//.test(r.src)){const a=document.createElement('a');a.href=r.src;a.target='_blank';a.rel='noopener';a.textContent='출처 열기';a.className='meta';a.style.display='block';a.style.marginTop='8px';p.appendChild(a)}
+ const row=document.createElement('div');row.className='row';const f=document.createElement('button');f.className='btn';f.textContent='이 기법만 보기';f.onclick=()=>{closeDetail();pickTech(r.tech)};row.appendChild(f);
+ if(!r.sample&&!r.bench&&db){const del=document.createElement('button');del.className='btn';del.textContent='지우기';del.onclick=async()=>{if(!confirm('이 레퍼런스를 지울까요?'))return;try{await db.collection('refs').doc(r.id).delete();if(r.assetId&&assets)await assets.delete(r.assetId).catch(()=>{})}catch(e){}closeDetail()};row.appendChild(del)}
+ const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=closeDetail;row.appendChild(x);p.appendChild(row);p.classList.add('show')}
+function closeDetail(){document.getElementById('detail').classList.remove('show');selRef=null;crumb()}
+// ---------- add panel ----------
+const sel=document.getElementById('fTech');function fillSel(){sel.innerHTML='';OPS.forEach(o=>{const og=document.createElement('optgroup');og.label=o.en+' · '+o.ko;TECHS.filter(t=>t.op===o.id).forEach(t=>{const op=document.createElement('option');op.value=t.id;op.textContent=t.en+' · '+t.ko;og.appendChild(op)});sel.appendChild(og)})}fillSel();
+let picked=[];const drop=document.getElementById('drop'),file=document.getElementById('file'),msg=document.getElementById('msg');
+window._x=()=>{closeDetail();if(selTech)sel.value=selTech;document.getElementById('panel').classList.toggle('show');msg.textContent=(!db||!assets)?'지금은 저장이 안 되는 화면이에요. 편집 권한이 있는 계정으로 열면 저장돼요.':''};
+document.getElementById('cancel').onclick=()=>document.getElementById('panel').classList.remove('show');
+drop.onclick=()=>file.click();file.onchange=()=>addFiles(file.files);
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hot')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hot')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+function addFiles(fs){[...fs].filter(f=>f.type.startsWith('image/')).forEach(f=>{picked.push(f);const im=new Image();im.src=URL.createObjectURL(f);document.getElementById('prev').appendChild(im)})}
+document.getElementById('save').onclick=async()=>{
+ if(!picked.length){msg.textContent='이미지를 먼저 골라 주세요.';return}
+ if(!db||!assets){msg.textContent='저장할 수 없는 화면이에요.';return}
+ msg.textContent='올리는 중…';const title=document.getElementById('fTitle').value.trim(),src=document.getElementById('fSrc').value.trim(),note=document.getElementById('fNote').value.trim(),tech=sel.value;
+ try{for(const f of picked){const a=await assets.upload(f);const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   await db.collection('refs').doc(id).set({title:title||f.name.replace(/\.[^.]+$/,''),src,note,tech,assetId:a.id,createdAt:Date.now()})}
+  picked=[];document.getElementById('prev').innerHTML='';['fTitle','fSrc','fNote'].forEach(i=>document.getElementById(i).value='');msg.textContent='저장했어요!';
+  setTimeout(()=>{document.getElementById('panel').classList.remove('show');pickTech(tech)},500)}
+ catch(e){msg.textContent=(e&&e.message)||'저장하지 못했어요.'}};
+// ---------- data ----------
+let db=null,assets=null;
+function merge(){if(mode==='trend'){if(!TREND)TREND=trendCards();refs=TREND.concat(mine.filter(r=>R_TECHS.some(t=>t.id===r.tech)))}else if(mode==='ux'){refs=BENCH.concat(mine.filter(r=>U_TECHS.some(t=>t.id===r.tech)))}else{const m=mine.filter(r=>V_TECHS.some(t=>t.id===r.tech));refs=m.length?m:samples}syncRefs()}
+function setMode(m){mode=m;OPS=m==='ux'?U_OPS:m==='trend'?R_OPS:V_OPS;DOMS=m==='ux'?U_DOMS:m==='trend'?R_DOMS:V_DOMS;TECHS=m==='ux'?U_TECHS:m==='trend'?R_TECHS:V_TECHS;selOp=null;selTech=null;
+ for(const [k,it] of items)it.el.remove();items.clear();build();fillSel();document.body.classList.toggle('ux',m==='ux');document.body.classList.toggle('tr',m==='trend');merge();drawStart=performance.now();
+ document.querySelectorAll('#bar [data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m))}
+document.body.classList.add('ux');build();merge();drawStart=performance.now();setMode('trend');view='board';document.querySelectorAll('#bar [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='board'));layout();
+(async()=>{try{return;assets=await claude.use('assets');db=await claude.use('db');if(!db)return;
+ db.collection('refs').onSnapshot(snap=>{mine=snap.docs.map(d=>{const v=d.data();return{id:d.id,tech:v.tech,title:v.title,src:v.src,note:v.note,assetId:v.assetId,img:'/_blob/'+v.assetId,sample:false}}).filter(r=>techOf(r.tech)&&r.assetId);merge()},()=>{})}catch(e){}})();
+</script>
+<div id="hero" style="position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(134,207,203,.25),rgba(25,25,27,.96) 60%);color:#fff;text-align:center;transition:opacity .9s;cursor:pointer">
+ <div class="mono" style="font-size:12px;letter-spacing:.3em;color:#86CFCB">SYLVIALAB · DESIGN TREND ATLAS</div>
+ <div class="serif" style="font-size:clamp(64px,12vw,150px);line-height:.95;margin:10px 0 6px">2027</div>
+ <div style="font-size:clamp(16px,2.2vw,22px);font-weight:600">올해의 색부터 서체, 손맛, 거친 스윗, 플랫, AI 경험, 공간·패션, 한국 소비 트렌드까지</div>
+ <div style="font-size:14px;opacity:.7;margin-top:10px">움직이는 트렌드 카드 101장 · 75개 흐름 · 카드를 누르면 설명과 출처가 나와요</div>
+ <div class="mono" style="margin-top:28px;font-size:12px;opacity:.8">made by SylviaLab · @sylvia.global · 눌러서 시작</div>
+</div>
+<div style="position:fixed;left:20px;bottom:16px;font-size:11px;color:var(--mute);z-index:9">카드는 직접 만든 예시예요 · 트렌드 근거는 카드마다 출처 링크 · SylviaLab · @sylvia.global</div>
+<script>(()=>{const h=document.getElementById('hero');const go=()=>{h.style.opacity=0;setTimeout(()=>h.remove(),900)};h.onclick=go;setTimeout(go,4500)})();</script>
+</body>
+</html>
