@@ -5,7 +5,7 @@
 ## About 강희주 (Sylvia)
 
 - Physical AI UX researcher; professor at Busan Institute of Science and Technology (부산과학기술대학교, Department of Living Design / 생활조형디자인과).
-- PhD research in Human-Robot Interaction (HRI) at Hongik University IDAS: how people understand a robot's state and intent.
+- PhD candidate in Design at Hongik University (홍익대학교 디자인학 박사과정), researching Human-Robot Interaction (HRI): how people understand a robot's state and intent.
 - Research areas: Physical AI UX, AI Agent UX, HRI, universal design.
 - Earlier research on universal design in Busan; co-author of 『부산학』, written jointly by seven universities.
 - Career before academia: IBM consulting, financial companies, overseas startups.
