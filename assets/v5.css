@@ -219,3 +219,9 @@ form{scroll-margin-top:84px}
 .mailcopy .em{min-width:0;overflow-wrap:anywhere;line-height:1.35;padding:8px 0}
 @media (max-width:359px){.block{padding:24px 20px}.mailcopy{font-size:14px;padding-left:14px}}
 br.dk{display:none}@media (min-width:768px){br.dk{display:inline}}
+.track ul{align-items:center;gap:40px;padding-right:40px}
+.track li img{height:26px;width:auto;max-width:none;opacity:.85}
+@media (min-width:768px){.track ul{gap:64px;padding-right:64px}.track li img{height:32px}}
+.marquee{padding:6px 0 10px}
+.track li img.lg-myongji{height:44px}.track li img.lg-circle,.track li img.lg-kookmin{height:34px}
+@media (min-width:768px){.track li img.lg-myongji{height:54px}.track li img.lg-circle,.track li img.lg-kookmin{height:42px}}
