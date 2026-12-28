@@ -225,3 +225,4 @@ br.dk{display:none}@media (min-width:768px){br.dk{display:inline}}
 .marquee{padding:6px 0 10px}
 .track li img.lg-myongji{height:44px}.track li img.lg-circle,.track li img.lg-kookmin{height:34px}
 @media (min-width:768px){.track li img.lg-myongji{height:54px}.track li img.lg-circle,.track li img.lg-kookmin{height:42px}}
+.side-only{display:none}@media (min-width:1024px){.side-only{display:flex}}
